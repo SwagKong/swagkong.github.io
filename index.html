@@ -3,754 +3,1514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SwagKong — Elite Trading</title>
-<meta name="description" content="SwagKong Elite — Real prop firm trading since 2014.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>SwagKong — Make It Simple. Execute.</title>
+<meta name="description" content="SwagKong — full-time prop firm trader since 2014. XAU/USD 15-minute price action. Make It Simple. Execute.">
+<meta property="og:title" content="SwagKong — Make It Simple. Execute.">
+<meta property="og:description" content="Full-time prop firm trading since 2014. XAU/USD, 15-minute price action. Rule #1: Keep It Simple.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swagkong.github.io/">
+<meta property="og:image" content="https://swagkong.github.io/about.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial Black,Arial' font-size='12' fill='%23fff'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://s3.tradingview.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://s3.tradingview.com/tv.js" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <style>
 :root{
-  --bg:#080808; --bg2:#0e0e0e; --bg3:#141414;
-  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
-  --dim:#333; --mid:#666; --mist:#999; --silk:#ccc; --bright:#e8e8e8; --white:#f5f5f5;
-  --r:18px;
+  --bg:#050505;
+  --ink:#f4f4f4;
+  --muted:#a3a3a3;
+  --dim:#7a7a7a;
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.42);
+  --sans:"Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --display:"Syne", "Arial Black", sans-serif;
+  --mono:"DM Mono", ui-monospace, monospace;
+  --nav:74px;
 }
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+*,*::before,*::after{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--mid);overflow-x:hidden;cursor:none;}
-img{display:block;max-width:100%;}
-a{text-decoration:none;color:inherit;}
-::-webkit-scrollbar{width:2px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--dim);}
+body{
+  margin:0;
+  background:#000;
+  color:var(--muted);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.6;
+  padding:16px;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;}
+::selection{background:#fff;color:#000;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:#000;}
+::-webkit-scrollbar-thumb{background:#2c2c2c;border:2px solid #000;border-radius:99px;}
 
-/* grain — pointer-events:none so it never blocks anything */
-body::before{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.25;}
+.skip{
+  position:fixed;left:16px;top:-48px;z-index:120;
+  background:#fff;color:#000;padding:.45rem .8rem;border-radius:999px;
+  font-size:.8rem;font-weight:600;
+}
+.skip:focus{top:16px;}
 
-/* cursor */
-#cr{position:fixed;z-index:9999;pointer-events:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s;left:-200px;top:-200px;}
-#cd{position:fixed;z-index:9999;pointer-events:none;width:4px;height:4px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);left:-200px;top:-200px;}
-#cr.big{width:58px;height:58px;background:rgba(255,255,255,.05);}
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.vignette{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.62) 100%);
+}
+.progress{
+  position:fixed;left:0;top:0;right:0;height:2px;z-index:110;
+  background:#fff;transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+}
 
-/* ── NAV ── */
-#nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 0;transition:background .5s,border-color .5s;border-bottom:1px solid transparent;}
-#nav.sc{background:rgba(8,8,8,.94);backdrop-filter:blur(20px);border-bottom-color:var(--line);}
-.nv{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
-.nlogo{font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--white);}
-.nlinks{display:flex;align-items:center;gap:2rem;}
-.nlinks a{font-size:.58rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);transition:color .3s;position:relative;}
-.nlinks a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--white);transition:width .3s;}
-.nlinks a:hover{color:var(--white);}
-.nlinks a:hover::after{width:100%;}
-.ncta{border:1px solid var(--line2)!important;border-radius:100px;padding:.4rem 1.2rem;color:var(--white)!important;}
-.ncta::after{display:none!important;}
-.ncta:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.22)!important;}
-#nmb{display:none;background:none;border:none;cursor:none;color:var(--mid);padding:0;}
-#nmm{display:none;background:rgba(8,8,8,.97);border-top:1px solid var(--line);padding:1.5rem 2rem;}
-#nmm a{display:block;font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);padding:.7rem 0;border-bottom:1px solid var(--line);transition:color .3s;}
-#nmm a:last-child{border-bottom:none;color:var(--white);}
-
-/* ── HERO ── */
-#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:130px 2rem 100px;}
-#hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;}
-.hero-ov{position:absolute;inset:0;background:rgba(8,8,8,.48);z-index:1;}
-.hfade{position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(transparent,var(--bg));z-index:2;}
-.hgrid{position:absolute;inset:0;z-index:2;
-  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-  background-size:72px 72px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);
-  animation:gp 8s ease-in-out infinite;
-  pointer-events:none;}
-@keyframes gp{0%,100%{opacity:.3;}50%{opacity:.7;}}
-.hwrap{position:relative;z-index:10;max-width:960px;margin:0 auto;}
-
-/* badge */
-.hbadge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:100px;padding:.35rem 1rem .35rem .6rem;margin-bottom:2.2rem;opacity:0;animation:fu .7s .2s forwards;}
-.hbdot{width:6px;height:6px;border-radius:50%;background:var(--bright);animation:bdpulse 2s ease-in-out infinite;}
-@keyframes bdpulse{0%,100%{opacity:1;}50%{opacity:.45;}}
-.hbtxt{font-size:.56rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--silk);}
-
-/* ── STRIPE GLITCH HEADLINE ── */
-.hh1{font-size:clamp(3rem,10vw,9rem);font-weight:800;line-height:.94;letter-spacing:-.02em;opacity:0;animation:fu .9s .35s forwards;}
-
-/* wrap each word in a span.sw — stripe mask applied there only */
-.sw{
-  display:block;
+.shell{
   position:relative;
-  color:#fff;
-  /* horizontal scan-line stripes — like the reference image */
-  -webkit-mask-image:repeating-linear-gradient(to bottom,#000 0px,#000 3px,transparent 3px,transparent 5px);
-  mask-image:repeating-linear-gradient(to bottom,#000 0px,#000 3px,transparent 3px,transparent 5px);
-  /* subtle glow only — not blinding */
-  text-shadow:0 0 5px rgba(255,255,255,.4),0 0 16px rgba(255,255,255,.15);
-  animation:gflicker 5s ease-in-out infinite;
-}
-.sw.dim{
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;font-weight:300;
-  color:rgba(255,255,255,.5);
-  font-size:.78em;
-  text-shadow:0 0 4px rgba(255,255,255,.25),0 0 12px rgba(255,255,255,.08);
-  animation:gflicker 5s ease-in-out infinite;
-  animation-delay:.7s;
-}
-/* subtle on/off glitch — light flicker, not aggressive */
-@keyframes gflicker{
-  0%     {opacity:1;  filter:brightness(1);}
-  7%     {opacity:.82;filter:brightness(.88);}
-  7.2%   {opacity:1;  filter:brightness(1.06);}
-  40%    {opacity:1;  filter:brightness(1);}
-  41.5%  {opacity:.65;filter:brightness(.78);}
-  41.9%  {opacity:1;  filter:brightness(1.1);}
-  42.4%  {opacity:.8; filter:brightness(.9);}
-  42.8%  {opacity:1;  filter:brightness(1);}
-  72%    {opacity:1;  filter:brightness(1);}
-  72.3%  {opacity:.75;filter:brightness(.82);}
-  72.7%  {opacity:1;  filter:brightness(1);}
-  100%   {opacity:1;  filter:brightness(1);}
+  min-height:calc(100vh - 32px);
+  background:
+    radial-gradient(900px 480px at 80% 0%, rgba(255,255,255,.06), transparent 60%),
+    #050505;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:28px;
+  overflow:clip;
 }
 
-.hsub{font-size:.88rem;font-weight:300;color:var(--mid);letter-spacing:.06em;line-height:1.8;max-width:500px;margin:1.8rem auto 0;opacity:0;animation:fu .9s .55s forwards;}
-.hacts{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;opacity:0;animation:fu .9s .7s forwards;}
-.btnw{display:inline-flex;align-items:center;gap:.5rem;background:var(--white);color:var(--bg);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.85rem 2.2rem;border-radius:100px;transition:box-shadow .4s,transform .3s;}
-.btnw:hover{box-shadow:0 0 36px rgba(255,255,255,.18);transform:translateY(-2px);}
-.btno{display:inline-flex;align-items:center;gap:.5rem;color:var(--mist);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line2);padding:.85rem 2.2rem;border-radius:100px;transition:all .3s;}
-.btno:hover{border-color:rgba(255,255,255,.22);color:var(--white);background:rgba(255,255,255,.04);}
-@keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
-
-.hscroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:0;animation:fu .9s 1.2s forwards;}
-.hscroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(255,255,255,.22),transparent);animation:scrl 2s ease-in-out infinite;}
-@keyframes scrl{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
-.hscroll-txt{font-size:.44rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);}
-
-/* ── TICKER ── */
-.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);}
-.ttrack{display:flex;animation:tick 28s linear infinite;white-space:nowrap;}
-.ticker:hover .ttrack{animation-play-state:paused;}
-.titem{display:flex;align-items:center;gap:1.5rem;font-size:.5rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);padding:.6rem 0;}
-.tdot{width:3px;height:3px;border-radius:50%;background:var(--dim);flex-shrink:0;}
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-
-/* ── STATS ── */
-.statsbar{background:var(--bg2);border-bottom:1px solid var(--line);}
-.statsgrid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
-.statc{padding:2.5rem 1.5rem;text-align:center;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .4s;}
-.statc:last-child{border-right:none;}
-.statc:hover{background:rgba(255,255,255,.02);}
-.statn{font-size:2.8rem;font-weight:800;color:var(--white);letter-spacing:-.02em;line-height:1;}
-.statl{font-size:.5rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-top:.5rem;}
-
-/* ── SECTIONS ── */
-section{padding:120px 0;}
-.wrap{max-width:1280px;margin:0 auto;padding:0 2rem;}
-.sec-pill{display:inline-flex;align-items:center;font-size:.5rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);border-radius:100px;padding:.28rem .9rem;margin-bottom:1.2rem;}
-.sec-h{font-size:clamp(2rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.0;letter-spacing:-.02em;}
-.sec-h em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--mist);}
-.sec-sub{font-size:.82rem;font-weight:300;color:var(--mid);line-height:1.85;margin-top:.9rem;}
+.wrap{width:min(1180px, calc(100% - 56px));margin-inline:auto;}
+.kicker{
+  margin:0 0 .8rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:750;
+  font-weight:700;
+  letter-spacing:-.045em;
+  line-height:.94;
+  color:var(--ink);
+  font-size:clamp(2.5rem, 5.4vw, 4.7rem);
+}
+.sec-sub{margin:.9rem 0 0;max-width:46ch;color:var(--muted);font-weight:300;font-size:1.02rem;}
 .center{text-align:center;}
-.center .sec-sub{max-width:560px;margin-left:auto;margin-right:auto;}
+.center .sec-sub{margin-inline:auto;}
+.lede{color:var(--ink);font-size:1.2rem;font-weight:500;letter-spacing:-.02em;margin:1rem 0 .6rem;}
+strong{color:var(--ink);font-weight:600;}
+.fine{margin:1.25rem 0 0;text-align:center;color:var(--dim);font-size:.78rem;letter-spacing:.04em;}
 
-/* ── ABOUT ── */
-#about{background:var(--bg);}
-.feat-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:1.5rem;}
-.feat-row.flip{direction:rtl;}
-.feat-row.flip>*{direction:ltr;}
-.feat-img{position:relative;min-height:460px;overflow:hidden;background:var(--bg3);}
-.feat-img img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05);transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s;}
-.feat-img:hover img{transform:scale(1.04);filter:grayscale(.5) contrast(1.1);}
-.feat-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--bg) 100%);}
-.feat-row.flip .feat-img::after{background:linear-gradient(to left,transparent 55%,var(--bg) 100%);}
-.feat-txt{padding:4rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg2);border-left:1px solid var(--line);}
-.feat-row.flip .feat-txt{border-left:none;border-right:1px solid var(--line);}
-.feat-tag{font-size:.5rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem;}
-.feat-title{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-.015em;}
-.feat-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--mist);}
-.feat-body{font-size:.82rem;font-weight:300;color:var(--mid);line-height:1.9;margin-top:1.2rem;}
-.feat-body strong{color:var(--bright);font-weight:600;}
-.feat-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem;}
-.fpill{font-size:.5rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mist);border:1px solid var(--line2);border-radius:100px;padding:.3rem .85rem;}
-.pillar-row{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem;}
-.pillar-item{padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:12px;display:flex;gap:1.2rem;align-items:flex-start;transition:border-color .4s,background .4s;}
-.pillar-item:hover{border-color:var(--line2);background:rgba(255,255,255,.02);}
-.pillar-num{font-size:.65rem;font-weight:800;color:var(--dim);flex-shrink:0;}
-.pillar-t{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bright);}
-.pillar-b{font-size:.76rem;font-weight:300;color:var(--mid);margin-top:.3rem;line-height:1.65;}
+.js .reveal{opacity:0;transform:translateY(28px);}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d, 0) * 90ms);}
 
-/* ── FIRMS — GLASS BENTO ── */
-#firms{background:var(--bg2);}
-.firms-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:3.5rem;}
-.firm-card{
-  border-radius:var(--r);
-  padding:2.8rem 1.5rem;
-  display:flex;flex-direction:column;align-items:center;
-  position:relative;overflow:hidden;text-decoration:none;
-  background:rgba(255,255,255,.045);
-  backdrop-filter:blur(20px) saturate(1.4);
-  -webkit-backdrop-filter:blur(20px) saturate(1.4);
-  border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 0 0 1px rgba(255,255,255,.04),0 8px 30px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.07);
-  transition:transform .4s,box-shadow .4s;
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:40;
+  height:var(--nav);
+  display:flex;align-items:center;
+  transition:background .35s, border-color .35s, backdrop-filter .35s;
+  border-bottom:1px solid transparent;
 }
-.firm-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);}
-.firm-card::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transform:skewX(-18deg);transition:left .7s cubic-bezier(.4,0,.2,1);}
-.firm-card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 16px 50px rgba(255,255,255,.07),0 0 100px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.12);}
-.firm-card:hover::after{left:160%;}
-.firm-card img{height:32px;width:auto;filter:grayscale(1) brightness(.45);transition:filter .5s,transform .4s;position:relative;z-index:1;}
-.firm-card:hover img{filter:grayscale(0) brightness(1.1) drop-shadow(0 0 16px rgba(255,255,255,.55));transform:scale(1.08);}
-.firm-name{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:1rem;transition:color .3s;position:relative;z-index:1;}
-.firm-card:hover .firm-name{color:var(--silk);}
-.firms-note{font-size:.56rem;color:var(--dim);text-align:center;margin-top:2rem;letter-spacing:.08em;opacity:.4;}
-
-/* ── DISCOUNT CODE ── */
-.code-wrap{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;}
-.code-label{font-size:.5rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);}
-.code-btn{display:inline-flex;align-items:center;gap:1rem;cursor:none;font-family:inherit;
-  background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.22);border-radius:100px;
-  padding:.5rem .55rem .5rem 1.4rem;color:var(--white);transition:border-color .3s,background .3s,box-shadow .3s;}
-.code-btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08);box-shadow:0 0 28px rgba(255,255,255,.06);}
-.code-val{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;}
-.code-act{display:inline-flex;align-items:center;gap:.4rem;background:var(--white);color:var(--bg);
-  font-size:.52rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.5rem 1rem;border-radius:100px;transition:background .3s;}
-.code-btn.copied .code-act{background:#6ee7b7;}
-
-/* ── CHART ── */
-#chart{background:var(--bg);}
-.chart-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
-.live-badge{display:flex;align-items:center;gap:.6rem;font-size:.52rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);}
-.ldot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 8px rgba(110,231,183,.4);animation:ldotblink 1.5s ease-in-out infinite;}
-@keyframes ldotblink{0%,100%{opacity:1;}50%{opacity:.3;}}
-.chartbox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
-
-/* ── BLOG ── */
-#blog{background:var(--bg2);}
-.blog-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem;}
-.bfilters{display:flex;gap:.4rem;flex-wrap:wrap;}
-.bf{font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);background:none;border:1px solid var(--line);border-radius:100px;padding:.38rem 1rem;cursor:none;transition:all .3s;}
-.bf:hover,.bf.on{color:var(--white);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);}
-.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
-.bcard{background:var(--bg2);padding:2.5rem;display:flex;flex-direction:column;cursor:none;transition:background .4s;position:relative;overflow:hidden;}
-.bcard::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--white);transition:width .5s cubic-bezier(.4,0,.2,1);}
-.bcard:hover{background:rgba(255,255,255,.02);}
-.bcard:hover::after{width:100%;}
-.bcard.feat{grid-column:span 2;}
-.bcat{font-size:.48rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.8rem;}
-.btitle{font-size:1rem;font-weight:700;color:var(--white);line-height:1.3;letter-spacing:-.01em;}
-.bcard.feat .btitle{font-size:1.4rem;}
-.bexc{font-size:.78rem;font-weight:300;color:var(--mid);line-height:1.8;margin-top:.7rem;flex:1;}
-.bfoot{display:flex;justify-content:space-between;align-items:center;margin-top:1.75rem;padding-top:1.2rem;border-top:1px solid var(--line);}
-.bdate{font-size:.46rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);}
-.bread{font-size:.46rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);transform:translateX(-6px);opacity:0;transition:transform .3s,opacity .3s;}
-.bcard:hover .bread{transform:translateX(0);opacity:1;}
-
-/* ── MODAL ── */
-#modal{position:fixed;inset:0;z-index:8000;background:rgba(8,8,8,.97);backdrop-filter:blur(24px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s;}
-#modal.open{opacity:1;pointer-events:all;}
-.minner{max-width:780px;margin:0 auto;padding:7rem 2.5rem 6rem;}
-.mclose{position:fixed;top:2rem;right:2.5rem;font-size:.52rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);background:none;border:1px solid var(--line);border-radius:100px;padding:.42rem 1rem;cursor:none;transition:color .3s,border-color .3s;z-index:8001;}
-.mclose:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
-.mcat{font-size:.5rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);}
-.mtitle{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;color:var(--white);line-height:1.1;margin-top:.6rem;letter-spacing:-.02em;}
-.mmeta{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-top:.8rem;display:flex;gap:2rem;}
-.mdiv{width:40px;height:1px;background:var(--dim);opacity:.4;margin:2.5rem 0;}
-.mbody{font-size:1rem;font-weight:300;line-height:2;color:var(--silk);}
-.mbody h3{font-size:1rem;font-weight:700;color:var(--white);letter-spacing:-.01em;margin:2.5rem 0 .7rem;}
-.mbody p{margin-bottom:1.2rem;}
-.mbody strong{color:var(--white);font-weight:600;}
-.mbody blockquote{border-left:2px solid var(--line2);padding-left:1.75rem;color:var(--mid);font-style:italic;margin:1.75rem 0;}
-.mbody ul{margin:1rem 0 1.2rem 1.5rem;}
-.mbody li{margin-bottom:.5rem;}
-
-/* ── FOLLOW ── */
-#follow{background:var(--bg);}
-.follow-box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);padding:7rem 2rem;text-align:center;}
-.follow-box::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.035) 0%,transparent 70%);transform:translate(-50%,-50%);pointer-events:none;animation:fbglow 5s ease-in-out infinite;}
-@keyframes fbglow{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}
-.follow-box::after{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);}
-.fbg-word{position:absolute;bottom:-4rem;left:50%;transform:translateX(-50%);font-size:clamp(6rem,22vw,20rem);font-weight:800;color:rgba(255,255,255,.022);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-.04em;line-height:1;}
-.ftitle{font-size:clamp(2.2rem,6vw,5rem);font-weight:800;color:var(--white);line-height:1;letter-spacing:-.03em;position:relative;}
-.ftitle em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--mist);}
-.fsub{font-size:.85rem;font-weight:300;color:var(--mid);margin-top:.85rem;position:relative;}
-.soc-row{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:3rem;position:relative;}
-.soc{display:flex;align-items:center;gap:.65rem;padding:.75rem 1.5rem;border-radius:100px;font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--silk);border:1px solid var(--line2);background:rgba(255,255,255,.04);position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s,transform .3s;}
-.soc::before{content:'';position:absolute;inset:0;border-radius:100px;background:var(--white);transform:translateY(101%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
-.soc:hover{border-color:rgba(255,255,255,.22);box-shadow:0 0 24px rgba(255,255,255,.06);transform:translateY(-2px);}
-.soc:hover::before{transform:translateY(0);}
-.soc svg,.soc span{position:relative;z-index:1;transition:color .4s;}
-.soc:hover svg,.soc:hover span{color:var(--bg);}
-
-/* ── CONTACT ── */
-#contact{background:var(--bg2);}
-.contact-c{display:flex;flex-direction:column;align-items:center;text-align:center;}
-.cbody{font-size:.85rem;font-weight:300;color:var(--mid);line-height:1.85;max-width:500px;margin-top:1rem;}
-.cemail{display:inline-flex;align-items:center;gap:.75rem;margin-top:2.5rem;padding:.9rem 2.5rem;border-radius:100px;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);border:1px solid var(--line2);background:rgba(255,255,255,.04);transition:all .4s;}
-.cemail:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);box-shadow:0 0 28px rgba(255,255,255,.06);}
-
-/* ── FOOTER ── */
-footer{border-top:1px solid var(--line);background:var(--bg);}
-.footer-bottom{max-width:1280px;margin:0 auto;padding:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-.flogo{font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);}
-.fcopy{font-size:.5rem;color:var(--dim);opacity:.45;letter-spacing:.1em;}
-.flinks{display:flex;gap:1.5rem;}
-.flinks a{font-size:.5rem;color:var(--dim);opacity:.45;letter-spacing:.12em;text-transform:uppercase;transition:opacity .3s;}
-.flinks a:hover{opacity:1;}
-
-/* ── SCROLL REVEAL — start visible, animate in ── */
-.rv {opacity:0;transform:translateY(32px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.rvl{opacity:0;transform:translateX(-32px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.rvr{opacity:0;transform:translateX(32px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.rv.in,.rvl.in,.rvr.in{opacity:1;transform:translate(0,0);}
-.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
-.d4{transition-delay:.28s;}.d5{transition-delay:.35s;}.d6{transition-delay:.42s;}
-.d7{transition-delay:.49s;}.d8{transition-delay:.56s;}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .nlinks{display:none;}#nmb{display:block;}
-  section{padding:80px 0;}
-  .feat-row,.feat-row.flip{grid-template-columns:1fr;direction:ltr;}
-  .feat-row.flip .feat-txt{border-right:none;border-top:1px solid var(--line);}
-  .feat-txt{border-left:none!important;border-top:1px solid var(--line);padding:2.5rem 1.5rem;}
-  .feat-img{min-height:300px;}
-  .feat-img::after,.feat-row.flip .feat-img::after{background:linear-gradient(to bottom,transparent 50%,var(--bg) 100%);}
-  .firms-bento{grid-template-columns:repeat(2,1fr);}
-  .bgrid{grid-template-columns:1fr;}
-  .bcard.feat{grid-column:span 1;}
-  .statsgrid{grid-template-columns:repeat(2,1fr);}
-  .follow-box{padding:5rem 1.5rem;}
-  .footer-bottom{justify-content:center;text-align:center;flex-direction:column;}
+.nav.scrolled{
+  background:rgba(5,5,5,.78);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--line);
 }
-@media(max-width:560px){
-  .hh1{font-size:3rem;}
-  .firms-bento{grid-template-columns:repeat(2,1fr);}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(1180px, calc(100% - 56px));}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--ink);font-family:var(--display);font-weight:700;letter-spacing:.08em;font-size:.95rem;}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:#111 url("about.png") center 16% / 260% no-repeat;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 0 16px rgba(255,255,255,.22);
+  flex:none;
+}
+.nav-links{display:flex;align-items:center;gap:.15rem;}
+.nav-links a{
+  color:var(--muted);
+  font-size:.92rem;
+  font-weight:500;
+  padding:.38rem .72rem;
+  border-radius:999px;
+  transition:color .25s, background .25s;
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.on{background:#f3f3f3;color:#0b0b0b;}
+.nav-cta{display:flex;align-items:center;gap:.55rem;}
+.nav-toggle{
+  display:none;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:transparent;
+  align-items:center;justify-content:center;flex-direction:column;gap:6px;
+}
+.nav-toggle span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .3s, opacity .3s;}
+.nav.open .nav-toggle span:first-child{transform:translateY(3.7px) rotate(45deg);}
+.nav.open .nav-toggle span:last-child{transform:translateY(-3.7px) rotate(-45deg);}
+.nav-panel{
+  display:none;
+  position:absolute;left:0;right:0;top:var(--nav);
+  background:rgba(6,6,6,.96);
+  border-bottom:1px solid var(--line);
+  padding:1rem 1.4rem 1.4rem;
+  z-index:45;
+}
+.nav.open .nav-panel{display:block;}
+.nav-panel > a{display:block;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.05rem;}
+.nav-panel .panel-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;}
+.nav-panel .panel-cta .btn{border-bottom:0;}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+  min-height:48px;padding:0 1.15rem 0 1.25rem;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  transition:transform .3s, box-shadow .3s, background .3s, border-color .3s, color .3s;
+}
+.btn-solid{background:#f4f4f4;color:#0c0c0c;}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff, 0 10px 40px rgba(255,255,255,.18);}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border-color:rgba(255,255,255,.22);}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px);}
+.arr{
+  width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#111;color:#fff;
+  font-size:.9rem;letter-spacing:0;
+}
+.btn-ghost .arr{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;}
+.pill{
+  display:inline-flex;align-items:center;gap:.55rem;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:#d8d8d8;
+  border-radius:999px;
+  padding:.4rem .85rem .4rem .5rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.pulse{
+  width:7px;height:7px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.7);
+  animation:ping 2.2s ease-out infinite;
+}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.55);}
+  100%{box-shadow:0 0 0 8px rgba(255,255,255,0);}
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:calc(100svh - var(--nav) - 8px);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(8px);}
+.orb-a{
+  width:min(720px, 80vw);height:min(720px, 80vw);
+  top:-220px;left:42%;
+  background:radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.05) 42%, transparent 68%);
+}
+.orb-b{
+  width:480px;height:480px;right:6%;top:8%;
+  background:radial-gradient(circle, rgba(255,255,255,.16), transparent 62%);
+}
+.gridbg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:84px 84px;
+  mask-image:radial-gradient(ellipse at 65% 45%, #000 15%, transparent 72%);
+}
+.heroline{position:absolute;left:0;right:0;bottom:8%;width:100%;height:42%;opacity:.45;pointer-events:none;}
+.heroline path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.25;}
+.hero-visual{
+  position:absolute;top:0;right:0;bottom:0;width:min(58%, 860px);
+  pointer-events:none;
+}
+.hero-visual img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;
+  filter:grayscale(1) contrast(1.08);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 26%, #000 78%, transparent 100%);
+}
+.hero-visual::after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 58% 18%, rgba(255,255,255,.28), transparent 42%),
+    linear-gradient(to top, #050505, transparent 28%);
+  mix-blend-mode:screen;
+}
+.finder{position:absolute;inset:12% 10% 16% 22%;pointer-events:none;}
+.finder i{position:absolute;width:22px;height:22px;border:1px solid rgba(255,255,255,.55);}
+.finder i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;}
+.finder i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;}
+.finder i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;}
+.finder i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;}
+.hero-cap{
+  position:absolute;left:24%;bottom:14%;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);
+}
+.floaters{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.flo{
+  position:absolute;
+  color:rgba(255,255,255,.42);
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:.08em;
+  transform:translate3d(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px), 0);
+  will-change:transform;
+}
+.flo-in{display:inline-block;animation:drift 13s ease-in-out infinite;}
+.flo:nth-child(2n) .flo-in{animation-duration:17s;animation-delay:-6s;}
+.flo:nth-child(3n) .flo-in{animation-duration:11s;animation-delay:-2s;}
+@keyframes drift{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+.flo.box .flo-in{
+  border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .45rem;
+  border-radius:7px;
+}
+.hero-copy{
+  position:relative;z-index:5;
+  width:min(600px, 46vw);
+  margin:auto auto auto max(28px, calc((100% - 1180px) / 2));
+  padding:3.5rem 0 2rem;
+  max-width:600px;
+}
+.hero h1{
+  margin:.9rem 0 0;
+  font-family:var(--display);
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.86;
+  font-size:clamp(4rem, 7.6vw, 8.1rem);
+  color:transparent;
+  background:linear-gradient(180deg, #fff 10%, #fff 48%, #b9b9b9 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 28px rgba(255,255,255,.16));
+}
+.hero h1 .dim{
+  display:block;
+  font-weight:650;
+  font-weight:600;
+  background:linear-gradient(180deg, #f7f7f7 0%, #8e8e8e 130%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero-sub{margin:1.35rem 0 0;max-width:42ch;font-size:1.05rem;font-weight:300;line-height:1.7;color:#c6c6c6;}
+.micro{display:flex;flex-wrap:wrap;gap:.45rem 0;list-style:none;padding:0;margin:1.15rem 0 0;}
+.micro li{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf;}
+.micro li:not(:last-child)::after{content:"·";margin:0 .65rem;color:#666;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;}
+.hero-foot{
+  position:relative;z-index:5;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:0 0 1.4rem;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+}
+.follow-mini{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;}
+.follow-mini a{color:#cfcfcf;}
+.follow-mini a:hover{color:#fff;}
+.scrollhint{display:inline-flex;align-items:center;gap:.55rem;color:#cfcfcf;}
+.scrollhint span{animation:bob 1.8s ease-in-out infinite;display:inline-block;}
+@keyframes bob{50%{transform:translateY(4px);}}
+
+.rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both;}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+/* STATS */
+.stats{position:relative;border-top:1px solid var(--line);overflow:hidden;}
+.stats-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:100% 100%, 25% 100%;
+  mask-image:linear-gradient(#000, transparent);
+}
+.ghost{
+  position:absolute;left:-1%;bottom:-46%;
+  font-family:var(--display);font-weight:800;letter-spacing:-.06em;
+  font-size:18vw;line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.07);
+  pointer-events:none;user-select:none;
+}
+.stats-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:2.6rem 1.2rem 2.3rem;border-left:1px solid var(--line);}
+.stat:first-child{border-left:0;}
+.stat b{
+  display:block;
+  font-family:var(--display);font-weight:800;letter-spacing:-.05em;
+  font-size:clamp(2.8rem, 4.6vw, 4.4rem);line-height:.9;color:#fff;
+  text-shadow:0 0 24px rgba(255,255,255,.22);
+}
+.stat span{
+  display:block;margin-top:.55rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+}
+
+/* MARQUEE + TAPE */
+.mq{overflow:hidden;border-top:1px solid var(--line);background:#050505;}
+.mq-track{display:flex;width:max-content;animation:mq 46s linear infinite;}
+.mq:hover .mq-track{animation-play-state:paused;}
+.mq-group{display:flex;align-items:center;gap:1.4rem;padding-right:1.4rem;}
+.mq-group span{
+  font-family:var(--display);font-weight:800;letter-spacing:-.045em;
+  font-size:clamp(3.2rem, 7vw, 6.4rem);line-height:1;color:#f5f5f5;
+  text-transform:uppercase;white-space:nowrap;
+}
+.mq .dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 16px rgba(255,255,255,.6);}
+.mq.outline{border-bottom:1px solid var(--line);}
+.mq.outline .mq-track{animation-duration:58s;animation-direction:reverse;}
+.mq.outline .mq-group span{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.55);
+  font-size:clamp(1.6rem, 3.4vw, 2.6rem);
+  letter-spacing:.02em;
+}
+@keyframes mq{to{transform:translateX(-50%);}}
+
+.tape{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;
+  min-height:58px;padding:0 1.25rem;
+  border-top:1px solid var(--line);
+  background:#070707;
+}
+.tape-live{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#eee;
+}
+.tape-marq{overflow:hidden;mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);}
+.tape-track{display:flex;gap:1.1rem;width:max-content;animation:mq 32s linear infinite;align-items:center;}
+.tape-track span{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd;white-space:nowrap;
+}
+.tape-track i{width:4px;height:4px;border-radius:50%;background:#fff;flex:none;opacity:.7;}
+.tape-quote{text-align:right;min-width:7.5rem;}
+.tape-px{display:block;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:-.04em;color:#fff;line-height:1;}
+.tape-k{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;}
+
+/* SECTIONS */
+.block{position:relative;padding:7.5rem 0;}
+.block .orb-sec{
+  position:absolute;left:50%;top:10%;width:560px;height:420px;transform:translateX(-50%);
+  background:radial-gradient(ellipse, rgba(255,255,255,.09), transparent 68%);
+  filter:blur(8px);pointer-events:none;
+}
+
+.about-grid{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:3.5rem;align-items:center;}
+.still{margin:0;position:relative;border-radius:22px;overflow:hidden;min-height:420px;border:1px solid var(--line);}
+.still img{
+  width:100%;height:100%;min-height:420px;object-fit:cover;object-position:center 18%;
+  filter:grayscale(1) contrast(1.08);
+}
+.still::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.28), transparent 55%);
+  mix-blend-mode:screen;pointer-events:none;
+}
+.still figcaption{
+  position:absolute;left:1rem;bottom:1rem;z-index:1;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#eee;
+}
+.about-copy p{margin:0 0 .9rem;font-weight:300;font-size:1.02rem;line-height:1.75;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.2rem 0 0;}
+.chips li{
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#ddd;
+}
+
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.8rem;}
+.card{
+  padding:1.6rem 1.45rem 1.5rem;min-height:250px;
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,.1), transparent 55%),
+    rgba(255,255,255,.03);
+}
+.card .num{
+  font-family:var(--display);font-weight:800;font-size:2.4rem;letter-spacing:-.05em;color:rgba(255,255,255,.28);
+}
+.card h3{position:relative;z-index:3;margin:.4rem 0 .45rem;color:#fff;font-family:var(--display);font-size:1.55rem;letter-spacing:-.03em;}
+.card p{position:relative;z-index:3;margin:0;font-weight:300;color:#c8c8c8;}
+
+.glass{
+  position:relative;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+  overflow:hidden;
+  transition:border-color .35s, transform .35s, box-shadow .35s;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(200px circle at var(--lx, 50%) var(--ly, 0%), rgba(255,255,255,.18), transparent 62%);
+}
+.glass::after{
+  content:"";position:absolute;top:0;left:12%;right:12%;height:1px;z-index:3;pointer-events:none;opacity:.4;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+}
+.glass:hover{
+  border-color:rgba(255,255,255,.5);
+  transform:translateY(-4px);
+  box-shadow:0 22px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.glass:hover::before,.glass:hover::after{opacity:1;}
+.card.glass{
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,.1), transparent 55%),
+    rgba(255,255,255,.03);
+}
+
+.code-row{display:flex;justify-content:center;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem;}
+.code-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);}
+.code-btn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:rgba(255,255,255,.04);
+  border:1px dashed rgba(255,255,255,.35);
+  border-radius:999px;
+  padding:.35rem .4rem .35rem 1rem;
+  color:#fff;
+}
+.code-btn:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+.code-val{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.code-act{
+  background:#f4f4f4;color:#111;border-radius:999px;
+  padding:.45rem .8rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.code-btn.copied{border-style:solid;border-color:#fff;}
+
+.firms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2.4rem;}
+.firm{
+  min-height:176px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;
+  padding:1.3rem 1rem 1.15rem;text-align:center;
+}
+.firm img{
+  height:68px;width:auto;max-width:78%;object-fit:contain;position:relative;z-index:1;
+  filter:grayscale(1) contrast(1.25) brightness(1.05);
+  mix-blend-mode:screen;
+  transition:transform .4s, filter .4s;
+}
+.firm img.invert{filter:grayscale(1) invert(1) contrast(1.15);transform:scale(2.05);}
+.firm:hover img{transform:scale(1.06);filter:grayscale(1) contrast(1.35) brightness(1.25);}
+.firm:hover img.invert{filter:grayscale(1) invert(1) contrast(1.25) brightness(1.15);transform:scale(2.15);}
+.firm img.mark{transform:scale(1.7);}
+.firm:hover img.mark{transform:scale(1.82);filter:grayscale(1) contrast(1.35) brightness(1.35);}
+.firm-name{position:relative;z-index:3;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#d5d5d5;}
+
+/* PROOF */
+.proof-grid{display:grid;grid-template-columns:1fr .92fr;gap:3.5rem;align-items:center;}
+.proof-copy p{font-weight:300;font-size:1.02rem;line-height:1.75;}
+.horizon{position:relative;display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.3rem;}
+.horizon::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg, #fff, rgba(255,255,255,.15));
+}
+.horizon div{position:relative;max-width:18ch;}
+.horizon div:last-child{text-align:right;}
+.horizon b{display:block;color:#fff;font-family:var(--mono);font-weight:500;letter-spacing:.08em;}
+.horizon span{font-size:.85rem;color:var(--dim);}
+.horizon div::before{
+  content:"";position:absolute;top:-1.55rem;width:9px;height:9px;border-radius:50%;background:#fff;
+  box-shadow:0 0 14px rgba(255,255,255,.85);
+}
+.horizon div:last-child::before{right:0;}
+
+.cert-stage{perspective:1100px;}
+.cert{position:relative;border-radius:22px;transform-style:preserve-3d;transition:transform .45s ease;}
+.cert-glow{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;}
+.cert-glow::before{
+  content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg, transparent 0 72%, rgba(255,255,255,.95) 84%, transparent 94%);
+  animation:spin 3.4s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.cert-inner{
+  position:relative;z-index:1;margin:1px;border-radius:21px;overflow:hidden;
+  min-height:460px;padding:1.6rem 1.5rem 1.4rem;
+  background:
+    radial-gradient(420px 180px at 50% 0%, rgba(255,255,255,.1), transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,.025) 4px),
+    #0b0b0b;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), inset 0 0 0 8px #0b0b0b, inset 0 0 0 9px rgba(255,255,255,.14);
+}
+.cert-inner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(260px circle at var(--lx, 50%) var(--ly, 20%), rgba(255,255,255,.16), transparent 60%);
+}
+.cert-top,.cert-row,.cert-foot{position:relative;z-index:1;}
+.cert-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#cfcfcf;}
+.cert h3{
+  position:relative;z-index:1;margin:1.6rem 0 .4rem;
+  font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.95;
+  font-size:clamp(2rem, 3vw, 2.7rem);color:#fff;
+}
+.cert-note{position:relative;z-index:1;margin:0 0 1.3rem;color:#c8c8c8;font-weight:300;max-width:36ch;}
+.cert-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;margin-top:.4rem;}
+.cert-row span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#777;}
+.cert-row b{display:block;margin-top:.2rem;color:#fff;font-weight:550;font-weight:500;}
+.stamp{
+  position:absolute;right:1.3rem;top:7.2rem;z-index:2;
+  border:2px solid rgba(255,255,255,.7);color:rgba(255,255,255,.85);
+  padding:.4rem .7rem;letter-spacing:.22em;text-transform:uppercase;
+  font-family:var(--mono);font-size:.72rem;font-weight:500;
+  transform:rotate(-8deg);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+  background:rgba(0,0,0,.25);
+}
+.cert-wm{
+  position:absolute;right:-8%;bottom:-18%;width:78%;opacity:.16;
+  filter:grayscale(1) contrast(1.1);pointer-events:none;
+  mask-image:linear-gradient(to top, transparent, #000 40%);
+}
+.cert-foot{
+  display:flex;align-items:center;gap:.7rem;margin-top:1.5rem;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#ddd;
+}
+.seal{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700;font-size:.72rem;
+}
+
+/* CHART */
+.chart-block{padding-bottom:6rem;}
+.stage-light{position:relative;margin-top:2.6rem;padding-top:4.2rem;}
+.beam,.beam-soft{position:absolute;left:50%;top:0;transform:translateX(-50%);pointer-events:none;}
+.beam{
+  width:min(420px, 56%);height:230px;
+  background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+  clip-path:polygon(42% 0, 58% 0, 92% 100%, 8% 100%);
+  filter:blur(22px);opacity:.95;
+}
+.beam-soft{
+  width:min(980px, 108%);height:340px;
+  background:linear-gradient(180deg, rgba(255,255,255,.22), transparent 72%);
+  clip-path:polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+  filter:blur(30px);
+}
+.monitor::before{
+  content:"";position:absolute;z-index:3;left:50%;top:-6px;transform:translateX(-50%);
+  width:42%;height:28px;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.8), transparent 70%);
+  filter:blur(6px);
+}
+.monitor{
+  position:relative;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;
+  background:#070707;
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2);
+  overflow:hidden;
+}
+.monitor-top{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.7rem .9rem;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#ddd;
+}
+.dots{display:flex;gap:6px;margin-right:.4rem;}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3a3a3a;display:block;}
+.dots i:first-child{background:#d9d9d9;}
+.monitor-live{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;}
+.screen{position:relative;height:min(68vh, 620px);min-height:420px;background:#070707;}
+#tvchart{height:100%;filter:grayscale(1) contrast(1.15) brightness(1.08);}
+.chart-fallback{
+  position:absolute;inset:0;display:grid;place-items:center;margin:0;
+  color:var(--dim);font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;
+}
+.screen:has(iframe) .chart-fallback{display:none;}
+
+/* JOURNAL */
+.blog-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem;}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;}
+.filters button{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:.4rem .8rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.filters button.on,.filters button:hover{color:#0c0c0c;background:#f3f3f3;border-color:#f3f3f3;}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.post[data-feat="true"]{grid-column:span 2;}
+.posts.is-filtered .post[data-feat="true"]{grid-column:auto;}
+.post.is-out{display:none;}
+.post{padding:0;text-align:left;background:rgba(255,255,255,.03);}
+.post-hit{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;
+  width:100%;min-height:230px;padding:1.45rem 1.35rem 1.2rem;
+  background:transparent;border:0;text-align:left;color:inherit;position:relative;z-index:3;
+}
+.post h3{margin:0;color:#fff;font-family:var(--display);font-size:1.35rem;letter-spacing:-.03em;line-height:1.15;}
+.post[data-feat="true"] h3{font-size:1.8rem;}
+.post .excerpt{margin:0;font-weight:300;color:#c4c4c4;flex:1;}
+.post-meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#777;}
+.post-body{display:none;}
+
+.modal{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(0,0,0,.84);
+  backdrop-filter:blur(18px);
+  overflow:auto;
+  opacity:0;pointer-events:none;transition:opacity .35s;
+}
+.modal.open{opacity:1;pointer-events:auto;}
+.modal-inner{width:min(760px, calc(100% - 40px));margin:0 auto;padding:6.5rem 0 4rem;}
+.mclose{
+  position:fixed;top:1.3rem;right:1.3rem;z-index:81;
+  background:transparent;border:1px solid var(--line);color:#ddd;
+  border-radius:999px;padding:.5rem .9rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+}
+.mclose:hover{color:#000;background:#fff;}
+.mtitle{margin:.4rem 0 0;font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2rem, 4vw, 3.3rem);color:#fff;}
+.mmeta{margin-top:.7rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#888;}
+.mbody{margin-top:1.8rem;color:#dedede;font-weight:300;font-size:1.05rem;line-height:1.8;}
+.mbody h3{margin:1.8rem 0 .5rem;color:#fff;font-family:var(--display);font-size:1.25rem;letter-spacing:-.03em;}
+.mbody p{margin:0 0 1rem;}
+.mbody blockquote{margin:1.2rem 0;padding:.2rem 0 .2rem 1rem;border-left:2px solid rgba(255,255,255,.45);color:#cfcfcf;}
+.mbody ul{margin:0 0 1rem 1.1rem;padding:0;}
+.mbody li{margin:.35rem 0;}
+
+/* FOOTER */
+.lets-wrap{overflow:hidden;border-top:1px solid var(--line);padding-top:1.5rem;}
+.lets{
+  margin:0;
+  text-align:center;
+  font-family:var(--display);font-weight:800;letter-spacing:-.065em;line-height:.78;
+  font-size:clamp(4.6rem, 16vw, 14rem);
+  color:transparent;
+  background:linear-gradient(180deg, #fff 0%, #fff 42%, #8a8a8a 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(255,255,255,.12));
+}
+.foot{padding:1.5rem 0 2.2rem;text-align:center;}
+.foot .sec-sub{margin-inline:auto;}
+.foot-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem;}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;}
+.socials a{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;
+  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#e8e8e8;
+  transition:background .3s, color .3s, border-color .3s;
+}
+.socials a:hover{background:#fff;color:#000;border-color:#fff;}
+.socials svg{display:block;}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:1.1rem 0 1.3rem;border-top:1px solid var(--line);
+  color:#6e6e6e;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.foot-links{display:flex;gap:1rem;}
+.foot-links a:hover{color:#fff;}
+
+:focus-visible{outline:1px solid #fff;outline-offset:3px;}
+
+@media (max-width:980px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-toggle{display:flex;}
+  .hero-visual{position:relative;width:100%;height:30vh;min-height:200px;}
+  .hero h1{font-size:clamp(3rem, 13.2vw, 4.3rem);}
+  .hero-cap{display:none;}
+  .hero-copy{padding-top:.35rem;padding-bottom:.4rem;}
+  .floaters{height:30vh;}
+  .flo{display:none;}
+  .flo.edge{display:block;}
+  .hero-visual img{mask-image:linear-gradient(to bottom, #000 55%, transparent 98%);}
+  .finder{inset:8% 8% 18% 8%;}
+  .hero{min-height:0;}
+  .hero-copy{
+    width:min(1180px, calc(100% - 32px));
+    max-width:none;
+    margin-left:auto;margin-right:auto;
+    padding-top:.5rem;
+  }
+  .about-grid,.proof-grid,.method-grid{grid-template-columns:1fr;}
+  .firms-grid{grid-template-columns:repeat(2,1fr);}
+  .posts{grid-template-columns:1fr;}
+  .post[data-feat="true"]{grid-column:auto;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat:nth-child(odd){border-left:0;}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line);}
+  .still,.still img{min-height:300px;}
+  .block{padding:4.6rem 0;}
+  .screen{min-height:380px;height:70vh;}
+}
+@media (max-width:640px){
+  body{padding:8px;}
+  .shell{border-radius:16px;}
+  .wrap,.nav-bar{width:min(1180px, calc(100% - 32px));}
+  .hero h1{font-size:clamp(3.3rem, 16vw, 4.6rem);}
+  .hero-foot{flex-direction:column;align-items:flex-start;}
+  .tape{grid-template-columns:auto 1fr;padding:.65rem 1rem;}
+  .tape-marq{display:none;}
+  .firms-grid{gap:8px;}
+  .cert-inner{min-height:0;}
+  .stamp{top:1rem;right:.8rem;font-size:.6rem;}
+  .lets{font-size:clamp(3.4rem, 18vw, 5rem);}
+  .foot-bottom{justify-content:center;text-align:center;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .mq-track{transform:none !important;}
+  .js .reveal{opacity:1;transform:none;}
 }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="cr"></div><div id="cd"></div>
+<div class="shell">
+  <header class="nav" id="nav">
+    <div class="nav-bar">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> SwagKong</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="on">Home</a>
+        <a href="#about">About</a>
+        <a href="#method">Method</a>
+        <a href="#firms">Firms</a>
+        <a href="#chart">Chart</a>
+        <a href="#blog">Journal</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="https://x.com/HelloSwagkong" target="_blank" rel="noopener noreferrer">@HelloSwagkong</a>
+        <a class="btn btn-solid" href="#contact">Let's Talk <span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.2 11.8 7 8 10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navpanel" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-panel" id="navpanel">
+      <a href="#about">About</a>
+      <a href="#method">Method</a>
+      <a href="#firms">Firms</a>
+      <a href="#chart">Chart</a>
+      <a href="#blog">Journal</a>
+      <div class="panel-cta">
+        <a class="btn btn-ghost" href="https://x.com/HelloSwagkong" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="btn btn-solid" href="#contact">Let's Talk <span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.2 11.8 7 8 10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </header>
 
-<!-- MODAL -->
-<div id="modal">
-  <button class="mclose" id="mcl">✕ &nbsp;Close</button>
-  <div class="minner">
-    <div class="mcat" id="mcat"></div>
-    <div class="mtitle" id="mtitle"></div>
-    <div class="mmeta"><span id="mdate"></span><span id="mread"></span></div>
-    <div class="mdiv"></div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
+      <div class="gridbg" aria-hidden="true"></div>
+      <svg class="heroline" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 250 C 160 250, 220 140, 340 160 S 520 300, 680 210 S 900 40, 1100 120 1440 200 1440 200"/>
+      </svg>
+      <figure class="hero-visual">
+        <img src="about.png" alt="Swag Kong mascot, a gorilla in a black cap and dark sunglasses" width="1920" height="1080" fetchpriority="high">
+        <span class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <figcaption class="hero-cap">SwagKong · Est. 2014</figcaption>
+      </figure>
+      <div class="floaters" aria-hidden="true">
+        <span class="flo box edge" data-d="18" style="left:2.2%;top:30%"><span class="flo-in">15m</span></span>
+        <span class="flo" data-d="14" style="left:22%;top:7%"><span class="flo-in">XAU/USD</span></span>
+        <span class="flo box edge" data-d="26" style="right:2.4%;top:7%"><span class="flo-in">2014</span></span>
+        <span class="flo" data-d="32" style="right:2.4%;bottom:11%"><span class="flo-in">LL</span></span>
+        <span class="flo" data-d="20" style="right:2.4%;top:38%"><span class="flo-in">HH</span></span>
+      </div>
+      <div class="wrap hero-copy">
+        <p class="pill rise"><span class="pulse" aria-hidden="true"></span> Prop firm trading · Since 2014</p>
+        <h1 class="rise d1">Make It<br>Simple.<span class="dim">Execute.</span></h1>
+        <p class="hero-sub rise d2">Real prop firm experience since 2014. No theory, no noise — just discipline and setups that actually work.</p>
+        <ul class="micro rise d3">
+          <li>XAU/USD</li>
+          <li>15-min price action</li>
+          <li>Rule #1 · Keep It Simple</li>
+        </ul>
+        <div class="hero-actions rise d4">
+          <a class="btn btn-solid" href="#contact">Let's Talk <span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.2 11.8 7 8 10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="#blog">Read the Journal</a>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="follow-mini">
+          <span>Follow</span>
+          <a href="https://www.instagram.com/hello.swagkong/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/HelloSwagkong" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.tiktok.com/@swagkong_" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.youtube.com/@SwagKongg" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+        <a class="scrollhint" href="#stats">Scroll to explore <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Record">
+      <div class="stats-bg" aria-hidden="true"></div>
+      <div class="ghost" aria-hidden="true">EXECUTE</div>
+      <div class="stats-grid">
+        <div class="stat reveal"><b data-count="10" data-suffix="+">10+</b><span>Years in markets</span></div>
+        <div class="stat reveal" style="--d:1"><b data-count="8">8</b><span>Prop firms traded</span></div>
+        <div class="stat reveal" style="--d:2"><b data-count="15">15</b><span>Minute · XAU/USD</span></div>
+        <div class="stat reveal" style="--d:3"><b data-count="1">1</b><span>Rule — simplicity</span></div>
+      </div>
+    </section>
+
+    <div class="mq" aria-hidden="true">
+      <div class="mq-track">
+        <div class="mq-group">
+          <span>Trade Smart</span><i class="dot"></i>
+          <span>No Noise</span><i class="dot"></i>
+          <span>Discipline First</span><i class="dot"></i>
+          <span>Execution Matters</span><i class="dot"></i>
+          <span>Keep It Simple</span><i class="dot"></i>
+          <span>Real Experience</span><i class="dot"></i>
+          <span>XAU/USD</span><i class="dot"></i>
+          <span>Since 2014</span><i class="dot"></i>
+        </div>
+        <div class="mq-group">
+          <span>Trade Smart</span><i class="dot"></i>
+          <span>No Noise</span><i class="dot"></i>
+          <span>Discipline First</span><i class="dot"></i>
+          <span>Execution Matters</span><i class="dot"></i>
+          <span>Keep It Simple</span><i class="dot"></i>
+          <span>Real Experience</span><i class="dot"></i>
+          <span>XAU/USD</span><i class="dot"></i>
+          <span>Since 2014</span><i class="dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="tape" role="region" aria-label="Gold price ticker">
+      <div class="tape-live"><span class="pulse" aria-hidden="true"></span> Live</div>
+      <div class="tape-marq" aria-hidden="true">
+        <div class="tape-track">
+          <span>XAU/USD</span><i></i><span>15-minute price action</span><i></i><span>Rule #1 keep it simple</span><i></i><span>Since 2014</span><i></i>
+          <span>XAU/USD</span><i></i><span>15-minute price action</span><i></i><span>Rule #1 keep it simple</span><i></i><span>Since 2014</span><i></i>
+        </div>
+      </div>
+      <div class="tape-quote">
+        <span class="tape-px" id="spot">—</span>
+        <span class="tape-k">XAU spot</span>
+      </div>
+    </div>
+
+    <div class="mq outline" aria-hidden="true">
+      <div class="mq-track">
+        <div class="mq-group">
+          <span>Make It Simple</span><i class="dot"></i>
+          <span>Execute</span><i class="dot"></i>
+          <span>Rule #1</span><i class="dot"></i>
+          <span>Price Action</span><i class="dot"></i>
+          <span>No Theory</span><i class="dot"></i>
+          <span>No Noise</span><i class="dot"></i>
+        </div>
+        <div class="mq-group">
+          <span>Make It Simple</span><i class="dot"></i>
+          <span>Execute</span><i class="dot"></i>
+          <span>Rule #1</span><i class="dot"></i>
+          <span>Price Action</span><i class="dot"></i>
+          <span>No Theory</span><i class="dot"></i>
+          <span>No Noise</span><i class="dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <section class="block" id="about">
+      <div class="wrap about-grid">
+        <figure class="still reveal">
+          <img src="about.png" alt="" width="1920" height="1080" loading="lazy">
+          <figcaption>01 — Who I Am</figcaption>
+        </figure>
+        <div class="about-copy reveal" style="--d:1">
+          <p class="kicker">About SwagKong</p>
+          <h2 class="h2">The Edge Is Not a Secret</h2>
+          <p class="lede">Real Experience. No Gurus.</p>
+          <p>Built from <strong>real market experience since 2014</strong>. No theory, no gatekeeping — only what actually works inside live markets under real pressure.</p>
+          <ul class="chips">
+            <li>XAU / USD</li>
+            <li>15 Min</li>
+            <li>Price Action</li>
+            <li>Since 2014</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="method">
+      <div class="orb-sec" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">02 — The Method</p>
+          <h2 class="h2">Simplicity Is the Edge</h2>
+          <p class="sec-sub">Rule #1 — Keep It Simple.</p>
+        </div>
+        <div class="method-grid">
+          <article class="glass card reveal" data-glow style="--d:1">
+            <div class="num">01</div>
+            <h3>Simplicity</h3>
+            <p>One edge, executed with precision. Complex systems collapse under pressure.</p>
+          </article>
+          <article class="glass card reveal" data-glow style="--d:2">
+            <div class="num">02</div>
+            <h3>Discipline</h3>
+            <p>Rules only work when followed live. Process over emotion, every time.</p>
+          </article>
+          <article class="glass card reveal" data-glow style="--d:3">
+            <div class="num">03</div>
+            <h3>Execution</h3>
+            <p>Analysis without action is just theory. Everything here is live-tested.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="firms">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">Trusted experience</p>
+          <h2 class="h2">Firms I've Personally Traded With</h2>
+          <p class="sec-sub">Curated, not sponsored. Every firm listed is one I have personally passed and received payouts from.</p>
+        </div>
+        <div class="code-row reveal" style="--d:1">
+          <span class="code-label">My code for discount</span>
+          <button class="code-btn" id="copyCode" type="button" data-code="swagkong" aria-label="Copy discount code swagkong">
+            <span class="code-val">swagkong</span>
+            <span class="code-act" id="copyTxt">Copy</span>
+          </button>
+        </div>
+        <div class="firms-grid">
+          <a class="glass firm reveal" data-glow href="https://superfunded.com/?aff=50" target="_blank" rel="noopener noreferrer"><img src="superfunded.png" alt=""><span class="firm-name">SuperFunded</span></a>
+          <a class="glass firm reveal" data-glow href="https://pipfarm.com/?ref=swagkong" target="_blank" rel="noopener noreferrer" style="--d:1"><img src="pipfarm.png" alt=""><span class="firm-name">PipFarm</span></a>
+          <a class="glass firm reveal" data-glow href="https://www.hyrotrader.com/?coupon=swagkong" target="_blank" rel="noopener noreferrer" style="--d:2"><img src="hyro.png" alt=""><span class="firm-name">HyroTrader</span></a>
+          <a class="glass firm reveal" data-glow href="https://t.co/XPRI1gzuNB" target="_blank" rel="noopener noreferrer" style="--d:3"><img src="8cap.png" alt=""><span class="firm-name">8CapChallenge</span></a>
+          <a class="glass firm reveal" data-glow href="https://checkout.bemfunding.com/?ref=SwagKong" target="_blank" rel="noopener noreferrer" style="--d:4"><img src="bemfunding.png" alt=""><span class="firm-name">BemFunding</span></a>
+          <a class="glass firm reveal" data-glow href="https://app.orionfunded.com/auth/register?ref=11590" target="_blank" rel="noopener noreferrer" style="--d:5"><img class="mark" src="Orion Funded - Copy.jpg" alt=""><span class="firm-name">Orion Funded</span></a>
+          <a class="glass firm reveal" data-glow href="https://app.investabl.ai/r/swagkong" target="_blank" rel="noopener noreferrer" style="--d:6"><img src="investabl.png" alt=""><span class="firm-name">Investabl</span></a>
+          <a class="glass firm reveal" data-glow href="https://checkout.bullwaves.com/checkout?refcode=SWAGKONG" target="_blank" rel="noopener noreferrer" style="--d:7"><img class="invert" src="bullwavesprime.png" alt=""><span class="firm-name">Bullwaves Prime</span></a>
+        </div>
+        <p class="fine reveal">* Some links are affiliate links — listed for full transparency.</p>
+      </div>
+    </section>
+
+    <section class="block" id="proof">
+      <div class="wrap proof-grid">
+        <div class="proof-copy reveal">
+          <p class="kicker">Payout proof</p>
+          <h2 class="h2">The frame is ready.</h2>
+          <p>Payout images are not on this page yet. The card is only the frame — clearly a placeholder, with no amount, date, or firm filled in.</p>
+          <p>Prop firm trading since 2014. Ten-plus years. Eight firms. One market on the screen: XAU/USD, 15-minute price action.</p>
+          <div class="horizon" aria-hidden="true">
+            <div><b>2014</b><span>Prop firm trading starts</span></div>
+            <div><b>Now</b><span>XAU/USD · 15-minute</span></div>
+          </div>
+        </div>
+        <div class="cert-stage reveal" style="--d:1">
+          <article class="cert" id="cert" aria-label="Placeholder payout certificate">
+            <div class="cert-glow" aria-hidden="true"></div>
+            <div class="cert-inner">
+              <img class="cert-wm" src="about.png" alt="" aria-hidden="true">
+              <div class="stamp">Placeholder</div>
+              <div class="cert-top"><span>SwagKong Elite</span><span>No. —</span></div>
+              <h3>Payout certificate</h3>
+              <p class="cert-note">This card is a layout placeholder. No payout amount, firm, or date is shown until a real proof image is added.</p>
+              <div class="cert-row">
+                <div><span>Trader</span><b>Placeholder</b></div>
+                <div><span>Firm</span><b>Placeholder</b></div>
+                <div><span>Amount</span><b>Not shown</b></div>
+                <div><span>Focus</span><b>XAU/USD · 15-minute</b></div>
+              </div>
+              <div class="cert-foot"><span class="seal">SK</span> Awaiting proof image</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block chart-block" id="chart">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">Live market</p>
+          <h2 class="h2">Real-Time Price Action</h2>
+          <p class="sec-sub">XAU/USD · 15 min · live. The chart below is the same market, shown in monochrome.</p>
+        </div>
+        <div class="stage-light reveal" style="--d:1">
+          <div class="beam-soft" aria-hidden="true"></div>
+          <div class="beam" aria-hidden="true"></div>
+          <div class="monitor">
+            <div class="monitor-top">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>XAU/USD</span>
+              <span>15 min</span>
+              <span class="monitor-live"><span class="pulse" aria-hidden="true"></span> Live</span>
+            </div>
+            <div class="screen">
+              <div id="tvchart"></div>
+              <p class="chart-fallback" id="chartFallback">Loading the live 15-minute XAU/USD chart.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="blog">
+      <div class="wrap">
+        <div class="blog-top">
+          <div class="reveal">
+            <p class="kicker">The journal</p>
+            <h2 class="h2">From the Field</h2>
+          </div>
+          <div class="filters reveal" style="--d:1" role="tablist" aria-label="Filter journal">
+            <button type="button" class="on" data-f="all">All</button>
+            <button type="button" data-f="prop-firms">Prop Firms</button>
+            <button type="button" data-f="psychology">Psychology</button>
+            <button type="button" data-f="risk">Risk</button>
+            <button type="button" data-f="setups">Setups</button>
+          </div>
+        </div>
+        <div class="posts" id="posts">
+          <article class="glass post" data-cat="psychology" data-feat="true">
+            <button class="post-hit" type="button">
+              <span class="kicker">Psychology</span>
+              <h3>The Six Mental Traps Silently Killing Your Trading</h3>
+              <p class="excerpt">You have a setup. You have a plan. And yet you still lose — not because your strategy is broken, but because your mind is working against you.</p>
+              <span class="post-meta">Apr 2026 · 10 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>I have been trading since 2014. <strong>The market did not beat me. My mind did.</strong></p>
+              <h3>1. Revenge Trading</h3>
+              <p>After any loss hitting 50%+ of my daily limit, I close the platform immediately. No exceptions.</p>
+              <blockquote>The market does not owe you anything. Every trade to "get back" losses is emotional, not strategic.</blockquote>
+              <h3>2. FOMO</h3>
+              <p>Missing a move costs nothing. Chasing it costs real money. <strong>Accept that you will miss trades.</strong></p>
+              <h3>3. Overtrading</h3>
+              <blockquote>The market pays you to be right, not to be busy.</blockquote>
+              <p>I rate every entry A, B, or C. <strong>C setups have negative expectancy — skip them every time.</strong></p>
+              <h3>4. Anchoring to Entry</h3>
+              <p>Ask: if I had no position right now, would I enter here? If no — get out. The market has no idea where you got in.</p>
+              <h3>5. Outcome Bias</h3>
+              <blockquote>A good trade followed your rules. A bad trade did not. The result is a separate variable.</blockquote>
+              <h3>6. Overconfidence After Wins</h3>
+              <p>After any win streak: keep size the same, tighten entry criteria, stay humble.</p>
+              <h3>The Checklist</h3>
+              <ul>
+                <li>Log every trade — result AND emotional state</li>
+                <li>Hard daily loss limit — walk away when hit</li>
+                <li>Rate every entry A, B, C — skip C every time</li>
+                <li>Weekly review for mistake patterns, not wins</li>
+                <li>Before every entry: setup or emotion?</li>
+              </ul>
+            </div>
+          </article>
+          <article class="glass post" data-cat="prop-firms">
+            <button class="post-hit" type="button">
+              <span class="kicker">Prop Firms</span>
+              <h3>My Honest Review of PipFarm After 6 Months</h3>
+              <p class="excerpt">Six months, three funded accounts, and more lessons than expected. The good, the frustrating, and what no one tells you.</p>
+              <span class="post-meta">Jan 2026 · 8 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>Started with PipFarm in mid-2025. Not sponsored.</p>
+              <h3>The Challenge</h3>
+              <p><strong>5% max daily drawdown, 10% overall.</strong> Passed in 14 days trading XAU/USD on the 15-minute timeframe.</p>
+              <blockquote>Biggest mistake on challenges: treating it like a sprint. It is a patience test.</blockquote>
+              <h3>Payouts</h3>
+              <p>Three payouts received, all on time. This alone puts PipFarm ahead of most firms.</p>
+              <h3>Verdict</h3>
+              <p><strong>Recommended.</strong> Trade clean, manage risk — solid long-term.</p>
+            </div>
+          </article>
+          <article class="glass post" data-cat="risk">
+            <button class="post-hit" type="button">
+              <span class="kicker">Risk</span>
+              <h3>The Only Risk Framework You Actually Need</h3>
+              <p class="excerpt">Position sizing, drawdown limits, daily loss rules — one simple framework since 2014.</p>
+              <span class="post-meta">Feb 2026 · 6 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>Risk management is not complex. People make it complex.</p>
+              <h3>The 1% Rule</h3>
+              <p>I risk <strong>1% per trade. Always.</strong> Removes emotion from position sizing entirely.</p>
+              <h3>Daily Loss Limit</h3>
+              <p>If I lose 3% in a day, I stop. Log off. Come back tomorrow.</p>
+              <blockquote>The market is always there tomorrow. Your account might not be if you keep trading after a bad day.</blockquote>
+              <h3>Weekly Review</h3>
+              <p>Every Sunday — find patterns in mistakes, not wins. That is how you improve.</p>
+            </div>
+          </article>
+          <article class="glass post" data-cat="prop-firms">
+            <button class="post-hit" type="button">
+              <span class="kicker">Prop Firms</span>
+              <h3>SuperFunded vs HyroTrader — Which Is Right for You?</h3>
+              <p class="excerpt">Different rules, different structures. My honest side-by-side after trading with both.</p>
+              <span class="post-meta">Mar 2026 · 7 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>Both firms are solid. Choosing the wrong one for your level is expensive.</p>
+              <h3>SuperFunded</h3>
+              <p>Fast payouts, forgiving drawdown rules. <strong>New to prop trading? Start here.</strong></p>
+              <h3>HyroTrader</h3>
+              <p>Higher scaling potential, stricter rules. For traders who already know their edge.</p>
+              <blockquote>Choose based on your current level, not the one you want to be at.</blockquote>
+            </div>
+          </article>
+          <article class="glass post" data-cat="setups">
+            <button class="post-hit" type="button">
+              <span class="kicker">Setups</span>
+              <h3>The XAU/USD 15M Setup I Use Every Week</h3>
+              <p class="excerpt">Simple structure, clear rules, consistent results. My core gold approach.</p>
+              <span class="post-meta">Mar 2026 · 6 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>I trade XAU/USD on the 15-minute chart. Here is what I look for every session.</p>
+              <h3>The Setup</h3>
+              <p>Wait for price to sweep a liquidity level, then look for a reversal structure. <strong>No indicators. Just price.</strong></p>
+              <blockquote>If the setup is not clear, I do not trade. Clarity is non-negotiable.</blockquote>
+              <h3>Timing</h3>
+              <p>London open and New York open. Outside those windows, I watch but rarely trade.</p>
+            </div>
+          </article>
+          <article class="glass post" data-cat="psychology">
+            <button class="post-hit" type="button">
+              <span class="kicker">Psychology</span>
+              <h3>How I Recovered From a 15% Drawdown Without Blowing Up</h3>
+              <p class="excerpt">It happens to everyone. The question is what you do when you are in one.</p>
+              <span class="post-meta">Apr 2026 · 5 min · Read</span>
+            </button>
+            <div class="post-body">
+              <p>I hit a 15% drawdown last quarter. Here is what I did.</p>
+              <h3>Step 1 — Stop</h3>
+              <p>Not after one more trade. Stop. Log off. Three days minimum away from charts.</p>
+              <h3>Step 2 — Review</h3>
+              <p><strong>I had been trading outside my normal session times.</strong> That was the entire root cause.</p>
+              <blockquote>Drawdowns are rarely random. There is almost always a pattern.</blockquote>
+              <h3>Step 3 — Rebuild</h3>
+              <p>0.5% risk until 20 consecutive rule-following trades — win or lose. Confidence comes from process, not results.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="lets-wrap">
+      <h2 class="lets">Let's Talk</h2>
+    </div>
+    <div class="wrap foot" id="follow">
+      <p class="kicker">Open for Partnership</p>
+      <p class="sec-sub">Prop firms, brands, and creators — if you want to build something meaningful with someone who actually trades, let's talk.</p>
+      <p class="sec-sub">Join The Elite. Daily insights, setups &amp; the mindset that actually works.</p>
+      <div class="foot-cta">
+        <a class="btn btn-solid" href="mailto:hello.swagkong@gmail.com">hello.swagkong@gmail.com</a>
+        <a class="btn btn-ghost" href="https://x.com/HelloSwagkong" target="_blank" rel="noopener noreferrer">@HelloSwagkong</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/hello.swagkong/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a href="https://x.com/HelloSwagkong" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </a>
+        <a href="https://www.tiktok.com/@swagkong_" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          TikTok
+        </a>
+        <a href="https://www.youtube.com/@SwagKongg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7L16 12l-6.25 3.5z"/></svg>
+          YouTube
+        </a>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>SwagKong Elite</span>
+      <span>© 2026 SwagKong Elite. All rights reserved.</span>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Disclaimer</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" inert role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <button class="mclose" id="mclose" type="button">Close</button>
+  <div class="modal-inner">
+    <div class="kicker" id="mcat"></div>
+    <h2 class="mtitle" id="mtitle"></h2>
+    <div class="mmeta" id="mmeta"></div>
     <div class="mbody" id="mbody"></div>
   </div>
 </div>
 
-<!-- NAV -->
-<header id="nav">
-  <div class="nv">
-    <div class="nlogo">SwagKong</div>
-    <nav class="nlinks">
-      <a href="#about">About</a><a href="#firms">Firms</a>
-      <a href="#chart">Live</a><a href="#blog">Blog</a>
-      <a href="#follow" class="ncta">Follow</a>
-    </nav>
-    <button id="nmb" aria-label="Menu">
-      <svg width="22" height="13" viewBox="0 0 22 13" fill="none">
-        <line x1="0" y1="1" x2="22" y2="1" stroke="currentColor" stroke-width="1"/>
-        <line x1="5" y1="6.5" x2="22" y2="6.5" stroke="currentColor" stroke-width="1"/>
-        <line x1="10" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1"/>
-      </svg>
-    </button>
-  </div>
-  <div id="nmm">
-    <a href="#about">About</a><a href="#firms">Firms</a>
-    <a href="#chart">Live</a><a href="#blog">Blog</a>
-    <a href="#follow">Follow</a>
-  </div>
-</header>
-
-<!-- HERO -->
-<section id="hero">
-  <video id="hvid" autoplay muted loop playsinline><source src="hero.mp4" type="video/mp4"></video>
-  <div class="hero-ov"></div>
-  <div class="hgrid"></div>
-  <div class="hfade"></div>
-  <div class="hwrap">
-    <div class="hbadge"><div class="hbdot"></div><div class="hbtxt">Est. 2014 — Elite Prop Trader</div></div>
-    <h1 class="hh1">
-      <span class="sw">Make It</span>
-      <span class="sw">Simple.</span>
-      <span class="sw dim">Execute.</span>
-    </h1>
-    <p class="hsub">Real prop firm experience since 2014. No theory, no noise — just discipline and setups that actually work.</p>
-    <div class="hacts">
-      <a href="#blog" class="btnw"><span>Read the Blog</span><span>→</span></a>
-      <a href="#about" class="btno">About SwagKong</a>
-    </div>
-  </div>
-  <div class="hscroll"><div class="hscroll-line"></div><div class="hscroll-txt">Scroll</div></div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ttrack">
-    <div class="titem"><div class="tdot"></div>Keep It Simple</div>
-    <div class="titem"><div class="tdot"></div>Trade Smart</div>
-    <div class="titem"><div class="tdot"></div>No Noise</div>
-    <div class="titem"><div class="tdot"></div>Real Experience</div>
-    <div class="titem"><div class="tdot"></div>Discipline First</div>
-    <div class="titem"><div class="tdot"></div>Execution Matters</div>
-    <div class="titem"><div class="tdot"></div>XAU / USD</div>
-    <div class="titem"><div class="tdot"></div>Since 2014</div>
-    <div class="titem"><div class="tdot"></div>Keep It Simple</div>
-    <div class="titem"><div class="tdot"></div>Trade Smart</div>
-    <div class="titem"><div class="tdot"></div>No Noise</div>
-    <div class="titem"><div class="tdot"></div>Real Experience</div>
-    <div class="titem"><div class="tdot"></div>Discipline First</div>
-    <div class="titem"><div class="tdot"></div>Execution Matters</div>
-    <div class="titem"><div class="tdot"></div>XAU / USD</div>
-    <div class="titem"><div class="tdot"></div>Since 2014</div>
-  </div>
-</div>
-
-<!-- STATS -->
-<div class="statsbar">
-  <div class="statsgrid">
-    <div class="statc rv d1"><div class="statn">10+</div><div class="statl">Years in Markets</div></div>
-    <div class="statc rv d2"><div class="statn">8</div><div class="statl">Prop Firms Traded</div></div>
-    <div class="statc rv d3"><div class="statn">∞</div><div class="statl">Setups Studied</div></div>
-    <div class="statc rv d4"><div class="statn">1</div><div class="statl">Rule — Simplicity</div></div>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="center rv"><span class="sec-pill">About SwagKong</span></div>
-    <h2 class="sec-h center rv d1">The Edge Is Not <em>a Secret</em></h2>
-    <p class="sec-sub center rv d2">Built from real market experience since 2014.</p>
-    <!-- Row 1 -->
-    <div class="feat-row rv d2" style="margin-top:3.5rem;">
-      <div class="feat-img rvl"><img src="about.png" alt="SwagKong"></div>
-      <div class="feat-txt rvr">
-        <div class="feat-tag">01 — Who I Am</div>
-        <div class="feat-title">Real Experience.<br><em>No Gurus.</em></div>
-        <p class="feat-body">Built from <strong>real market experience since 2014</strong>. No theory, no gatekeeping — only what actually works inside live markets under real pressure.</p>
-        <div class="feat-pills">
-          <div class="fpill">XAU / USD</div>
-          <div class="fpill">15 Min</div>
-          <div class="fpill">Price Action</div>
-          <div class="fpill">Since 2014</div>
-        </div>
-      </div>
-    </div>
-    <!-- Row 2 -->
-    <div class="feat-row flip rv d2" style="margin-top:1.5rem;">
-      <div class="feat-img rvr" style="background:var(--bg3);display:flex;align-items:center;justify-content:center;padding:3rem;">
-        <div style="width:100%;max-width:340px;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:14px;padding:2rem;backdrop-filter:blur(16px);position:relative;">
-          <div style="position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
-            <div style="font-size:.85rem;font-weight:800;color:var(--white);">SK</div>
-            <div style="font-size:.46rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line2);border-radius:100px;padding:.25rem .7rem;">Elite Trader</div>
-          </div>
-          <div style="font-size:3rem;font-weight:800;color:var(--white);letter-spacing:-.03em;line-height:1;">10+</div>
-          <div style="font-size:.48rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin:.3rem 0 1.2rem;">Years in Live Markets</div>
-          <div style="height:3px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden;margin-bottom:1.5rem;"><div style="width:85%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.65));border-radius:100px;"></div></div>
-          <div style="display:flex;flex-direction:column;gap:.7rem;">
-            <div style="display:flex;justify-content:space-between;"><span style="font-size:.6rem;color:var(--mid);">Prop Firms Traded</span><span style="font-size:.62rem;font-weight:700;color:var(--bright);">8 Firms</span></div>
-            <div style="display:flex;justify-content:space-between;"><span style="font-size:.6rem;color:var(--mid);">Primary Setup</span><span style="font-size:.62rem;font-weight:700;color:var(--bright);">XAU / USD</span></div>
-            <div style="display:flex;justify-content:space-between;"><span style="font-size:.6rem;color:var(--mid);">Timeframe</span><span style="font-size:.62rem;font-weight:700;color:var(--bright);">15 Min</span></div>
-            <div style="display:flex;justify-content:space-between;"><span style="font-size:.6rem;color:var(--mid);">Rule #1</span><span style="font-size:.62rem;font-weight:700;color:var(--bright);">Keep It Simple</span></div>
-          </div>
-          <div style="height:1px;background:var(--line);margin:1.25rem 0;"></div>
-          <div style="display:flex;align-items:center;gap:.6rem;">
-            <div style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:var(--silk);flex-shrink:0;">SK</div>
-            <div style="font-size:.58rem;color:var(--mid);"><strong style="color:var(--bright);">SwagKong Elite</strong> — No noise. Just execution.</div>
-          </div>
-        </div>
-      </div>
-      <div class="feat-txt rvl">
-        <div class="feat-tag">02 — The Method</div>
-        <div class="feat-title">Simplicity Is<br><em>the Edge</em></div>
-        <div class="pillar-row">
-          <div class="pillar-item"><div class="pillar-num">01</div><div><div class="pillar-t">Simplicity</div><div class="pillar-b">One edge, executed with precision. Complex systems collapse under pressure.</div></div></div>
-          <div class="pillar-item"><div class="pillar-num">02</div><div><div class="pillar-t">Discipline</div><div class="pillar-b">Rules only work when followed live. Process over emotion, every time.</div></div></div>
-          <div class="pillar-item"><div class="pillar-num">03</div><div><div class="pillar-t">Execution</div><div class="pillar-b">Analysis without action is just theory. Everything here is live-tested.</div></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FIRMS -->
-<section id="firms">
-  <div class="wrap">
-    <div class="center rv"><span class="sec-pill">Trusted Experience</span></div>
-    <h2 class="sec-h center rv d1">Firms I've <em>Personally</em> Traded With</h2>
-    <p class="sec-sub center rv d2">Curated, not sponsored. Every firm listed is one I have personally passed and received payouts from.</p>
-
-    <!-- DISCOUNT CODE -->
-    <div class="code-wrap rv d3">
-      <span class="code-label">My code for discount</span>
-      <button class="code-btn" id="copyCode" type="button" data-code="swagkong" aria-label="Copy discount code swagkong">
-        <span class="code-val">swagkong</span>
-        <span class="code-act" id="copyTxt">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="firms-bento">
-      <a href="https://superfunded.com/?aff=50" target="_blank" rel="noopener" class="firm-card rv d1"><img src="superfunded.png" alt="SuperFunded"><div class="firm-name">SuperFunded</div></a>
-      <a href="https://pipfarm.com/?ref=swagkong" target="_blank" rel="noopener" class="firm-card rv d2"><img src="pipfarm.png" alt="PipFarm"><div class="firm-name">PipFarm</div></a>
-      <a href="https://www.hyrotrader.com/?coupon=swagkong" target="_blank" rel="noopener" class="firm-card rv d3"><img src="hyro.png" alt="HyroTrader"><div class="firm-name">HyroTrader</div></a>
-      <a href="https://t.co/XPRI1gzuNB" target="_blank" rel="noopener" class="firm-card rv d4"><img src="8cap.png" alt="8CapChallenge"><div class="firm-name">8CapChallenge</div></a>
-      <a href="https://checkout.bemfunding.com/?ref=SwagKong" target="_blank" rel="noopener" class="firm-card rv d5"><img src="bemfunding.png" alt="BemFunding"><div class="firm-name">BemFunding</div></a>
-      <a href="https://app.orionfunded.com/auth/register?ref=11590" target="_blank" rel="noopener" class="firm-card rv d6"><img src="Orion Funded - Copy.jpg" alt="Orion Funded"><div class="firm-name">Orion Funded</div></a>
-      <a href="https://app.investabl.ai/r/swagkong" target="_blank" rel="noopener" class="firm-card rv d7"><img src="investabl.png" alt="Investabl"><div class="firm-name">Investabl</div></a>
-      <a href="https://checkout.bullwaves.com/checkout?refcode=SWAGKONG" target="_blank" rel="noopener" class="firm-card rv d8"><img src="bullwavesprime.png" alt="Bullwaves Prime"><div class="firm-name">Bullwaves Prime</div></a>
-    </div>
-    <p class="firms-note rv">* Some links are affiliate links — listed for full transparency.</p>
-  </div>
-</section>
-
-<!-- CHART -->
-<section id="chart">
-  <div class="wrap">
-    <div class="chart-head">
-      <div>
-        <div class="rv"><span class="sec-pill">Live Market</span></div>
-        <h2 class="sec-h rv d1">Real-Time <em>Price Action</em></h2>
-      </div>
-      <div class="live-badge rv d2"><div class="ldot"></div>XAU / USD · 15 MIN · LIVE</div>
-    </div>
-    <div class="chartbox rv d2"><div id="tvchart"></div></div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="wrap">
-    <div class="blog-top">
-      <div>
-        <div class="rv"><span class="sec-pill">The Blog</span></div>
-        <h2 class="sec-h rv d1">From the <em>Field</em></h2>
-      </div>
-      <div class="bfilters rv d2" id="bfilters">
-        <button class="bf on" data-f="all">All</button>
-        <button class="bf" data-f="prop-firms">Prop Firms</button>
-        <button class="bf" data-f="psychology">Psychology</button>
-        <button class="bf" data-f="risk">Risk</button>
-        <button class="bf" data-f="setups">Setups</button>
-      </div>
-    </div>
-    <div class="bgrid rv d3" id="bgrid"></div>
-  </div>
-</section>
-
-<!-- FOLLOW -->
-<section id="follow">
-  <div class="wrap">
-    <div class="follow-box rv">
-      <div class="fbg-word">SK</div>
-      <span class="sec-pill" style="position:relative;">Follow</span>
-      <h2 class="ftitle" style="margin-top:1rem;">Join The <em>Elite</em></h2>
-      <p class="fsub">Daily insights, setups & the mindset that actually works.</p>
-      <div class="soc-row">
-        <a href="https://www.instagram.com/hello.swagkong/" target="_blank" rel="noopener" class="soc">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          <span>Instagram</span>
-        </a>
-        <a href="https://x.com/HelloSwagkong" target="_blank" rel="noopener" class="soc">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span>Twitter / X</span>
-        </a>
-        <a href="https://www.tiktok.com/@swagkong_" target="_blank" rel="noopener" class="soc">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
-          <span>TikTok</span>
-        </a>
-        <a href="https://www.youtube.com/@SwagKongg" target="_blank" rel="noopener" class="soc">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          <span>YouTube</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-c">
-      <div class="rv"><span class="sec-pill">Collaborate</span></div>
-      <h2 class="sec-h rv d1">Open for <em>Partnership</em></h2>
-      <p class="cbody rv d2">Prop firms, brands, and creators — if you want to build something meaningful with someone who actually trades, let's talk.</p>
-      <a href="mailto:hello.swagkong@gmail.com" class="cemail rv d3"><span>↗</span><span>hello.swagkong@gmail.com</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-bottom">
-    <div class="flogo">SwagKong Elite</div>
-    <div class="fcopy">© 2026 SwagKong Elite. All rights reserved.</div>
-    <div class="flinks"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Disclaimer</a></div>
-  </div>
-</footer>
-
 <script>
-document.addEventListener('DOMContentLoaded', function(){
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
+  var nav = document.getElementById("nav");
+  var toggle = nav.querySelector(".nav-toggle");
+  var progress = document.querySelector(".progress");
 
-  var POSTS=[
-    {id:1,cat:'psychology',feat:true,title:'The Six Mental Traps Silently Killing Your Trading',date:'Apr 2026',read:'10 min',
-     excerpt:'You have a setup. You have a plan. And yet you still lose — not because your strategy is broken, but because your mind is working against you.',
-     body:'<p>I have been trading since 2014. <strong>The market did not beat me. My mind did.</strong></p><h3>1. Revenge Trading</h3><p>After any loss hitting 50%+ of my daily limit, I close the platform immediately. No exceptions.</p><blockquote>The market does not owe you anything. Every trade to "get back" losses is emotional, not strategic.</blockquote><h3>2. FOMO</h3><p>Missing a move costs nothing. Chasing it costs real money. <strong>Accept that you will miss trades.</strong></p><h3>3. Overtrading</h3><blockquote>The market pays you to be right, not to be busy.</blockquote><p>I rate every entry A, B, or C. <strong>C setups have negative expectancy — skip them every time.</strong></p><h3>4. Anchoring to Entry</h3><p>Ask: if I had no position right now, would I enter here? If no — get out. The market has no idea where you got in.</p><h3>5. Outcome Bias</h3><blockquote>A good trade followed your rules. A bad trade did not. The result is a separate variable.</blockquote><h3>6. Overconfidence After Wins</h3><p>After any win streak: keep size the same, tighten entry criteria, stay humble.</p><h3>The Checklist</h3><ul><li>Log every trade — result AND emotional state</li><li>Hard daily loss limit — walk away when hit</li><li>Rate every entry A, B, C — skip C every time</li><li>Weekly review for mistake patterns, not wins</li><li>Before every entry: setup or emotion?</li></ul>'},
-    {id:2,cat:'prop-firms',feat:false,title:'My Honest Review of PipFarm After 6 Months',date:'Jan 2026',read:'8 min',
-     excerpt:'Six months, three funded accounts, and more lessons than expected. The good, the frustrating, and what no one tells you.',
-     body:'<p>Started with PipFarm in mid-2025. Not sponsored.</p><h3>The Challenge</h3><p><strong>5% max daily drawdown, 10% overall.</strong> Passed in 14 days trading XAU/USD on the 15-minute timeframe.</p><blockquote>Biggest mistake on challenges: treating it like a sprint. It is a patience test.</blockquote><h3>Payouts</h3><p>Three payouts received, all on time. This alone puts PipFarm ahead of most firms.</p><h3>Verdict</h3><p><strong>Recommended.</strong> Trade clean, manage risk — solid long-term.</p>'},
-    {id:3,cat:'risk',feat:false,title:'The Only Risk Framework You Actually Need',date:'Feb 2026',read:'6 min',
-     excerpt:'Position sizing, drawdown limits, daily loss rules — one simple framework since 2014.',
-     body:'<p>Risk management is not complex. People make it complex.</p><h3>The 1% Rule</h3><p>I risk <strong>1% per trade. Always.</strong> Removes emotion from position sizing entirely.</p><h3>Daily Loss Limit</h3><p>If I lose 3% in a day, I stop. Log off. Come back tomorrow.</p><blockquote>The market is always there tomorrow. Your account might not be if you keep trading after a bad day.</blockquote><h3>Weekly Review</h3><p>Every Sunday — find patterns in mistakes, not wins. That is how you improve.</p>'},
-    {id:4,cat:'prop-firms',feat:false,title:'SuperFunded vs HyroTrader — Which Is Right for You?',date:'Mar 2026',read:'7 min',
-     excerpt:'Different rules, different structures. My honest side-by-side after trading with both.',
-     body:'<p>Both firms are solid. Choosing the wrong one for your level is expensive.</p><h3>SuperFunded</h3><p>Fast payouts, forgiving drawdown rules. <strong>New to prop trading? Start here.</strong></p><h3>HyroTrader</h3><p>Higher scaling potential, stricter rules. For traders who already know their edge.</p><blockquote>Choose based on your current level, not the one you want to be at.</blockquote>'},
-    {id:5,cat:'setups',feat:false,title:'The XAU/USD 15M Setup I Use Every Week',date:'Mar 2026',read:'6 min',
-     excerpt:'Simple structure, clear rules, consistent results. My core gold approach.',
-     body:'<p>I trade XAU/USD on the 15-minute chart. Here is what I look for every session.</p><h3>The Setup</h3><p>Wait for price to sweep a liquidity level, then look for a reversal structure. <strong>No indicators. Just price.</strong></p><blockquote>If the setup is not clear, I do not trade. Clarity is non-negotiable.</blockquote><h3>Timing</h3><p>London open and New York open. Outside those windows, I watch but rarely trade.</p>'},
-    {id:6,cat:'psychology',feat:false,title:'How I Recovered From a 15% Drawdown Without Blowing Up',date:'Apr 2026',read:'5 min',
-     excerpt:'It happens to everyone. The question is what you do when you are in one.',
-     body:'<p>I hit a 15% drawdown last quarter. Here is what I did.</p><h3>Step 1 — Stop</h3><p>Not after one more trade. Stop. Log off. Three days minimum away from charts.</p><h3>Step 2 — Review</h3><p><strong>I had been trading outside my normal session times.</strong> That was the entire root cause.</p><blockquote>Drawdowns are rarely random. There is almost always a pattern.</blockquote><h3>Step 3 — Rebuild</h3><p>0.5% risk until 20 consecutive rule-following trades — win or lose. Confidence comes from process, not results.</p>'}
-  ];
-
-  /* CURSOR */
-  var cr=document.getElementById('cr'),cd=document.getElementById('cd');
-  var mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',function(e){
-    mx=e.clientX;my=e.clientY;
-    if(cd){cd.style.left=mx+'px';cd.style.top=my+'px';}
-  });
-  function addH(el){
-    if(!cr)return;
-    el.addEventListener('mouseenter',function(){cr.classList.add('big');});
-    el.addEventListener('mouseleave',function(){cr.classList.remove('big');});
-  }
-  document.querySelectorAll('a,button,.bcard,.firm-card').forEach(addH);
-  (function loop(){
-    if(cr){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';}
-    requestAnimationFrame(loop);
-  })();
-
-  /* SCROLL REVEAL — threshold:0 so it fires as soon as 1px is visible */
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        obs.unobserve(e.target);
-      }
+  function onScroll() {
+    nav.classList.toggle("scrolled", window.scrollY > 12);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = "scaleX(" + (h > 0 ? window.scrollY / h : 0) + ")";
+    var links = document.querySelectorAll(".nav-links a");
+    var current = "top";
+    document.querySelectorAll("main section[id], footer[id]").forEach(function (sec) {
+      if (sec.getBoundingClientRect().top < 140) current = sec.id;
     });
-  },{threshold:0, rootMargin:'0px 0px -40px 0px'});
-
-  function observeAll(){
-    document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){obs.observe(el);});
-  }
-  observeAll();
-
-  /* BLOG */
-  function renderBlog(f){
-    var g=document.getElementById('bgrid');
-    if(!g)return;
-    var list=f==='all'?POSTS:POSTS.filter(function(p){return p.cat===f;});
-    g.innerHTML=list.map(function(p,i){
-      var ft=p.feat&&f==='all';
-      return '<div class="bcard'+(ft?' feat':'')+' rv d'+Math.min(i+1,8)+'" onclick="openPost('+p.id+')">'
-        +'<div class="bcat">'+p.cat.replace('-',' ')+'</div>'
-        +'<div class="btitle">'+p.title+'</div>'
-        +'<div class="bexc">'+p.excerpt+'</div>'
-        +'<div class="bfoot"><span class="bdate">'+p.date+' · '+p.read+'</span><span class="bread">Read →</span></div>'
-        +'</div>';
-    }).join('');
-    /* observe newly created cards */
-    g.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
-    g.querySelectorAll('.bcard').forEach(addH);
-  }
-
-  /* MODAL */
-  window.openPost=function(id){
-    var p=POSTS.filter(function(x){return x.id===id;})[0];
-    if(!p)return;
-    document.getElementById('mcat').textContent=p.cat.replace('-',' ').toUpperCase();
-    document.getElementById('mtitle').textContent=p.title;
-    document.getElementById('mdate').textContent=p.date;
-    document.getElementById('mread').textContent=p.read;
-    document.getElementById('mbody').innerHTML=p.body;
-    var m=document.getElementById('modal');
-    m.classList.add('open');m.scrollTop=0;
-    document.body.style.overflow='hidden';
-  };
-  function closeModal(){
-    document.getElementById('modal').classList.remove('open');
-    document.body.style.overflow='';
-  }
-  document.getElementById('mcl').addEventListener('click',closeModal);
-  document.getElementById('modal').addEventListener('click',function(e){if(e.target===e.currentTarget)closeModal();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
-
-  /* FILTERS */
-  document.querySelectorAll('.bf').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('.bf').forEach(function(b){b.classList.remove('on');});
-      btn.classList.add('on');
-      renderBlog(btn.getAttribute('data-f'));
-    });
-  });
-  renderBlog('all');
-
-  /* NAV */
-  window.addEventListener('scroll',function(){
-    document.getElementById('nav').classList.toggle('sc',window.scrollY>60);
-  });
-  var mb=document.getElementById('nmb'),mm=document.getElementById('nmm');
-  if(mb&&mm){
-    mb.addEventListener('click',function(){mm.style.display=mm.style.display==='block'?'none':'block';});
-    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.style.display='none';});});
-  }
-
-  /* COPY CODE */
-  var cb=document.getElementById('copyCode'),ct=document.getElementById('copyTxt');
-  if(cb&&ct){
-    addH(cb);
-    var label=ct.querySelector('span');
-    cb.addEventListener('click',function(){
-      var code=cb.getAttribute('data-code');
-      function done(){
-        cb.classList.add('copied');label.textContent='Copied!';
-        setTimeout(function(){cb.classList.remove('copied');label.textContent='Copy';},1800);
-      }
-      if(navigator.clipboard&&window.isSecureContext){
-        navigator.clipboard.writeText(code).then(done);
-      } else {
-        var t=document.createElement('textarea');
-        t.value=code;t.style.position='fixed';t.style.opacity='0';
-        document.body.appendChild(t);t.select();
-        try{document.execCommand('copy');}catch(e){}
-        document.body.removeChild(t);done();
-      }
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + current;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
   }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* TRADINGVIEW */
-  function initTV(){
-    if(typeof TradingView!=='undefined'){
-      new TradingView.widget({
-        width:'100%',height:520,symbol:'OANDA:XAUUSD',
-        interval:'15',timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',
-        backgroundColor:'rgba(8,8,8,1)',gridColor:'rgba(255,255,255,0.03)',
-        hide_top_toolbar:false,save_image:false,container_id:'tvchart'
+  toggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.querySelectorAll(".nav-panel a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+      var num = e.target.querySelector("[data-count]");
+      if (num) countUp(num);
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduce) { el.textContent = to + suffix; return; }
+    var t0 = performance.now();
+    var dur = 1200;
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * eased) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!coarse && !reduce) {
+    var hero = document.querySelector(".hero");
+    var floats = Array.prototype.slice.call(document.querySelectorAll(".flo"));
+    var mx = 0, my = 0, tx = 0, ty = 0;
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+    });
+    (function loop() {
+      var rect = hero.getBoundingClientRect();
+      var visible = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (visible && !document.hidden) {
+        mx += (tx - mx) * 0.06;
+        my += (ty - my) * 0.06;
+        var sy = Math.max(0, -rect.top);
+        floats.forEach(function (el) {
+          var d = parseFloat(el.getAttribute("data-d")) || 16;
+          el.style.setProperty("--px", (mx * d).toFixed(2));
+          el.style.setProperty("--py", (my * d + sy * d / 220).toFixed(2));
+        });
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    document.querySelectorAll("[data-glow]").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--lx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--ly", (e.clientY - r.top) + "px");
       });
-    } else {setTimeout(initTV,1500);}
-  }
-  initTV();
+    });
 
-});
+    var cert = document.getElementById("cert");
+    if (cert) {
+      cert.addEventListener("mousemove", function (e) {
+        var r = cert.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        cert.style.transform = "rotateX(" + ((py - 0.5) * -16).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 18).toFixed(2) + "deg)";
+        cert.style.setProperty("--lx", (px * 100) + "%");
+        cert.style.setProperty("--ly", (py * 100) + "%");
+      });
+      cert.addEventListener("mouseleave", function () {
+        cert.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    }
+  }
+
+  var copyBtn = document.getElementById("copyCode");
+  var copyTxt = document.getElementById("copyTxt");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var code = copyBtn.getAttribute("data-code");
+      function done() {
+        copyBtn.classList.add("copied");
+        copyTxt.textContent = "Copied";
+        setTimeout(function () {
+          copyBtn.classList.remove("copied");
+          copyTxt.textContent = "Copy";
+        }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done).catch(function () { fallback(); });
+      } else fallback();
+      function fallback() {
+        var t = document.createElement("textarea");
+        t.value = code;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.left = "-999px";
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(t);
+        done();
+      }
+    });
+  }
+
+  var posts = document.getElementById("posts");
+  var filters = document.querySelectorAll(".filters button");
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.remove("on"); });
+      btn.classList.add("on");
+      var f = btn.getAttribute("data-f");
+      posts.classList.toggle("is-filtered", f !== "all");
+      posts.querySelectorAll(".post").forEach(function (post) {
+        post.classList.toggle("is-out", f !== "all" && post.getAttribute("data-cat") !== f);
+      });
+    });
+  });
+
+  var modal = document.getElementById("modal");
+  var lastFocus = null;
+  function openPost(article) {
+    var hit = article.querySelector(".post-hit");
+    document.getElementById("mcat").textContent = article.querySelector(".kicker").textContent;
+    document.getElementById("mtitle").textContent = article.querySelector("h3").textContent;
+    document.getElementById("mmeta").textContent = article.querySelector(".post-meta").textContent.replace(" · Read", "");
+    document.getElementById("mbody").innerHTML = article.querySelector(".post-body").innerHTML;
+    lastFocus = hit;
+    modal.inert = false;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("mclose").focus();
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.inert = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  posts.addEventListener("click", function (e) {
+    var btn = e.target.closest(".post-hit");
+    if (!btn) return;
+    openPost(btn.closest(".post"));
+  });
+  document.getElementById("mclose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (modal.classList.contains("open")) closeModal();
+      if (nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+
+  var spotEl = document.getElementById("spot");
+  function loadSpot() {
+    fetch("https://api.gold-api.com/price/XAU")
+      .then(function (r) { if (!r.ok) throw new Error("spot"); return r.json(); })
+      .then(function (data) {
+        var p = Number(data && data.price);
+        if (!isFinite(p) || p < 800 || p > 20000) return;
+        spotEl.textContent = p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      })
+      .catch(function () {});
+  }
+  if (spotEl) {
+    loadSpot();
+    setInterval(loadSpot, 60000);
+  }
+
+  var tvStarted = false;
+  function initTV() {
+    if (tvStarted) return;
+    if (typeof TradingView === "undefined") { setTimeout(initTV, 500); return; }
+    tvStarted = true;
+    new TradingView.widget({
+      autosize: true,
+      symbol: "OANDA:XAUUSD",
+      interval: "15",
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      backgroundColor: "#070707",
+      gridColor: "rgba(255,255,255,0.05)",
+      hide_top_toolbar: false,
+      allow_symbol_change: false,
+      save_image: false,
+      container_id: "tvchart"
+    });
+  }
+  var chartIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { initTV(); chartIO.disconnect(); }
+    });
+  }, { rootMargin: "240px" });
+  var chartEl = document.getElementById("chart");
+  if (chartEl) chartIO.observe(chartEl);
+})();
 </script>
 </body>
 </html>
