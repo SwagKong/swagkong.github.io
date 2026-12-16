@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology — Kong Rated</title>
+<meta name="description" content="How Kong Rated scores every prop firm with the same six weights and trust caps.">
+<link rel="icon" href="assets/kong.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="methodology">
+<a class="skip" href="#method">Skip to the method</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/kong.svg" alt="" width="48" height="48"><span>Kong Rated</span></a>
+  <span class="pilot">Pilot</span>
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html">Rankings</a>
+    <a href="methodology.html" aria-current="page">Methodology</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<main class="wrap stack" id="method">
+  <p class="pilot-note"><strong>Pilot method, version 2.</strong> Checked <span class="keep">16 December 2026</span>. Facts live in the data file. Points are assigned only by the scoring code, from the tables on this page.</p>
+  <p class="disclosure"><strong>Affiliate disclosure.</strong> Kong Rated may earn a commission if you open an account through links on this site. In this pilot those links are plain homepages. Commissions never change a score. A low score stays published.</p>
+  <h1>The rulebook.</h1>
+  <p class="lede">Every firm is scored on the same basis, with the same point tables. Two people with the same facts get the same number.</p>
+
+  <section class="panel">
+    <h2>One account size</h2>
+    <p>Each firm is scored on its standard 1-step or 2-step evaluation at the size closest to $50,000. If that size has no published current price, the nearest size that does is used, and the review says so. A side account does not raise the score. When a list price and a promo are both printed, the list price is scored.</p>
+    <p>When two of a firm's own pages disagree, the stricter published figure is scored and the review flags the disagreement.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Missing facts</h2>
+    <p>A missing input is left out of that dimension. It is not scored as 0, and it is not guessed. The dimension score is the verified lines only, scaled back to 10 by their published maxima. If a whole dimension has no verified line, that dimension is left out and the remaining weights are rescaled so they add to 100%. A dimension counts as verified only when every line in it is verified. The roster shows that as <span class="keep">Data 4/6</span>. Under <span class="keep">4/6</span>, the level is marked Provisional. The same rule is used for every firm.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Monthly fees</h2>
+    <p>A one-time fee is the list fee plus any required activation fee. A monthly plan is counted as 2 times the monthly fee, plus activation. Two months is a methodology assumption, the same for every subscription. It is not a claim about how long someone takes to pass. The price sort on the roster still shows the published monthly number. The level uses the two-month figure.</p>
+    <p>A fee that is not in US dollars is converted before the percentage is taken. The rate is the ECB euro reference rate, <span class="keep">1 EUR = 1.0733 USD</span>, published <span class="keep">15 December 2026</span>. The ECB USD chart has no figure for <span class="keep">16 December 2026</span>, so this is the latest rate on the check date. The same rate is used for every non-dollar fee. Source: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">ECB euro reference rates, US dollar</a>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>The weights</h2>
+    <p>Rules 25%. Cost and value 25%. Payout terms 20%. Platform and execution 20%. Transparency 5%. Support 5%. Each dimension is the sum of its lines, capped at 10, rounded to one decimal. The weighted sum is rounded to one decimal. A trust cap, if one is ever applied, comes after that rounding: minor minus 0.5, a pattern capped at 5.0, serious capped at 3.5, closed or no payouts capped at 2.0. None is applied on this pilot. Customer-review sites are not a cap.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Point tables</h2>
+    <div id="tables" class="stack"></div>
+  </section>
+
+  <section class="panel">
+    <h2>The weights</h2>
+    <div class="facts">
+      <div class="fact"><b>Rules · 25%</b> Drawdown model, daily loss, consistency, time limit, minimum days, news and weekend rules on the scored product.</div>
+      <div class="fact"><b>Cost and value · 25%</b> Fee against account size, whether the fee comes back, one-time versus a subscription, and a required activation fee.</div>
+      <div class="fact"><b>Payout terms · 20%</b> The default split, how often a payout can be requested, the first wait, caps, and any published right to refuse.</div>
+      <div class="fact"><b>Platform and execution · 20%</b> Named platforms a trader can actually execute on, and whether the stack is one terminal or several.</div>
+      <div class="fact"><b>Transparency · 5%</b> A named company, public prices, and rules that do not contradict each other.</div>
+      <div class="fact"><b>Support · 5%</b> A published help center, email, or hours. Reply quality was not tested in this pilot, so this mark stays modest.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>The arithmetic</h2>
+    <p>Multiply each dimension by its weight. Add the six points. Round that sum to one decimal. That rounded number is the score, unless a trust cap applies.</p>
+    <div id="example" class="stack">
+      <p id="status" class="note">Loading a live example from the data file.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Trust caps</h2>
+    <p>The six dimensions score the published product. A trust cap scores sourced payout conduct. It is applied after the rounding, and it is the same rule for every firm.</p>
+    <div class="facts">
+      <div class="fact"><b>None</b> No sourced payout-problem report on file. The rounded total stands.</div>
+      <div class="fact"><b>Minor · minus 0.5</b> An isolated payout dispute where the firm replied and other traders were still being paid.</div>
+      <div class="fact"><b>Pattern · cap 5.0</b> Repeated payout denials or delays, reported in more than one source.</div>
+      <div class="fact"><b>Serious · cap 3.5</b> Trader funds withheld for months, or rules changed after purchase to refuse payouts.</div>
+      <div class="fact"><b>Closed or no payouts · cap 2.0</b> Recent reports show no payouts at all, or the firm has gone offline.</div>
+    </div>
+    <p>This pilot did not apply a trust cap. Customer-review sites were not used as a cap. A cap needs a sourced report, and that report is named on the review.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What money cannot do</h2>
+    <p>An affiliate deal cannot buy a higher score or a higher rank. Firms this project might later earn from are scored with the same sheet as everyone else. If the terms are tight or unpublished, the score stays low and the review stays up.</p>
+    <p>Discount codes appear only when they were printed on the firm's own site. This pilot does not invent codes, prices, reviews, or complaints.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Color on the board</h2>
+    <p><span class="chip good">7.5 and up</span> <span class="chip mid">6.0 to 7.4</span> <span class="chip low">under 6.0</span></p>
+    <p>When two firms round to the same tenth, the higher unrounded total is listed first.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Version</h2>
+    <p>Version 2, revised the same day. Unverified lines are left out of the average instead of scoring 0. A level under <span class="keep">Data 4/6</span> is marked Provisional. Non-dollar fees use the <span class="keep">15 December 2026</span> ECB rate, <span class="keep">1 EUR = 1.0733 USD</span>.</p>
+  </section>
+</main>
+<footer class="wrap footer"><a href="index.html">Back to the board</a></footer>
+<noscript><p class="wrap">The worked example needs JavaScript. The weights and caps above are in the page text.</p></noscript>
+<script src="js/score.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
