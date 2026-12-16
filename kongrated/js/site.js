@@ -298,9 +298,23 @@
       slot.appendChild(el("h3", null, KongScore.LABELS[key]));
       var box = el("div", "criteria");
       KongScore.TABLES[key].forEach(function (row) {
-        var line = el("div");
+        var line = el("div", "rule");
         line.appendChild(el("b", null, row[0]));
-        line.appendChild(document.createTextNode(row[1]));
+        var clauses = el("div", "clauses");
+        row[1].split(". ").forEach(function (sentence, index, all) {
+          var text = sentence;
+          if (index < all.length - 1 && text.slice(-1) !== ".") text += ".";
+          var band = el("div", "band");
+          var points = text.match(/^(.*\s)(\d+(?:\.\d+)?)(\.?)$/);
+          if (points) {
+            band.appendChild(document.createTextNode(points[1]));
+            band.appendChild(el("span", "pts", points[2] + (points[3] || "")));
+          } else {
+            band.appendChild(document.createTextNode(text));
+          }
+          clauses.appendChild(band);
+        });
+        line.appendChild(clauses);
         box.appendChild(line);
       });
       slot.appendChild(box);
