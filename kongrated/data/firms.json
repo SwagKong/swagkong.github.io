@@ -2,633 +2,476 @@
   {
     "id": "ftmo",
     "name": "FTMO",
+    "initials": "FT",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "FTMO s.r.o., Prague",
-    "product": "Scored product: 2-Step FTMO Challenge, $10,000 account",
-    "summary": "A two-phase evaluation with a static 10% max loss, a 5% daily loss, no consistency rule, and a fee that FTMO says is refunded with the first reward.",
+    "logo": "assets/logos/ftmo.svg",
     "officialUrl": "https://ftmo.com/",
+    "product": "2-Step FTMO Challenge",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000. The 2-step is FTMO's standard evaluation. Rules are the same at every size. The fee is published in euros.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 89, "currency": "EUR", "period": "once", "text": "€89 once", "accountText": "$10,000", "sort": 89 },
-    "facts": {
-      "drawdown": "10% static max loss",
-      "daily": "5%",
-      "target": "10% then 5%",
-      "split": "80% default, up to 90%",
-      "payout": "On demand after day 14",
-      "platforms": "MT4, MT5, cTrader, TradingView"
+    "checkedOn": "2026-12-16",
+    "summary": "Standard two-step at $50,000. Static 10% max loss, 5% daily loss, fee refunded with the first reward. The published fee is €345.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 10, "dailyMode": "hard", "dailyPct": 5, "consistency": "none", "minDays": 4, "timeLimit": "none", "timeLimitDays": null, "news": "limited", "weekend": "limited"},
+      "cost": {"fee": 345, "feeCurrency": "EUR", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": null},
+      "payout": {"split": 80, "frequency": "ondemand", "firstWaitDays": 14, "minPayout": 20, "minPayoutPct": null, "caps": "none", "discretion": "no"},
+      "platform": {"count": 4, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help-contact", "hours": "none"}
     },
-    "scores": { "rules": 9.9, "cost": 8.9, "payout": 8.3, "platform": 9.0, "transparency": 9.0, "support": 8.0 },
-    "notes": {
-      "rules": "The comparison table lists a static 10% max loss, a 5% daily loss, 4 minimum days, and no time limit, with no consistency rule on the 2-step. Standard funded accounts block order execution for 2 minutes around selected news and must be flat before a market break longer than 2 hours. Swing accounts are exempt. Those funded restrictions keep this off a perfect 10.",
-      "cost": "The $10,000 2-step is €89 once, about 0.89% of the account, and the fee FAQ says it is refunded with the first reward. The $100,000 list price on the same FTMO page is €540, with a €439 special deal and no code. There is no monthly fee.",
-      "payout": "The reward FAQ says a 2-step account pays 80% by default and 90% if the Scaling Plan or Premium Programme is met. A reward can be requested on the 14th day after the first trade, or any day after that. The minimum closed profit for a bank transfer is $20.",
-      "platform": "FTMO's platform page lists MetaTrader 4, MetaTrader 5, cTrader, and TradingView.",
-      "transparency": "The company name, Prague office, phone, and support email are on the comparison page. Targets, loss limits, and the euro fee ladder are public.",
-      "support": "The comparison page lists chat, support@ftmo.com, and a Prague phone number, plus a large FAQ. Reply quality was not tested."
-    },
-    "unverified": [],
+    "context": "FTMO s.r.o., Prague. Standard funded accounts block execution for 2 minutes around selected news and must be flat before a break longer than 2 hours. Swing accounts are exempt. The default 2-step reward is 80%, and 90% if the scaling plan or premium programme is met. A reward can be requested on day 14 or any day after. Platforms named: MT4, MT5, cTrader, TradingView. Chat, email, and a phone number are published. Hours are not.",
     "sources": [
-      { "title": "FTMO comparison table", "url": "https://ftmo.com/en/comparison-table/" },
-      { "title": "FTMO 2-step challenge", "url": "https://ftmo.com/en/2-step-challenge/" },
-      { "title": "FTMO fee FAQ", "url": "https://ftmo.com/faq/what-fees-do-you-charge-and-are-they-recurrent/" },
-      { "title": "FTMO reward withdrawal FAQ", "url": "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/" },
-      { "title": "FTMO 2-step prices", "url": "https://promo.ftmo.com/l26b-start-today-achieve-more-tomorrow/" },
-      { "title": "FTMO trading platforms", "url": "https://ftmo.com/en/trading-platforms/" },
-      { "title": "FTMO news FAQ", "url": "https://ftmo.com/en/faq/can-i-trade-news/" },
-      { "title": "FTMO weekend holding FAQ", "url": "https://ftmo.com/en/faq/can-i-hold-positions-overnight-or-over-the-weekend/" }
+      {"title": "FTMO comparison table", "url": "https://ftmo.com/en/comparison-table/"},
+      {"title": "FTMO 2-step prices, including $50,000 at €345", "url": "https://promo.ftmo.com/l26b-start-today-achieve-more-tomorrow/"},
+      {"title": "FTMO reward FAQ", "url": "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/"},
+      {"title": "FTMO platforms", "url": "https://ftmo.com/en/trading-platforms/"},
+      {"title": "FTMO news FAQ", "url": "https://ftmo.com/en/faq/can-i-trade-news/"},
+      {"title": "FTMO weekend FAQ", "url": "https://ftmo.com/en/faq/can-i-hold-positions-overnight-or-over-the-weekend/"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for FTMO." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "funding-pips",
-    "name": "Funding Pips",
-    "market": "forex",
-    "marketLabel": "Forex / CFD",
-    "aka": "FundingPips Corp, Dubai",
-    "product": "Scored product: 2 Step Standard, $50,000 account",
-    "summary": "A two-phase evaluation with a static 10% floor, an 8% then 5% target, and a default bi-weekly 80% reward.",
-    "officialUrl": "https://fundingpips.com/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 349, "currency": "USD", "period": "once", "text": "$349 once", "accountText": "$50,000", "sort": 349 },
-    "facts": {
-      "drawdown": "10% static floor",
-      "daily": "5% default, 3% optional",
-      "target": "8% then 5%",
-      "split": "80% bi-weekly",
-      "payout": "Every 14 days",
-      "platforms": "MT5, cTrader, Match-Trader"
-    },
-    "scores": { "rules": 9.9, "cost": 7.5, "payout": 7.3, "platform": 8.5, "transparency": 8.5, "support": 7.0 },
-    "notes": {
-      "rules": "The help center calls the 10% max loss a static floor. The product page shows an 8% then 5% target, 3 minimum days, and no time limit. Daily loss is 5% or 3% depending on the option bought. Master accounts have a 5-minute news window, and weekend holding on the Master account needs the Swing add-on.",
-      "cost": "The 2 Step Standard page shows $349 for the $50,000 account. That is about 0.70% of the account. A fee refund was not on the pages read, so none is assumed. The firm's checkout page showed $652 for a $100,000 2 Step Standard.",
-      "payout": "The default bi-weekly cycle pays 80% every 14 days after the first trade, with a minimum request of 1% of the account. An on-demand 100% cycle exists and adds a 35% consistency score plus 7 profitable days. The score uses the default 80% cycle.",
-      "platform": "The help center names MT5, cTrader, and Match-Trader.",
-      "transparency": "The site names FundingPips Corp in Dubai and a Cyprus services company, and the help center writes the rules in detail.",
-      "support": "A public help center documents the models. Reply quality was not tested."
-    },
-    "unverified": [
-      "Whether the challenge fee is refunded was not on the 2 Step Standard pages read."
-    ],
-    "sources": [
-      { "title": "Funding Pips 2 Step Standard", "url": "https://fundingpips.com/2-step-standard" },
-      { "title": "Funding Pips 2 Step Standard help", "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard" },
-      { "title": "Funding Pips $100k checkout", "url": "https://app.fundingpips.com/checkout?template=4dff98f4-b408-4a7d-a1de-e405f504a701" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Funding Pips." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "hyrotrader",
-    "name": "HyroTrader",
-    "market": "crypto",
-    "marketLabel": "Crypto / perps",
-    "aka": "Hyro Technologies FZ-LLC",
-    "product": "Scored product: Two-Step, $10,000 account",
-    "summary": "A crypto perpetual challenge with a 10% then 5% target, a 5% static daily loss, an 80% split, and on-demand USDT or USDC payouts.",
-    "officialUrl": "https://www.hyrotrader.com/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 119, "currency": "USD", "period": "once", "text": "$119 once", "accountText": "$10,000", "sort": 119 },
-    "facts": {
-      "drawdown": "10% max loss, type not labeled",
-      "daily": "5% static",
-      "target": "10% then 5%",
-      "split": "80%, up to 90%",
-      "payout": "On demand, usually 24h",
-      "platforms": "Hyro, Bybit, BloFin, Tealstreet, Tiger.com"
-    },
-    "scores": { "rules": 8.4, "cost": 8.3, "payout": 8.6, "platform": 8.5, "transparency": 8.5, "support": 6.5 },
-    "notes": {
-      "rules": "The firm's price list gives the $10,000 two-step a 10% then 5% target, a 5% daily loss, a 10% max loss, and 4 minimum days in each phase. The daily-drawdown FAQ says every challenge uses a static daily loss. The overall max loss is not labeled static or trailing on the pages read, so it does not get full static credit. A profit-distribution rule caps any day at 40% of the profit target. The cheapest listed account is Hyro Core at $9 for $2,500, and that fee is not refundable. It is not the scored product.",
-      "cost": "The $119 fee is about 1.19% of the $10,000 account. HyroTrader calls the two-step fee a refundable challenge deposit, returned with the first payout. There is no subscription in the price list.",
-      "payout": "The homepage says traders keep 80%, up to 90% on One-Step and Two-Step, and that a raise to 90% is at HyroTrader's discretion. Payouts are on demand in USDT or USDC once profit after the split is at least $25, usually within 24 hours.",
-      "platform": "Traders can use the Hyro terminal on live Bybit data, or connect a Bybit or BloFin demo, or use Tealstreet or Tiger.com. Instruments are USDT perpetual futures.",
-      "transparency": "Prices, loss limits, and the company name are published, including a machine-readable price list on the firm's own domain.",
-      "support": "A public FAQ covers rules, payouts, and platforms. Hours and a support email were not on the pages read."
-    },
-    "unverified": [
-      "Whether the 10% max loss is static or trailing was not stated on the pages read. Only the daily loss is explicitly static."
-    ],
-    "sources": [
-      { "title": "HyroTrader price list", "url": "https://www.hyrotrader.com/llms.txt" },
-      { "title": "HyroTrader trading rules", "url": "https://www.hyrotrader.com/trading-rules/" },
-      { "title": "HyroTrader daily drawdown FAQ", "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/" },
-      { "title": "HyroTrader homepage", "url": "https://www.hyrotrader.com/" },
-      { "title": "HyroTrader platforms", "url": "https://www.hyrotrader.com/trading-platforms/" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for HyroTrader." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
     "id": "fundednext",
     "name": "FundedNext",
+    "initials": "FN",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "",
-    "product": "Scored product: Stellar 2-Step, $6,000 account, list price",
-    "summary": "A two-phase CFD challenge with a static 10% max loss, an 80% reward share, and the fee returned with the first reward.",
+    "logo": "assets/logos/fundednext.png",
     "officialUrl": "https://fundednext.com/",
-    "discountCode": "DSTR",
-    "discountNote": "The Stellar 2-Step $6K block shows a $59.99 list price, a $34.99 offer, and the words save up to 41% with code DSTR. The score uses $59.99.",
-    "price": { "amount": 59.99, "currency": "USD", "period": "once", "text": "$59.99 list", "accountText": "$6,000", "sort": 59.99 },
-    "facts": {
-      "drawdown": "10% static",
-      "daily": "5%",
-      "target": "8% then 5%",
-      "split": "80%",
-      "payout": "First at 21 days, then 14",
-      "platforms": "MT4, MT5, cTrader, Match-Trader"
-    },
-    "scores": { "rules": 9.4, "cost": 8.3, "payout": 7.0, "platform": 8.5, "transparency": 7.0, "support": 7.0 },
-    "notes": {
-      "rules": "Stellar 2-Step publishes an 8% then 5% target, a 5% daily loss, a static 10% max loss, 5 minimum days per phase, no time limit, and news and weekend holding allowed. The funded rules also say max risk is 3% at any time. That extra cap is why Rules is 9.4 rather than a 10.",
-      "cost": "The scored fee is the $59.99 list price on a $6,000 account, about 1.0% of the account. The page says the fee is refunded with the first reward. The $34.99 offer is noted and is not the scored price.",
-      "payout": "The funded rules show an 80% reward share, a first withdrawal at 21 days, then every 14 days. News-trading profit on the funded account is listed at 40%, so news profits are not paid in full.",
-      "platform": "The CFD rules name MT4, MT5, cTrader, and Match-Trader for execution. TradingView execution is described as paused. US clients are limited to Match-Trader. Choosing cTrader or Match-Trader has a $25 fee for global clients. MT4 and MT5 are described as free.",
-      "transparency": "The challenge rules and the list price are public. A legal entity name was not on the pages read.",
-      "support": "FundedNext publishes a help center for platform and product questions. Reply quality was not tested."
-    },
-    "unverified": [
-      "The legal entity behind FundedNext was not on the pages read."
-    ],
-    "sources": [
-      { "title": "FundedNext Stellar 2-Step", "url": "https://fundednext.com/api-docs/cfds/stellar-2-step" },
-      { "title": "FundedNext CFD platforms", "url": "https://fundednext.com/general-rules/cfds/trading-platforms" },
-      { "title": "FundedNext platform help", "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for FundedNext." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "myfundedfutures",
-    "name": "MyFundedFutures",
-    "market": "futures",
-    "marketLabel": "Futures",
-    "aka": "Also styled MFFU",
-    "product": "Scored product: Pro plan, $50,000 parameters, list price shown as starting at $265",
-    "summary": "A one-phase futures evaluation with end-of-day trailing drawdown, no activation fee, and an 80/20 split on a 14-day payout clock.",
-    "officialUrl": "https://myfundedfutures.com/",
+    "product": "Stellar 2-Step",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Stellar 2-Step, the standard two-phase CFD challenge. The scored fee is the $299.99 figure on FundedNext's own plan pages.",
     "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 265, "currency": "USD", "period": "once", "text": "$265 list", "accountText": "$50,000", "sort": 265 },
-    "facts": {
-      "drawdown": "$2,000 end-of-day trailing",
-      "daily": "None",
-      "target": "$3,000",
-      "split": "80/20",
-      "payout": "14 days from first trade",
-      "platforms": "Tradovate, NinjaTrader, TradingView, and others"
+    "discountNote": "Code DSTR was printed on the $6,000 price block in an earlier read of the same challenge family. It was not on the $50,000 line, so it is not recorded as this product's code.",
+    "checkedOn": "2026-12-16",
+    "summary": "Two-phase $50,000 challenge at $299.99. Static 10% max loss and a fee refund with the first reward. The help center also requires a 30% Quick Strike.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 10, "dailyMode": "hard", "dailyPct": 5, "consistency": "eval", "minDays": 5, "timeLimit": "none", "timeLimitDays": null, "news": "allowed", "weekend": "allowed"},
+      "cost": {"fee": 299.99, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": "cheaper"},
+      "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 21, "minPayout": null, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
+      "platform": {"count": 4, "kind": "stack", "ea": "banned", "feed": null},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "found"},
+      "support": {"channels": "help", "hours": "none"}
     },
-    "scores": { "rules": 8.6, "cost": 8.0, "payout": 7.3, "platform": 9.0, "transparency": 7.0, "support": 6.5 },
-    "notes": {
-      "rules": "The Pro page says both the evaluation and the sim-funded account use end-of-day trailing drawdown, with no daily loss limit. The $50,000 parameters shown are a $3,000 target, a $2,000 max loss, 2 minimum days, and a 50% consistency rule on the evaluation only. Tier-1 news is allowed in the evaluation and not allowed once funded. A time limit to pass was not stated.",
-      "cost": "The Pro page shows a list price starting at $265 and a promotional price starting at $159, next to the $3,000 / $2,000 parameters, and says the payment is one-time with no activation fee. The score uses $265. If that starting price is a smaller account than $50,000, the value is worse than scored. No code name was printed.",
-      "payout": "The funded split is 80/20. A payout can be requested 14 days from the first trade after a $2,100 buffer on the $50,000 account. The minimum payout on that size is $1,000.",
-      "platform": "The help center lists NinjaTrader, Tradovate, TradingView, Quantower, Volumetrica, ATAS, Hyperprop, and other terminals, on CME data.",
-      "transparency": "The Pro rules are written out by account size. The price is phrased as a starting price beside the $50,000 example, which is less exact than a size-by-size table.",
-      "support": "A public help center covers platforms. A support email and hours were not on the pages read."
-    },
-    "unverified": [
-      "The $265 figure is the published starting list price beside the $50,000 parameters, not a labeled $50,000 line item.",
-      "No time limit to pass was stated."
-    ],
+    "context": "Help center, 2 October 2026: $50,000 is $299.99, targets 8% then 5%, daily loss 5%, max loss 10%, 5 minimum days, no time limit, and Quick Strike must stay below 30%. An earlier product table on the same firm said consistency was not applicable, so the stricter help-center rule is scored and the disagreement is flagged. The fee is refunded with the first reward. The firm's blog lists a $269.99 reset on this size. EA add-ons are not available at $50,000 and above. Execution platforms named for CFDs: MT4, MT5, cTrader, Match-Trader. Default reward share is 80%. First withdrawal at 21 days, then every 14 days. News-trading profit on the funded account was listed at 40% on the funded rules, so caps are moderate. A legal entity was not on the pages read.",
     "sources": [
-      { "title": "MyFundedFutures Pro plan", "url": "https://myfundedfutures.com/plans/pro" },
-      { "title": "MyFundedFutures platforms", "url": "https://help.myfundedfutures.com/en/articles/8528335-overview-of-supported-platforms-at-mffu" }
+      {"title": "Stellar 2-Step help", "url": "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge"},
+      {"title": "FundedNext CFD plans", "url": "https://fundednext.com/cfds"},
+      {"title": "Stellar 2-Step blog prices and reset fees", "url": "https://fundednext.com/static/blog/fundednext-cfds-stellar-2-step-explained"},
+      {"title": "FundedNext CFD platforms", "url": "https://fundednext.com/general-rules/cfds/trading-platforms"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for MyFundedFutures." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
-    "id": "eightcap",
-    "name": "Eightcap Challenges",
+    "id": "funding-pips",
+    "name": "Funding Pips",
+    "initials": "FP",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "New challenges from the SuperFunded name. Provider: Eightcap International Ltd, Seychelles.",
-    "product": "Scored product: Two Phase, $100,000 account",
-    "summary": "A two-phase CFD challenge with a fixed 10% max loss, an 80% profit share, a 14-day wait, and a 10% profit cap per payout cycle.",
-    "officialUrl": "https://challenges.eightcap.com/",
+    "logo": null,
+    "officialUrl": "https://fundingpips.com/",
+    "product": "2 Step Standard",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000. This is the standard two-step. The product page showed $349 for this size.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 599, "currency": "USD", "period": "once", "text": "$599 once", "accountText": "$100,000", "sort": 599 },
-    "facts": {
-      "drawdown": "10% fixed to the starting balance",
-      "daily": "5% of the previous day's balance",
-      "target": "9% then 5%",
-      "split": "80%, 90% is an add-on",
-      "payout": "Every 14 days",
-      "platforms": "MT4, MT5, TradeLocker, TradingView"
+    "checkedOn": "2026-12-16",
+    "summary": "Standard two-step at $50,000 for $349. Static 10% floor, default bi-weekly 80% reward. A fee refund was not on the pages read.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 10, "dailyMode": "hard", "dailyPct": 5, "consistency": "none", "minDays": 3, "timeLimit": "none", "timeLimitDays": null, "news": "limited", "weekend": "limited"},
+      "cost": {"fee": 349, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": null},
+      "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": 500, "minPayoutPct": 1, "caps": "none", "discretion": "no"},
+      "platform": {"count": 3, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
     },
-    "scores": { "rules": 9.4, "cost": 7.5, "payout": 6.2, "platform": 9.0, "transparency": 8.0, "support": 7.5 },
-    "notes": {
-      "rules": "The October 2026 rules say maximum drawdown is a fixed percent of the starting balance: 10% on Two Phase. Daily loss is 5% of the previous day's balance. Targets on challenges bought on or after 23 February 2026 are 9% then 5%, with 3 minimum days per assessment stage and no time limit. Profit above a 50% distribution limit does not count toward the target. On the payout stage, trades cannot be opened or closed within 10 minutes of high-impact news.",
-      "cost": "SuperFunded's transition page lists the $100,000 Two Phase at $599. That is about 0.60% of the account. A fee refund was not in the rules extract, so none is assumed. A 90% split and a 3-day payout are paid add-ons, not the scored base.",
-      "payout": "The base share is 80% and the wait is 14 days, with a $100 minimum. Two Phase challenges bought after 11 February 2026 have a profit cap of 10% of the account per payout cycle, and profit over the cap is removed. The rules also say the risk team has sole discretion to approve or decline a payout.",
-      "platform": "The rules and the SuperFunded transition page name MT4, MT5, TradeLocker, and TradingView.",
-      "transparency": "The provider is named, the rules are a public PDF, and the $100,000 price is on the transition site. The discretionary payout clause is written down, which is disclosure, and it is scored under payout terms.",
-      "support": "The transition page says account and support services are 24/5. Reply quality was not tested."
-    },
-    "unverified": [
-      "A challenge-fee refund was not found in the rules extract.",
-      "Weekend holding was not stated in the sections read."
-    ],
+    "context": "FundingPips Corp, Dubai, with a Cyprus services company named on the site. The help center calls the 10% max loss a static floor. Daily loss is 5% or 3% by the option bought. The score uses the 5% configuration. The default reward is 80% every 14 days. The minimum request is 1% of the account, $500 on $50,000. On-demand 100% exists and adds a 35% consistency rule. It is not the default. Master accounts have a 5-minute news window. Weekend holding on the Master account needs the Swing add-on. Platforms named: MT5, cTrader, Match-Trader. No logo file could be fetched from the site during this pass, so the roster uses initials.",
     "sources": [
-      { "title": "Eightcap Challenges rules PDF, 22 Oct 2026", "url": "https://challenges.eightcap.com/wp-content/uploads/2026/10/Eightcap-Challenges-Rules-and-Conditions-V2.3-22.10.26.pdf" },
-      { "title": "SuperFunded transition page", "url": "https://www.superfunded.com/" },
-      { "title": "Eightcap Challenges home", "url": "https://challenges.eightcap.com/" }
+      {"title": "Funding Pips 2 Step Standard", "url": "https://fundingpips.com/2-step-standard"},
+      {"title": "2 Step Standard help", "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Eightcap Challenges. The discretionary approval clause is scored under payout terms because the firm publishes it." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "hyrotrader",
+    "name": "HyroTrader",
+    "initials": "HY",
+    "market": "crypto",
+    "marketLabel": "Crypto / perps",
+    "logo": "assets/logos/hyro.svg",
+    "officialUrl": "https://www.hyrotrader.com/",
+    "product": "Two-Step",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Two-Step, the standard two-phase crypto evaluation. Price $379 on HyroTrader's own price list.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "Two-step $50,000 at $379, refundable. Daily loss is a static 5%. The 10% max loss is not labeled static or trailing.",
+    "inputs": {
+      "rules": {"drawdownType": null, "maxLossPct": 10, "dailyMode": "hard", "dailyPct": 5, "consistency": "eval", "minDays": 4, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": null},
+      "cost": {"fee": 379, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": null},
+      "payout": {"split": 80, "frequency": "ondemand", "firstWaitDays": 0, "minPayout": 25, "minPayoutPct": null, "caps": "none", "discretion": "no"},
+      "platform": {"count": 5, "kind": "stack", "ea": null, "feed": "exchange"},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "Hyro Technologies FZ-LLC. The price list gives the $50,000 two-step a 10% then 5% target, a 5% daily loss, a 10% max loss, 4 minimum days in each phase, an 80% split, and a refundable deposit. Any day above 40% of the profit target does not count toward the target. The daily-loss FAQ says the daily limit is static. The overall max loss is not given a type, so that line is 0. Payouts are on demand in USDT or USDC from $25 after the split. A raise from 80% to 90% is at the firm's discretion and is not the starting split. Platforms: Hyro, Bybit, BloFin, Tealstreet, Tiger.com, on live Bybit data.",
+    "sources": [
+      {"title": "HyroTrader price list", "url": "https://www.hyrotrader.com/llms.txt"},
+      {"title": "HyroTrader trading rules", "url": "https://www.hyrotrader.com/trading-rules/"},
+      {"title": "Daily drawdown FAQ", "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"},
+      {"title": "Platforms", "url": "https://www.hyrotrader.com/trading-platforms/"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
     "id": "bem",
     "name": "BEM Funding",
+    "initials": "BM",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "",
-    "product": "Scored product: BEM Classic, $100,000, list price",
-    "summary": "A two-step evaluation with a 9% static max loss, a 4.5% daily loss, an 80% split, and payouts every 14 days.",
+    "logo": "assets/logos/bem.png",
     "officialUrl": "https://bemfunding.com/",
+    "product": "BEM Classic",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Classic, the standard two-step. Checkout for Classic 50k Normal MT5 showed $321.",
     "discountCode": "BEM",
-    "discountNote": "The challenges page says prices include code BEM. Classic $100,000 shows $519 and $467.10. The score uses the $519 list price. Checkout for that account also showed $519 before a code.",
-    "price": { "amount": 519, "currency": "USD", "period": "once", "text": "$519 list", "accountText": "$100,000", "sort": 519 },
-    "facts": {
-      "drawdown": "9% static",
-      "daily": "4.5%",
-      "target": "9% then 4.5%",
-      "split": "80%",
-      "payout": "Every 14 days",
-      "platforms": "MT5, cTrader, DXtrade"
+    "discountNote": "The challenges page says its displayed prices include code BEM. The $50,000 checkout total read here was $321 before a code. The score uses $321.",
+    "checkedOn": "2026-12-16",
+    "summary": "Classic two-step at $50,000 for $321. Static 9% max loss and an 80% split every 14 days. The fee refund is a paid add-on.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 9, "dailyMode": "hard", "dailyPct": 4.5, "consistency": "none", "minDays": 3, "timeLimit": null, "timeLimitDays": null, "news": "limited", "weekend": "limited"},
+      "cost": {"fee": 321, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "addon", "reset": null},
+      "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": null, "minPayoutPct": null, "caps": "none", "discretion": "no"},
+      "platform": {"count": 3, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
     },
-    "scores": { "rules": 9.0, "cost": 7.5, "payout": 7.6, "platform": 8.5, "transparency": 7.5, "support": 6.0 },
-    "notes": {
-      "rules": "BEM Classic is a 2-step with a 9% static max loss, a 4.5% daily loss, targets of 9% and 4.5%, and 3 qualifying days per phase. The challenges table shows no best-day rule on Classic. News on the BEM Trader account is a 4-minute window. Weekend holding on the normal Classic account is listed as crypto only. A time limit was not stated.",
-      "cost": "The list fee is $519 on $100,000, about 0.52% of the account. The lower $467.10 figure is the code BEM price and is not the scored fee. A fee refund is implied by checkout text about add-ons being excluded from a refund, but the refund rule itself was not on the Classic page, so it is not given full credit.",
-      "payout": "The split is 80% and the Classic page says payouts are every 14 days. Checkout text says the first payout is after 14 days unless a 7-day add-on is bought.",
-      "platform": "Checkout offers cTrader, DXtrade, and MetaTrader 5.",
-      "transparency": "Targets, the static drawdown, and both the list and coded prices are on the firm's site. A legal entity name was not on the pages read.",
-      "support": "The Classic page has a question section. A help desk email and hours were not read."
-    },
-    "unverified": [
-      "The fee-refund rule was only implied by checkout wording.",
-      "No time limit was stated.",
-      "A legal entity name was not on the pages read."
-    ],
+    "context": "Classic is a 9% then 4.5% target, a 9% static max loss, a 4.5% daily loss, and 3 qualifying days per phase. The challenges table shows no best-day rule. News on the funded account is a 4-minute window. Weekend holding on normal Classic is crypto only. Checkout says the first payout is after 14 days unless a 7-day add-on is bought, and a 100% fee refund is a 10% add-on. Platforms on checkout: cTrader, DXtrade, MetaTrader 5. No legal entity was on the pages read. No time limit was stated.",
     "sources": [
-      { "title": "BEM challenges", "url": "https://bemfunding.com/challenges" },
-      { "title": "BEM Classic", "url": "https://bemfunding.com/challenges/bem-classic" },
-      { "title": "BEM Classic $100k checkout", "url": "https://checkout.bemfunding.com/?add-to-cart=39172" }
+      {"title": "BEM Classic", "url": "https://bemfunding.com/challenges/bem-classic"},
+      {"title": "BEM challenges, code BEM", "url": "https://bemfunding.com/challenges"},
+      {"title": "Classic $50,000 checkout", "url": "https://checkout.bemfunding.com/?add-to-cart=39168"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for BEM Funding." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
     "id": "breakout",
     "name": "Breakout",
+    "initials": "BR",
     "market": "crypto",
     "marketLabel": "Crypto / perps",
-    "aka": "Also lists Nasdaq 100 and S&P 500 among 63 markets",
-    "product": "Scored product: 1-Step Classic, $10,000 account",
-    "summary": "A one-step evaluation with a static 6% max loss, a 3% daily loss, no minimum days, and on-demand USDC payouts at 80%.",
+    "logo": "assets/logos/breakout.png",
     "officialUrl": "https://www.breakoutprop.com/",
+    "product": "1-Step Classic",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Classic. Breakout's evaluations are one-step. Classic is the widest of the three.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 85, "currency": "USD", "period": "once", "text": "$85 once", "accountText": "$10,000", "sort": 85 },
-    "facts": {
-      "drawdown": "6% static",
-      "daily": "3%",
-      "target": "10%",
-      "split": "80%, 90% is a paid upgrade",
-      "payout": "On demand, $50 minimum",
-      "platforms": "Breakout terminal"
+    "checkedOn": "2026-12-16",
+    "summary": "One-step Classic at $50,000 for $400. Static 6% max loss, 3% daily loss, on-demand 80% payouts. One proprietary terminal.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 6, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 0, "timeLimit": "none", "timeLimitDays": null, "news": "allowed", "weekend": null},
+      "cost": {"fee": 400, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": "rebuy"},
+      "payout": {"split": 80, "frequency": "ondemand", "firstWaitDays": 0, "minPayout": 50, "minPayoutPct": null, "caps": "none", "discretion": "no"},
+      "platform": {"kind": "proprietary", "count": 1, "ea": null, "feed": "named"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
     },
-    "scores": { "rules": 9.8, "cost": 7.4, "payout": 8.6, "platform": 6.5, "transparency": 7.5, "support": 6.5 },
-    "notes": {
-      "rules": "Classic is a 10% target with a 6% static max drawdown and a 3% daily loss. The pricing page says there is no time limit and no minimum trading day. The how-it-works page says there are no consistency rules, news restrictions, or profit caps. The 6% floor against a 10% target is tight, which is why this is not a 10. Weekend holding was not spelled out.",
-      "cost": "The $10,000 Classic fee is $85, about 0.85% of the account, paid once. Passing upgrades the account with no activation fee. A fee refund was not on the pricing page.",
-      "payout": "The standard split is 80%. A 90% split costs 20% more at checkout. Payouts are on demand with a $50 minimum after the split, paid in USDC on Ethereum. The how-it-works page says the account balance resets when a payout is requested.",
-      "platform": "New accounts use Breakout's own terminal, with TradingView charts, on desktop and a mobile app. The firm said DXtrade could not be bought for new evaluations after 9 July 2026. One proprietary terminal scores below a stack of several industry platforms.",
-      "transparency": "The pricing table and the program rules are public and dated. A legal entity name was not on the pages read. The how-it-works line that funded trading is for real is not matched to a clear live-versus-simulated statement in the rules extract.",
-      "support": "Breakout publishes rules, pricing, and terminal guides. A support email and hours were not on the pages read."
-    },
-    "unverified": [
-      "Weekend holding was not stated.",
-      "A legal entity name was not on the pages read.",
-      "Whether the funded account is live market risk or simulated was not separated cleanly in the pages read."
-    ],
+    "context": "The pricing table lists Classic $50,000 at $400, with a 10% target, a 3% daily loss, and a 6% static max loss. There is no time limit and no minimum day. The how-it-works page says there is no consistency rule, no news restriction, and no profit cap. A 90% split costs 20% more at checkout. Payouts are on demand in USDC from $50 after the split. A failed evaluation means buying a new one. New accounts use the Breakout terminal, which the firm says is built on Kraken. Weekend holding was not stated. A legal entity was not on the pages read. The how-it-works line that funded trading is for real is not matched to a clear live-versus-simulated line in the rules.",
     "sources": [
-      { "title": "Breakout pricing", "url": "https://www.breakoutprop.com/pricing/" },
-      { "title": "Breakout program rules", "url": "https://www.breakoutprop.com/program-rules/" },
-      { "title": "Breakout how it works", "url": "https://www.breakoutprop.com/how-it-works/" },
-      { "title": "Breakout terminal launch", "url": "https://www.breakoutprop.com/article/breakout-terminal-launch/" },
-      { "title": "Breakout DXtrade retirement", "url": "https://www.breakoutprop.com/article/dxtrade-retirement/" }
+      {"title": "Breakout pricing", "url": "https://www.breakoutprop.com/pricing/"},
+      {"title": "Program rules", "url": "https://www.breakoutprop.com/program-rules/"},
+      {"title": "How it works", "url": "https://www.breakoutprop.com/how-it-works/"},
+      {"title": "Breakout terminal", "url": "https://www.breakoutprop.com/article/breakout-terminal-launch/"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Breakout." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
-    "id": "fxify",
-    "name": "FXIFY",
+    "id": "eightcap",
+    "name": "Eightcap Challenges",
+    "initials": "8C",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "",
-    "product": "Scored product: One Phase. Fee floor published as $59. Size at that floor was not a single line item.",
-    "summary": "A one-step evaluation with a 10% target, a 3% daily loss, and a 6% trailing max loss. The first payout is on demand, then the default cycle is 30 days.",
-    "officialUrl": "https://fxify.com/",
+    "logo": null,
+    "officialUrl": "https://challenges.eightcap.com/",
+    "product": "Two Phase",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Two Phase. New SuperFunded challenges are this product. The rules PDF lists the access fee at $389.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 59, "currency": "USD", "period": "once", "text": "From $59", "accountText": "Band from $5,000", "sort": 59 },
-    "facts": {
-      "drawdown": "6% trailing, high water mark",
-      "daily": "3%",
-      "target": "10%",
-      "split": "80% default, up to 90%",
-      "payout": "First on demand, then 30 days",
-      "platforms": "MT5, DXtrade, TradingView, TP4"
+    "checkedOn": "2026-12-16",
+    "summary": "Two-phase $50,000 at $389. The max loss is a fixed 10% of the starting balance. Payouts are 80% every 14 days, with a 10% profit cap and a discretion clause.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 10, "dailyMode": "hard", "dailyPct": 5, "consistency": "eval", "minDays": 3, "timeLimit": "none", "timeLimitDays": null, "news": "limited", "weekend": null},
+      "cost": {"fee": 389, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": null},
+      "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": 100, "minPayoutPct": null, "caps": "heavy", "discretion": "yes"},
+      "platform": {"count": 4, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "published"}
     },
-    "scores": { "rules": 8.4, "cost": 7.5, "payout": 7.0, "platform": 8.5, "transparency": 6.5, "support": 7.0 },
-    "notes": {
-      "rules": "The assessment FAQ gives One Phase a 10% target, a 3% daily loss, a 6% trailing max loss based on a high water mark, and 5 minimum days, with no time limit. An August 2026 FXIFY article says One Phase has no consistency rule and allows weekend holding. A May 2026 FXIFY article says One Phase has no minimum days, which conflicts with the FAQ, so the score uses the FAQ.",
-      "cost": "An 8 January 2026 FXIFY article lists One Phase as $59 to $2,950 for accounts from $5,000 to $400,000. It does not give a price for each size. The cost score therefore does not treat $59 as a confirmed $5,000 price. The same article and the program page say the fee is reimbursed with the first payout on 1, 2, and 3 phase plans.",
-      "payout": "Program pages say the first payout on 1-phase can be requested when the first funded trade closes in profit, and later withdrawals are as frequent as every two weeks with an add-on. The help-center pattern for the standard two-phase is an 80% default and a 30-day cycle after the first payout. One Phase is scored on that default, with up to 90% as an add-on. The minimum on the program page is $50.",
-      "platform": "One Phase is offered on MT5, DXtrade, and TradingView. The program page also names Trading Platform 4 and Trading Platform 5. The firm says TP4 and TP5 are not available to US clients.",
-      "transparency": "The rules are public, but the price ladder is a range rather than a size table, and two FXIFY pages disagree on minimum days.",
-      "support": "FXIFY publishes an FAQ and a help center. Reply quality was not tested."
-    },
-    "unverified": [
-      "A size-by-size One Phase price table was not on the pages read. Sorting uses the published $59 floor.",
-      "The One Phase default split was inferred from FXIFY's own standard-account help, not from a One Phase-only line.",
-      "The FAQ and a May 2026 FXIFY article disagree on minimum trading days."
-    ],
+    "context": "Eightcap International Ltd, Seychelles. The 22 October 2026 rules say maximum drawdown is a fixed percent of the starting balance, 10% on Two Phase, and the daily loss is 5% of the previous day's balance. Targets for challenges bought on or after 23 February 2026 are 9% then 5%. Profit above a 50% distribution limit does not count toward the target. On the payout stage, trades cannot be opened or closed within 10 minutes of high-impact news. The base share is 80%, the wait is 14 days, and the minimum is $100. Two Phase challenges bought after 11 February 2026 have a profit cap of 10% of the account per cycle, and profit over the cap is removed. The rules say the risk team has sole discretion to approve or decline a payout. Platforms: MT4, MT5, TradeLocker, TradingView. The transition page says support is 24/5. A logo file could not be fetched, so the roster uses initials. Weekend holding and a fee refund were not in the sections read.",
     "sources": [
-      { "title": "FXIFY assessment rules FAQ", "url": "https://fxify.com/faqs/all-faqs/what-are-the-rules-for-the-assessment-account/" },
-      { "title": "FXIFY One Phase", "url": "https://fxify.com/programs/one-phase/" },
-      { "title": "FXIFY program fees, 8 Jan 2026", "url": "https://fxify.com/blog/how-much-money-start-trading/" },
-      { "title": "FXIFY One Phase versus Lightning", "url": "https://fxify.com/blog/lightning-challenge-vs-one-phase/" },
-      { "title": "FXIFY 2 Phase account types", "url": "https://intercom.help/fxify/en/articles/12130186-2-phase-account-types" }
+      {"title": "Rules PDF, 22 October 2026", "url": "https://challenges.eightcap.com/wp-content/uploads/2026/10/Eightcap-Challenges-Rules-and-Conditions-V2.3-22.10.26.pdf"},
+      {"title": "SuperFunded transition page", "url": "https://www.superfunded.com/"},
+      {"title": "Eightcap Challenges home", "url": "https://challenges.eightcap.com/"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for FXIFY." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "investabl",
-    "name": "Investabl",
-    "market": "other",
-    "marketLabel": "Market not verified",
-    "aka": "",
-    "product": "Scored product: $5,000 Ultra",
-    "summary": "A one-step challenge at $39 with a 10% target, a 2% daily loss, a 6% static max loss, and an 80% on-demand split.",
-    "officialUrl": "https://app.investabl.ai/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 39, "currency": "USD", "period": "once", "text": "$39 once", "accountText": "$5,000", "sort": 39 },
-    "facts": {
-      "drawdown": "6% static",
-      "daily": "2% on the plan table",
-      "target": "10%",
-      "split": "80%",
-      "payout": "On demand after 3 profitable days",
-      "platforms": "Not verified"
-    },
-    "scores": { "rules": 8.8, "cost": 7.6, "payout": 7.9, "platform": 5.0, "transparency": 6.5, "support": 7.0 },
-    "notes": {
-      "rules": "The plans table lists $5,000 Ultra at a 10% target, a 2% daily loss, a 6% max loss, no best-day rule, and 3 minimum days. The help center says the maximum drawdown is static. A rules explainer on the same site uses a $5,000 example with a 3% daily loss, which does not match the 2% plan row. The score uses the plan row. News and weekend rules were not stated.",
-      "cost": "The fee is $39 on $5,000, about 0.78% of the account. The site says the challenge fee is refunded on the third payout. No subscription was listed.",
-      "payout": "Ultra pays 80% on demand. Each cycle needs 3 days of at least 0.5% profit. A processing fee of 3%, or $1 if that is higher, is taken from the trader's share. The minimum payout in the help center is $10. Payouts are described as on-chain USDT.",
-      "platform": "No trading platform was named on the plan, rules, or help pages read. An unnamed platform scores 5.0.",
-      "transparency": "Prices and most rules are public. The daily-loss mismatch and the missing platform name hold this down.",
-      "support": "Investabl publishes a help center. Reply quality was not tested."
-    },
-    "unverified": [
-      "The instrument list was not on the pages read, so the market tag is not verified.",
-      "The trading platform was not named.",
-      "The plan table says a 2% daily loss on $5,000 Ultra. A rules explainer says 3% on a $5,000 example.",
-      "News and weekend rules were not stated."
-    ],
-    "sources": [
-      { "title": "Investabl plans", "url": "https://app.investabl.ai/" },
-      { "title": "Investabl trading rules help", "url": "https://help.investabl.ai/en/articles/16554314-what-are-the-different-trading-rules" },
-      { "title": "Investabl funded accounts help", "url": "https://help.investabl.ai/en/articles/16555239-funded-accounts" },
-      { "title": "Investabl rules explainer", "url": "https://app.investabl.ai/rules" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Investabl." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "pipfarm",
-    "name": "PipFarm",
-    "market": "forex",
-    "marketLabel": "Forex / CFD",
-    "aka": "",
-    "product": "Scored product: $100,000 two-stage Endurance, base price $420",
-    "summary": "A two-stage CFD challenge with an 8% static max loss, a 3% daily loss, a 70% starting profit share, and a 30-day default payout interval.",
-    "officialUrl": "https://pipfarm.com/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 420, "currency": "USD", "period": "once", "text": "$420 once", "accountText": "$100,000", "sort": 420 },
-    "facts": {
-      "drawdown": "8% static on two-stage Endurance",
-      "daily": "3%",
-      "target": "8% then 5%",
-      "split": "70% at rank 0, up to 99%",
-      "payout": "30 days by default",
-      "platforms": "cTrader for CFDs"
-    },
-    "scores": { "rules": 8.8, "cost": 7.7, "payout": 5.5, "platform": 6.5, "transparency": 7.0, "support": 7.0 },
-    "notes": {
-      "rules": "The mode comparison gives two-stage Endurance an 8% then 5% target and an 8% static max loss, with a 3% daily loss on every mode. Endurance needs 3 profitable days per stage. A consistency percentage applies to Consistency mode, not to Endurance. A time limit, news rule, and weekend rule for this CFD mode were not on the comparison page.",
-      "cost": "PipFarm's 13 April 2026 post says the 100K Endurance challenge starts at $420 before any promotion. The add-on help article still uses $420 as the base price of that account. That is 0.42% of the account. The fee refund is an add-on, not included. The 5K Consistency challenge is listed from $25 and is not the scored product.",
-      "payout": "New traders start at a 70% profit share and can reach 99% at rank 6. The default payout interval is 30 calendar days. Faster intervals are priced at checkout. The minimum request on Skrill is 30 in the payout currency, with a fee.",
-      "platform": "CFD challenges trade on cTrader. Perpetual challenges use a different terminal called Cleo. US persons cannot use cTrader.",
-      "transparency": "The help center is detailed. The live checkout was not opened, so the $420 figure is the price the firm still uses in its own help examples and April post.",
-      "support": "PipFarm publishes a help center. Reply quality was not tested."
-    },
-    "unverified": [
-      "The live checkout price was not re-read. $420 is the firm's published base in the April 2026 post and in current help examples.",
-      "Time limit, news trading, and weekend holding for two-stage Endurance were not stated on the mode comparison."
-    ],
-    "sources": [
-      { "title": "PipFarm challenge mode comparison", "url": "https://help.pipfarm.com/articles/0873123-challenge-mode-comparison" },
-      { "title": "PipFarm payouts", "url": "https://help.pipfarm.com/articles/9367703-how-payouts-work" },
-      { "title": "PipFarm price note, 13 Apr 2026", "url": "https://pipfarm.com/blog/pipfarm-has-transformed-heres-whats-new-and-why" },
-      { "title": "PipFarm add-on pricing example", "url": "https://help.pipfarm.com/articles/7494512-how-add-ons-work-at-pipfarm" },
-      { "title": "PipFarm platforms", "url": "https://help.pipfarm.com/articles/0752617-trading-platform-and-simulated-market-data" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for PipFarm." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "topstep",
-    "name": "Topstep",
-    "market": "futures",
-    "marketLabel": "Futures",
-    "aka": "",
-    "product": "Scored product: $50,000 Trading Combine, standard path",
-    "summary": "A monthly futures evaluation with an end-of-day trailing loss limit, a 90/10 split after funding, and payout caps on the express account.",
-    "officialUrl": "https://www.topstep.com/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": 49, "currency": "USD", "period": "month", "text": "$49/mo + $149 activation", "accountText": "$50,000", "sort": 49 },
-    "facts": {
-      "drawdown": "$2,000 end-of-day trailing",
-      "daily": "None unless added",
-      "target": "$3,000",
-      "split": "90/10",
-      "payout": "After 5 winning days, capped",
-      "platforms": "TopstepX only"
-    },
-    "scores": { "rules": 9.2, "cost": 4.1, "payout": 7.9, "platform": 6.5, "transparency": 8.5, "support": 7.5 },
-    "notes": {
-      "rules": "The $50,000 Combine has a $3,000 target and a $2,000 maximum loss that trails the end-of-day balance and locks at the starting balance. There is no time limit and a 2-day minimum. The best day must stay under 55% of the profit target or the target increases. A daily loss limit is optional at checkout. News rules were not in the parameters article.",
-      "cost": "The standard path is $49 per month until the trader passes, then a $149 activation fee for each express account. The subscription is why cost is low even though one month looks cheap. The no-activation path is $95 per month. The score uses the $49 standard path plus the activation fee.",
-      "payout": "Express accounts pay 90/10. The standard path needs 5 winning days of at least $150, then up to 50% of the balance, capped at $2,000 on a $50,000 account. After a payout the maximum loss resets to zero. Traders who joined the new dashboard before 12 January 2026 keep 100% of the first $10,000. That cohort rule is not the scored default.",
-      "platform": "Topstep's help center says TopstepX is the only platform and that it takes data from the exchange.",
-      "transparency": "Prices, the loss limit, the consistency rule, and the payout caps are in the public help center.",
-      "support": "The help center is extensive and tells traders to contact support. Reply quality was not tested."
-    },
-    "unverified": [
-      "A news-trading rule was not in the Trading Combine parameters article."
-    ],
-    "sources": [
-      { "title": "Topstep pricing", "url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions" },
-      { "title": "Trading Combine parameters", "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters" },
-      { "title": "Topstep payout policy", "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy" },
-      { "title": "TopstepX", "url": "https://help.topstep.com/en/articles/14434175-topstepx" },
-      { "title": "Topstep homepage", "url": "https://www.topstep.com/" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Topstep." },
-    "checkedOn": "2026-12-16"
-  },
-  {
-    "id": "apex",
-    "name": "Apex Trader Funding",
-    "market": "futures",
-    "marketLabel": "Futures",
-    "aka": "",
-    "product": "Scored product: 50K end-of-day evaluation, rules only. The dollar fee was not verified.",
-    "summary": "A 30-day futures evaluation with an end-of-day trailing drawdown. Funded payouts are described as 100% with a 50% consistency rule and a maximum of 6 payouts.",
-    "officialUrl": "https://apextraderfunding.com/",
-    "discountCode": "",
-    "discountNote": "",
-    "price": { "amount": null, "currency": "USD", "period": "once", "text": "Not verified", "accountText": "$50,000", "sort": null },
-    "facts": {
-      "drawdown": "$2,000 end-of-day trailing",
-      "daily": "$1,000 on the 50K eval",
-      "target": "$3,000",
-      "split": "100% of the approved payout",
-      "payout": "After 5 qualifying days, max 6",
-      "platforms": "Rithmic, Tradovate, WealthCharts named"
-    },
-    "scores": { "rules": 7.2, "cost": 5.3, "payout": 7.9, "platform": 7.5, "transparency": 6.0, "support": 7.0 },
-    "notes": {
-      "rules": "The EOD evaluation help page gives a 50K account a $3,000 target, a $2,000 end-of-day drawdown, and a $1,000 daily loss limit, with 30 calendar days of access and no minimum day to pass. There is no consistency rule on the evaluation. The funded account adds a 50% consistency rule, a safety net, and a maximum of 6 payouts. The 30-day clock is the main rules penalty.",
-      "cost": "The billing help page says the evaluation fee is one-time, non-refundable, and buys 30 days, and that a separate performance-account activation fee is due within 7 days of passing. The dollar amounts were not on the help pages fetched, and the public signup page fetched did not show a price. Cost is scored without a fee figure, which keeps it low.",
-      "payout": "The EOD payout page says approved payouts are paid at 100%, after 5 days that each meet a minimum profit, with a $500 minimum and a 50% consistency rule. Only profit above the safety net can be requested, and each performance account has a maximum of 6 payouts.",
-      "platform": "The billing help page names Rithmic, Tradovate, and WealthCharts as data routes. A single platform menu was not on that page, so the score uses those three named routes and does not add others from outside Apex.",
-      "transparency": "The drawdown and payout rules are written clearly. The missing public price on the pages fetched is why transparency is 6.0.",
-      "support": "Apex publishes a help center for evaluations, billing, and payouts. Reply quality was not tested."
-    },
-    "unverified": [
-      "The evaluation fee and the activation fee in dollars were not on the Apex pages fetched on 16 December 2026.",
-      "No discount code was verified on those pages."
-    ],
-    "sources": [
-      { "title": "Apex EOD evaluations", "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/" },
-      { "title": "Apex evaluation fees and access", "url": "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/" },
-      { "title": "Apex EOD payouts", "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/" },
-      { "title": "Apex homepage", "url": "https://apextraderfunding.com/" }
-    ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Apex. Older complaint threads were not used as a cap." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. The discretion clause is scored under payout terms because the firm publishes it. No separate payout-problem report was verified."}
   },
   {
     "id": "the-5ers",
     "name": "The 5%ers",
+    "initials": "5%",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "",
-    "product": "Scored product: Hyper Growth, $5,000 account",
-    "summary": "A one-step $52 evaluation with a 10% target and a 6% stop-out. The firm's own pages disagree on the starting profit split and on whether there is a daily loss.",
+    "logo": "assets/logos/the5ers.svg",
     "officialUrl": "https://the5ers.com/",
+    "product": "Pro Growth",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Pro Growth. The Growth page's $50,000 tab carries a one-time fee of $329 in the current-price field. Hyper Growth has no fee in that tab.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 52, "currency": "USD", "period": "once", "text": "$52 once", "accountText": "$5,000", "sort": 52 },
-    "facts": {
-      "drawdown": "6% stop-out, type not labeled",
-      "daily": "3% on the plan table",
-      "target": "10%",
-      "split": "50% start on the FAQ, 75% on the table",
-      "payout": "First at 14 days, then every 14 days",
-      "platforms": "MT5"
+    "checkedOn": "2026-12-16",
+    "summary": "One-step Pro Growth at $50,000 for $329. A 6% stop-out and a 3% daily pause. The stop-out is not labeled static or trailing.",
+    "inputs": {
+      "rules": {"drawdownType": null, "maxLossPct": 6, "dailyMode": "pause", "dailyPct": 3, "consistency": "none", "minDays": 3, "timeLimit": "none", "timeLimitDays": null, "news": "limited", "weekend": "allowed"},
+      "cost": {"fee": 329, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": null},
+      "payout": {"split": 75, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": 150, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
+      "platform": {"count": 1, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "found"},
+      "support": {"channels": "help-contact", "hours": "none"}
     },
-    "scores": { "rules": 8.2, "cost": 6.3, "payout": 5.6, "platform": 6.5, "transparency": 6.5, "support": 6.5 },
-    "notes": {
-      "rules": "The Hyper Growth table shows a 10% target, a 6% stop-out, a 3% daily loss, and 3 minimum profitable days, with no time limit. The same page also says there is no daily stop-loss and no minimum days to finish level 1. Where the page conflicts, the score uses the stricter table. News is allowed except bracket strategies around news. Weekend holding is allowed. The stop-out is not labeled static or trailing.",
-      "cost": "The one-time fee on the $5,000 plan is $52, about 1.04% of the account. A fee refund was not stated for Hyper Growth. Bootcamp is listed from $22 and is a different three-step product, so it is not the scored fee.",
-      "payout": "A June 2026 FAQ says Bootcamp and Hyper Growth start at a 50% split and can reach 75% at the next scale, then up to 100%. The scaling table on the program page shows 75% already at $5,000. The score uses the lower published start, 50%. Withdrawals can start 14 days after the pro account is activated, then every 14 days, with a $150 minimum. The firm charges 3.5% on Rise, crypto, and bank withdrawals.",
-      "platform": "The program page says the platform is MT5.",
-      "transparency": "Most terms are public, but two pairs of statements on the firm's own pages disagree: the starting split, and whether a daily loss exists. That conflict is the transparency mark.",
-      "support": "The5ers publishes a FAQ, including a withdrawals article updated 3 November 2026. Reply quality was not tested."
-    },
-    "unverified": [
-      "Whether the 6% stop-out is static or trailing was not labeled.",
-      "The program table shows a 3% daily loss and also says there is no daily stop-loss.",
-      "The program table shows a 75% split at $5,000. The FAQ says the programs start at 50%.",
-      "A fee refund for Hyper Growth was not stated."
-    ],
+    "context": "Five Percent Online Ltd, United Kingdom. The $50,000 tab lists a 10% target, a 6% stop-out, a 3% daily pause, 3 minimum profitable days, and an unlimited time limit. The page headline also says there is no daily stop-loss, and the program prose says level 1 has no minimum days, so those disagreements are flagged and the stricter table is scored. The stop-out is not given a static or trailing label. A June 2026 FAQ says Pro Growth starts at a 75% split and can scale toward 100%. Withdrawals start 14 days after the pro account is activated, then every 14 days, from $150. The firm charges 3.5% on Rise, crypto, and bank withdrawals, which is why caps are moderate. The platform is MT5. News is allowed except bracket strategies around news. Weekend holding is allowed. help@the5ers.com is published. Hours are not. Inactive accounts expire after 30 days. That is not scored as a time limit.",
     "sources": [
-      { "title": "The5ers Hyper Growth", "url": "https://the5ers.com/hyper-growth/" },
-      { "title": "The5ers profit split FAQ", "url": "https://the5ers.com/faqs/how-much-is-the-profit-split-in-the5ers/" },
-      { "title": "The5ers withdrawals FAQ", "url": "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/" }
+      {"title": "The5ers Growth page, including the $50,000 fee field", "url": "https://the5ers.com/hyper-growth/"},
+      {"title": "Profit split FAQ", "url": "https://the5ers.com/faqs/how-much-is-the-profit-split-in-the5ers/"},
+      {"title": "Withdrawals FAQ", "url": "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for The 5%ers." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "myfundedfutures",
+    "name": "MyFundedFutures",
+    "initials": "MF",
+    "market": "futures",
+    "marketLabel": "Futures",
+    "logo": "assets/logos/mff.svg",
+    "officialUrl": "https://myfundedfutures.com/",
+    "product": "Pro",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Pro. Pro starts at $50,000. The plan page shows a $265 figure beside a $159 promotional starting price. The score uses $265.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "Futures Pro at $50,000. End-of-day trailing $2,000 max loss, no daily loss limit, no activation fee. The list fee used is $265.",
+    "inputs": {
+      "rules": {"drawdownType": "eod", "maxLossPct": 4, "dailyMode": "none", "dailyPct": null, "consistency": "eval", "minDays": 2, "timeLimit": null, "timeLimitDays": null, "news": "limited", "weekend": null},
+      "cost": {"fee": 265, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "none", "reset": null},
+      "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": 1000, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
+      "platform": {"count": 4, "kind": "stack", "ea": null, "feed": "exchange"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "found"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "The Pro page places a $3,000 target and a $2,000 end-of-day trailing max loss, which is 4% of $50,000, next to a starting price of $159 and a $265 figure labeled as the non-promotional price. A firm blog also prints $159 as the $50,000 fee, so the two figures are flagged and the higher published figure is scored. There is no daily loss limit and no activation fee. Consistency is 50% on the evaluation only. Tier-1 news is allowed in the evaluation and not allowed once funded. The split is 80/20. A payout can be requested 14 days from the first trade after a $2,100 buffer. The minimum payout is $1,000. Evaluation fees are described as non-refundable. A footnote says a live-capital invitation is at the firm's discretion. That sentence is about live capital, not a sim-payout refusal, so it is not the refusal penalty. Platforms named include NinjaTrader, Tradovate, TradingView, and others. Hyperprop's description says it uses licensed CME data. No time limit was stated. A legal entity was not on the pages read.",
+    "sources": [
+      {"title": "MyFundedFutures Pro plan", "url": "https://myfundedfutures.com/plans/pro"},
+      {"title": "Pro plan help, 10 December 2026", "url": "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"},
+      {"title": "Platforms", "url": "https://help.myfundedfutures.com/en/articles/8528335-overview-of-supported-platforms-at-mffu"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "topstep",
+    "name": "Topstep",
+    "initials": "TS",
+    "market": "futures",
+    "marketLabel": "Futures",
+    "logo": "assets/logos/topstep.webp",
+    "officialUrl": "https://www.topstep.com/",
+    "product": "Trading Combine, standard path",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Trading Combine, standard path. The monthly fee is converted as 2 months plus the $149 activation fee.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "Futures combine at $50,000 for $49 a month, then $149 to activate. End-of-day trailing $2,000 loss limit and a 90/10 split with a payout cap.",
+    "inputs": {
+      "rules": {"drawdownType": "eod", "maxLossPct": 4, "dailyMode": "none", "dailyPct": null, "consistency": "eval", "minDays": 2, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": null},
+      "cost": {"fee": 49, "feeCurrency": "USD", "billing": "month", "activationFee": 149, "activationKnown": true, "refund": null, "reset": null},
+      "payout": {"split": 90, "frequency": "qualifying", "firstWaitDays": 5, "minPayout": 125, "minPayoutPct": null, "caps": "heavy", "discretion": "no"},
+      "platform": {"kind": "proprietary", "count": 1, "ea": null, "feed": "exchange"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "The $50,000 standard path is $49 per month. The no-activation path is $95 per month and is not the scored path. Activation is $149. The cost line uses 2 × $49 + $149. The max loss is $2,000 and trails the end-of-day balance, 4% of $50,000. There is no time limit and a 2-day minimum. The best day must stay under 55% of the profit target or the target rises. A daily loss limit is optional, so the scored account has none. Express payouts are 90/10 after 5 winning days of at least $150, capped at 50% of the balance and $2,000 on this size. The minimum payout is $125. TopstepX is the only platform and takes data from the exchange. A news rule was not in the parameters article. A legal entity was not on the help pages read. The help center says to contact support. Hours were not listed.",
+    "sources": [
+      {"title": "Topstep pricing", "url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions"},
+      {"title": "Trading Combine parameters", "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"},
+      {"title": "Payout policy", "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"},
+      {"title": "TopstepX", "url": "https://help.topstep.com/en/articles/14434175-topstepx"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "apex",
+    "name": "Apex Trader Funding",
+    "initials": "AX",
+    "market": "futures",
+    "marketLabel": "Futures",
+    "logo": null,
+    "officialUrl": "https://apextraderfunding.com/",
+    "product": "End-of-day evaluation",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 end-of-day evaluation. The dollar fee and the activation amount were not on the pages fetched.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "Futures evaluation at $50,000 with a published rule set and no verified dollar fee. Funded payouts are described as 100% with a cap of 6.",
+    "inputs": {
+      "rules": {"drawdownType": "eod", "maxLossPct": 4, "dailyMode": "hard", "dailyPct": 2, "consistency": "both", "minDays": 0, "timeLimit": "limited", "timeLimitDays": 30, "news": null, "weekend": null},
+      "cost": {"fee": null, "feeCurrency": "USD", "billing": "once", "activationFee": null, "activationKnown": false, "refund": "none", "reset": "rebuy"},
+      "payout": {"split": 100, "frequency": "weekly", "firstWaitDays": 5, "minPayout": 500, "minPayoutPct": null, "caps": "heavy", "discretion": "no"},
+      "platform": {"count": 3, "kind": "stack", "ea": null, "feed": "named"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": null, "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "The EOD help page gives a 50K account a $3,000 target, a $2,000 end-of-day drawdown (4%), and a $1,000 daily loss limit (2%), with 30 calendar days and no minimum day to pass. There is no consistency rule on the evaluation. The funded account adds a 50% consistency rule, a safety net, and a maximum of 6 payouts at 100% of the approved amount, after 5 qualifying days, minimum $500. The billing page says the evaluation fee is one-time and not refundable, and that a separate activation fee is due within 7 days of passing. Neither dollar amount was on the pages fetched, so the fee percentage scores 0. There is no reset. Buy a new evaluation. Rithmic, Tradovate, and WealthCharts are named. A logo could not be fetched. No discount code was on those pages. A legal entity was not on the help pages read.",
+    "sources": [
+      {"title": "EOD evaluations", "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"},
+      {"title": "Fees and access", "url": "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"},
+      {"title": "EOD payouts", "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "pipfarm",
+    "name": "PipFarm",
+    "initials": "PF",
+    "market": "forex",
+    "marketLabel": "Forex / CFD",
+    "logo": "assets/logos/pipfarm.png",
+    "officialUrl": "https://pipfarm.com/",
+    "product": "Two-stage Endurance",
+    "accountSize": 100000,
+    "sizeBasis": "No current $50,000 Endurance price was on the pages read. The nearest verified current price is the $100,000 Endurance base of $420, from the 13 April 2026 post and the add-on help example. A May 2025 price table is older than that cut and is not used.",
+    "discountCode": "WELCOME30",
+    "discountNote": "The paying-for-your-challenge help article calls WELCOME30 the standard code, 30% off the challenge fee. The score uses the $420 base, not the code.",
+    "checkedOn": "2026-12-16",
+    "summary": "Two-stage Endurance scored at $100,000, the nearest size with a current published base price of $420. Static 8% max loss. Starting profit share is 70%.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 3, "timeLimit": null, "timeLimitDays": null, "news": null, "weekend": null},
+      "cost": {"fee": 420, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "addon", "reset": null},
+      "payout": {"split": 70, "frequency": "monthly", "firstWaitDays": 30, "minPayout": 30, "minPayoutPct": null, "caps": null, "discretion": "no"},
+      "platform": {"count": 1, "kind": "stack", "ea": null, "feed": "unnamed"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "Two-stage Endurance is an 8% then 5% target, an 8% static max loss, and a 3% daily loss, with 3 profitable days per stage. The consistency percentage belongs to Consistency mode, not this product. New traders start at a 70% profit share. The default payout interval is 30 days. Faster intervals are priced at checkout. The fee refund is an add-on. CFD accounts use cTrader. The help article says market data comes from a leading institutional broker and does not name it. The logo file is the site favicon, a yellow P mark. A legal entity was not on the pages read. Time limit, news, and weekend rules for this mode were not on the comparison page.",
+    "sources": [
+      {"title": "Challenge mode comparison", "url": "https://help.pipfarm.com/articles/0873123-challenge-mode-comparison"},
+      {"title": "How payouts work", "url": "https://help.pipfarm.com/articles/9367703-how-payouts-work"},
+      {"title": "April 2026 prices", "url": "https://pipfarm.com/blog/pipfarm-has-transformed-heres-whats-new-and-why"},
+      {"title": "Add-on example using the $420 base", "url": "https://help.pipfarm.com/articles/7494512-how-add-ons-work-at-pipfarm"},
+      {"title": "Standard code WELCOME30", "url": "https://help.pipfarm.com/articles/9991630-paying-for-your-challenge"},
+      {"title": "Platform and data", "url": "https://help.pipfarm.com/articles/0752617-trading-platform-and-simulated-market-data"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "fxify",
+    "name": "FXIFY",
+    "initials": "FX",
+    "market": "forex",
+    "marketLabel": "Forex / CFD",
+    "logo": "assets/logos/fxify.svg",
+    "officialUrl": "https://fxify.com/",
+    "product": "One Phase",
+    "accountSize": 50000,
+    "sizeBasis": "One Phase is sold from $5,000 to $400,000, so a $50,000 account is inside the range. A price for that exact size was not on the pages read. The fee line scores 0.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "One-step evaluation aimed at $50,000. A 10% target and a 6% trailing max loss. The $50,000 fee was not published on the pages read.",
+    "inputs": {
+      "rules": {"drawdownType": "trailing", "maxLossPct": 6, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 5, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": "allowed"},
+      "cost": {"fee": null, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": null},
+      "payout": {"split": 80, "frequency": "monthly", "firstWaitDays": 0, "minPayout": 50, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
+      "platform": {"count": 4, "kind": "stack", "ea": null, "feed": null},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "band", "contradictions": "found"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "The assessment FAQ gives One Phase a 10% target, a 3% daily loss, and a 6% trailing max loss on a high water mark. It does not say whether the trail moves during the day or at the close, so the lower trailing band is used. The FAQ says 5 minimum days. A May 2026 FXIFY article says One Phase has no minimum days, so the stricter FAQ is scored and the disagreement is flagged. An August 2026 FXIFY article says there is no consistency rule and weekend holding is allowed. An 8 January 2026 article lists One Phase as $59 to $2,950, not a size table. The fee is reimbursed with the first payout on 1, 2, and 3 phase plans. The default split used is 80%, with up to 90% as an add-on, taken from FXIFY's own standard-account help. The first payout can be when the first funded trade closes in profit. The later default cycle is 30 days. Platforms named for One Phase include MT5, DXtrade, TradingView, and Trading Platform 4. A legal entity was not on the pages read.",
+    "sources": [
+      {"title": "Assessment rules FAQ", "url": "https://fxify.com/faqs/all-faqs/what-are-the-rules-for-the-assessment-account/"},
+      {"title": "One Phase program", "url": "https://fxify.com/programs/one-phase/"},
+      {"title": "Fee bands, 8 January 2026", "url": "https://fxify.com/blog/how-much-money-start-trading/"},
+      {"title": "One Phase versus Lightning", "url": "https://fxify.com/blog/lightning-challenge-vs-one-phase/"},
+      {"title": "2 Phase account types", "url": "https://intercom.help/fxify/en/articles/12130186-2-phase-account-types"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
+  },
+  {
+    "id": "investabl",
+    "name": "Investabl",
+    "initials": "IN",
+    "market": "other",
+    "marketLabel": "Market not verified",
+    "logo": "assets/logos/investabl.svg",
+    "officialUrl": "https://app.investabl.ai/",
+    "product": "Pro",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 Pro. Pro is the named standard one-step on the plans table. The 2-step sizes on that table stop at $25,000.",
+    "discountCode": "",
+    "discountNote": "",
+    "checkedOn": "2026-12-16",
+    "summary": "Pro at $50,000 for $399. Static 8% max loss, 4% daily loss, 40% best-day rule, 80% on-demand split. The platform and the market were not named.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 4, "consistency": "eval", "minDays": 3, "timeLimit": null, "timeLimitDays": null, "news": null, "weekend": null},
+      "cost": {"fee": 399, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "later", "reset": null},
+      "payout": {"split": 80, "frequency": "ondemand", "firstWaitDays": 3, "minPayout": 10, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
+      "platform": {"count": null, "kind": null, "ea": null, "feed": null},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
+      "support": {"channels": "help", "hours": "none"}
+    },
+    "context": "The plans table lists $50,000 Pro at $399, an 8% target, a 4% daily loss, an 8% max loss, a 40% best-day rule, an 80% split, and 3 minimum days. The help center says the maximum drawdown is static. The fee is refunded on the third payout. Payouts are on demand after 3 profitable days of at least 0.5%, with a 3% processing fee, minimum $10. The instrument list and the trading platform were not on the pages read, so the market tag is not verified and every platform line is 0. A legal entity was not on the pages read. The logo file is the site favicon.",
+    "sources": [
+      {"title": "Investabl plans", "url": "https://app.investabl.ai/"},
+      {"title": "Trading rules help", "url": "https://help.investabl.ai/en/articles/16554314-what-are-the-different-trading-rules"},
+      {"title": "Funded accounts help", "url": "https://help.investabl.ai/en/articles/16555239-funded-accounts"}
+    ],
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   },
   {
     "id": "bullwaves",
     "name": "Bullwaves Prime",
+    "initials": "BW",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "aka": "Page names Equitech Marketing Management LLC and Equitex Capital Limited.",
-    "product": "Scored product: 1 Step Challenge, $100,000 account",
-    "summary": "A one-step $649 challenge with a 10% target, an 8% max loss, a 4% daily loss, and 10 minimum trading days. The base profit split is not stated as a number.",
+    "logo": "assets/logos/bullwaves.png",
     "officialUrl": "https://www.prime.bullwaves.com/",
+    "product": "2 Step Challenge",
+    "accountSize": 50000,
+    "sizeBasis": "$50,000 2-step, $299 on the pricing page. The 2-step is the product whose max loss is explicitly static.",
     "discountCode": "",
     "discountNote": "",
-    "price": { "amount": 649, "currency": "USD", "period": "once", "text": "$649 once", "accountText": "$100,000", "sort": 649 },
-    "facts": {
-      "drawdown": "8%, not labeled static on 1-step",
-      "daily": "4%",
-      "target": "10%",
-      "split": "Not verified (up to 100% with an add-on)",
-      "payout": "Not verified",
-      "platforms": "MetaTrader 5"
+    "checkedOn": "2026-12-16",
+    "summary": "Two-step at $50,000 for $299. Static 8% max loss and 10 minimum days. The base profit split is not a number.",
+    "inputs": {
+      "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 5, "consistency": null, "minDays": 10, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": "limited"},
+      "cost": {"fee": 299, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": null},
+      "payout": {"split": null, "frequency": null, "firstWaitDays": null, "minPayout": null, "minPayoutPct": null, "caps": null, "discretion": null},
+      "platform": {"count": 1, "kind": "stack", "ea": "restricted", "feed": "unnamed"},
+      "transparency": {"entity": "name", "rulesPublic": "partial", "pricePublic": "exact", "contradictions": "found"},
+      "support": {"channels": "email", "hours": "none"}
     },
-    "scores": { "rules": 8.1, "cost": 7.5, "payout": 5.1, "platform": 6.0, "transparency": 5.5, "support": 7.0 },
-    "notes": {
-      "rules": "The 1-step $100,000 table shows a 10% target, an 8% max drawdown, a 4% daily drawdown, 10 minimum trading days, leverage up to 1:50, and no time limit. Weekend holding is allowed on the 1-step summary. The 8% figure is not labeled static on the 1-step. The firm says 2-step accounts bought on or after 12 November 2026 use an 8% static max loss. That 2-step change is not applied to this 1-step score. Expert advisors are pre-approved only.",
-      "cost": "The 1-step $100,000 fee on the page is $649, about 0.65% of the account, charged once. A 1-step is also listed from $89, which matches the $5,000 card seen on the same site, and that smaller account is not the scored product. A fee refund was not stated.",
-      "payout": "The page says the split is up to 100% with an add-on, and it also has a 90% marketing block. It does not state the base percentage. A 2-step add-on is labeled first reward in 7 days, which implies the base wait is longer, but the 1-step wait is not stated. Payout terms stay low until the base split and the cycle are published.",
-      "platform": "The page says trading is on MetaTrader 5. Expert advisors need pre-approval, which narrows the platform score.",
-      "transparency": "The fee and the risk numbers for the $100,000 1-step are public. The base split is not, and the footer names two different companies. That is why transparency is 5.5.",
-      "support": "The page publishes support@bullwaves.com for clients who onboarded via bullwaves.com, and legal@bullwaves.com for complaints. Reply quality was not tested."
-    },
-    "unverified": [
-      "The base profit split is not a number on the page. It says up to 100% with an add-on.",
-      "The payout cycle and the first-payout wait for the 1-step were not stated.",
-      "The 1-step 8% max loss is not labeled static or trailing.",
-      "A fee refund was not stated.",
-      "Two company names appear on the page."
-    ],
+    "context": "The pricing page lists the $50,000 2-step at $299, with an 8% then 5% target, an 8% static max loss, a 5% daily loss, and 10 trading days. Weekend holding is a paid add-on. Expert advisors are pre-approved only. Trading is on MetaTrader 5, described as real market quotes with no provider name. The page says the split is up to 100% with an add-on and does not give the base percentage, so every payout line is unverified. A 1-step at the same size is $449 and its max loss is not labeled static. It is not the scored product. The footer names Equitech Marketing Management LLC and Equitex Capital Limited, so the entity line is name only and the disagreement is flagged. support@bullwaves.com and legal@bullwaves.com are published. Hours are not.",
     "sources": [
-      { "title": "Bullwaves Prime challenge", "url": "https://www.prime.bullwaves.com/challenge" }
+      {"title": "Bullwaves Prime pricing", "url": "https://prime.bullwaves.com/pricing"},
+      {"title": "Challenge page", "url": "https://www.prime.bullwaves.com/challenge"}
     ],
-    "trust": { "tier": "none", "note": "No trust cap. This pilot did not verify a sourced payout-problem report for Bullwaves Prime." },
-    "checkedOn": "2026-12-16"
+    "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   }
 ]

@@ -8,13 +8,9 @@
     return node;
   }
 
-  function bandClass(score) {
-    return KongScore.band(score);
-  }
-
   function load() {
     return fetch("data/firms.json").then(function (res) {
-      if (!res.ok) throw new Error("Firm data did not load");
+      if (!res.ok) throw new Error("bad");
       return res.json();
     }).then(function (firms) {
       return firms.map(function (firm) {
@@ -31,18 +27,53 @@
     });
   }
 
-  function rankMap(rows) {
-    var map = {};
-    byScore(rows).forEach(function (row, index) { map[row.firm.id] = index + 1; });
-    return map;
+  function money(firm) {
+    var cost = firm.inputs.cost;
+    if (cost.fee == null) return "Fee not verified";
+    var symbol = cost.feeCurrency === "EUR" ? "€" : "$";
+    var n = cost.fee % 1 === 0 ? String(cost.fee) : cost.fee.toFixed(2);
+    return symbol + n + (cost.billing === "month" ? "/mo" : " once");
   }
 
-  function reviewHref(id) {
-    return "review.html?firm=" + encodeURIComponent(id);
+  function accountText(firm) {
+    return "$" + firm.accountSize.toLocaleString("en-US");
+  }
+
+  function splitText(firm) {
+    return firm.inputs.payout.split == null ? "Not verified" : firm.inputs.payout.split + "%";
+  }
+
+  function payoutText(firm) {
+    var map = {
+      ondemand: "On demand",
+      daily: "Daily",
+      weekly: "Weekly",
+      qualifying: "After qualifying days",
+      biweekly: "Every 14 days",
+      d21: "About 21 days",
+      monthly: "About 30 days",
+      slower: "Slower than 30 days"
+    };
+    return map[firm.inputs.payout.frequency] || "Not verified";
+  }
+
+  function portrait(firm) {
+    var box = el("div", "portrait");
+    if (firm.logo) {
+      var img = document.createElement("img");
+      img.src = firm.logo;
+      img.alt = firm.name + " logo";
+      box.appendChild(img);
+    } else {
+      box.appendChild(el("span", "initials", firm.initials));
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", firm.name + " initials");
+    }
+    return box;
   }
 
   function scoreNode(score) {
-    return el("span", "score " + bandClass(score), score.toFixed(1));
+    return el("span", "lv score " + KongScore.band(score), "LV " + score.toFixed(1));
   }
 
   function renderHome(rows) {
@@ -52,7 +83,8 @@
     var cards = document.getElementById("cards");
     var count = document.getElementById("count");
     var hint = document.getElementById("sort-hint");
-    var ranks = rankMap(rows);
+    var ranks = {};
+    byScore(rows).forEach(function (row, i) { ranks[row.firm.id] = i + 1; });
 
     function draw() {
       var filtered = rows.filter(function (row) {
@@ -60,8 +92,8 @@
       });
       var ordered = filtered.slice().sort(function (a, b) {
         if (sort.value === "price") {
-          var ap = a.firm.price.sort == null ? Infinity : a.firm.price.sort;
-          var bp = b.firm.price.sort == null ? Infinity : b.firm.price.sort;
+          var ap = a.firm.inputs.cost.fee == null ? Infinity : a.firm.inputs.cost.fee;
+          var bp = b.firm.inputs.cost.fee == null ? Infinity : b.firm.inputs.cost.fee;
           if (ap !== bp) return ap - bp;
         }
         if (b.result.total !== a.result.total) return b.result.total - a.result.total;
@@ -73,39 +105,42 @@
       ordered.forEach(function (row) {
         var firm = row.firm;
         var tr = document.createElement("tr");
-        var cells = [
-          el("td", "rank", String(ranks[firm.id])),
-          null,
-          el("td", null, firm.marketLabel),
-          el("td", null),
-          el("td", null, firm.price.accountText),
-          el("td", null, firm.price.text),
-          el("td", null, firm.facts.split),
-          el("td", null, firm.facts.payout)
-        ];
-        var nameCell = el("td");
+        tr.appendChild(el("td", "rank", String(ranks[firm.id])));
+        var who = el("td");
+        var line = el("div", "card-top");
+        line.appendChild(portrait(firm));
+        var titles = el("div");
         var link = el("a", "name", firm.name);
-        link.href = reviewHref(firm.id);
-        nameCell.appendChild(link);
-        if (firm.aka) nameCell.appendChild(el("span", "sub", firm.aka));
-        nameCell.appendChild(el("span", "sub", firm.product));
-        cells[1] = nameCell;
-        cells[3].appendChild(scoreNode(row.result.total));
-        cells.forEach(function (cell) { tr.appendChild(cell); });
+        link.href = "review.html?firm=" + encodeURIComponent(firm.id);
+        titles.appendChild(link);
+        titles.appendChild(el("span", "sub", firm.product + " · " + accountText(firm)));
+        line.appendChild(titles);
+        who.appendChild(line);
+        tr.appendChild(who);
+        tr.appendChild(el("td", null, firm.marketLabel));
+        var scoreCell = el("td");
+        scoreCell.appendChild(scoreNode(row.result.total));
+        scoreCell.appendChild(el("span", "sub", "Data " + row.result.completeness.verified + "/6"));
+        tr.appendChild(scoreCell);
+        tr.appendChild(el("td", null, money(firm)));
+        tr.appendChild(el("td", null, splitText(firm)));
+        tr.appendChild(el("td", null, payoutText(firm)));
         tableBody.appendChild(tr);
 
-        var card = el("a", "card");
-        card.href = reviewHref(firm.id);
+        var card = el("a", "card window");
+        card.href = link.href;
         var top = el("div", "card-top");
-        var titles = el("div");
-        titles.appendChild(el("strong", null, ranks[firm.id] + ". " + firm.name));
-        titles.appendChild(el("span", "sub", firm.marketLabel));
-        top.appendChild(titles);
+        top.appendChild(portrait(firm));
+        var block = el("div");
+        block.appendChild(el("strong", null, ranks[firm.id] + ". " + firm.name));
+        block.appendChild(el("span", "sub", firm.marketLabel));
+        top.appendChild(block);
         top.appendChild(scoreNode(row.result.total));
         card.appendChild(top);
-        card.appendChild(el("p", "note", firm.product));
+        card.appendChild(el("p", "note", firm.product + " · " + accountText(firm)));
+        card.appendChild(el("p", "note", "Data " + row.result.completeness.verified + "/6 verified dimensions"));
         var facts = el("div", "facts");
-        [["Account", firm.price.accountText], ["Fee", firm.price.text], ["Split", firm.facts.split], ["Payout", firm.facts.payout]].forEach(function (pair) {
+        [[ "Fee", money(firm) ], [ "Split", splitText(firm) ], [ "Payout", payoutText(firm) ], [ "Max loss", firm.inputs.rules.maxLossPct == null ? "Not verified" : firm.inputs.rules.maxLossPct + "%" ]].forEach(function (pair) {
           var box = el("div", "fact");
           box.appendChild(el("b", null, pair[0]));
           box.appendChild(document.createTextNode(pair[1]));
@@ -114,10 +149,9 @@
         card.appendChild(facts);
         cards.appendChild(card);
       });
-      count.textContent = ordered.length + " firms on the board";
+      count.textContent = ordered.length + " names on the roster";
       hint.hidden = sort.value !== "price";
     }
-
     market.addEventListener("change", draw);
     sort.addEventListener("change", draw);
     draw();
@@ -125,13 +159,11 @@
 
   function mathTable(result) {
     var table = el("table", "math");
-    var head = document.createElement("thead");
-    var hr = document.createElement("tr");
-    ["Check", "Score", "Weight", "Points"].forEach(function (label) {
-      hr.appendChild(el("th", null, label));
-    });
-    head.appendChild(hr);
-    table.appendChild(head);
+    var head = document.createElement("tr");
+    ["Check", "Score", "Weight", "Points"].forEach(function (label) { head.appendChild(el("th", null, label)); });
+    var thead = document.createElement("thead");
+    thead.appendChild(head);
+    table.appendChild(thead);
     var body = document.createElement("tbody");
     result.lines.forEach(function (line) {
       var tr = document.createElement("tr");
@@ -143,7 +175,7 @@
     });
     var sum = document.createElement("tr");
     sum.appendChild(el("td", null, "Dimension total"));
-    sum.appendChild(el("td", null, ""));
+    sum.appendChild(el("td"));
     sum.appendChild(el("td", null, "100%"));
     sum.appendChild(el("td", null, result.raw.toFixed(3) + " → " + result.rounded.toFixed(1)));
     body.appendChild(sum);
@@ -153,17 +185,15 @@
 
   function renderReview(rows) {
     var root = document.getElementById("review");
-    var params = new URLSearchParams(window.location.search);
-    var id = params.get("firm");
+    var id = new URLSearchParams(window.location.search).get("firm");
     var row = rows.filter(function (item) { return item.firm.id === id; })[0];
     if (!row) {
-      root.appendChild(el("h1", null, "Firm not on this board"));
-      root.appendChild(el("p", null, "Pick a firm from the rankings."));
+      root.appendChild(el("h1", null, "That name is not on the roster"));
       var list = el("ul", "sources");
       byScore(rows).forEach(function (item) {
         var li = el("li");
-        var a = el("a", null, item.firm.name + " (" + item.result.total.toFixed(1) + ")");
-        a.href = reviewHref(item.firm.id);
+        var a = el("a", null, item.firm.name + "  LV " + item.result.total.toFixed(1));
+        a.href = "review.html?firm=" + encodeURIComponent(item.firm.id);
         li.appendChild(a);
         list.appendChild(li);
       });
@@ -173,25 +203,29 @@
     var firm = row.firm;
     var result = row.result;
     document.title = firm.name + " — Kong Rated";
-    root.appendChild(el("p", "note", "Checked " + firm.checkedOn + " · " + firm.marketLabel));
     var head = el("div", "card-top");
-    head.appendChild(el("h1", null, firm.name));
-    head.appendChild(scoreNode(result.total));
+    head.appendChild(portrait(firm));
+    var titles = el("div");
+    titles.appendChild(el("p", "note", "Checked " + firm.checkedOn));
+    titles.appendChild(el("h1", null, firm.name));
+    titles.appendChild(el("p", null, firm.product));
+    head.appendChild(titles);
+    var marks = el("div");
+    marks.appendChild(scoreNode(result.total));
+    marks.appendChild(el("div", "badge", "Data " + result.completeness.verified + "/6"));
+    head.appendChild(marks);
     root.appendChild(head);
-    if (firm.aka) root.appendChild(el("p", null, firm.aka));
-    root.appendChild(el("p", "lede", firm.product));
-    root.appendChild(el("p", null, firm.summary));
+    root.appendChild(el("p", "lede", firm.summary));
+    root.appendChild(el("p", null, firm.sizeBasis));
 
     var grid = el("div", "fact-grid");
     [
-      ["Account", firm.price.accountText],
-      ["Fee scored", firm.price.text],
-      ["Drawdown", firm.facts.drawdown],
-      ["Daily loss", firm.facts.daily],
-      ["Target", firm.facts.target],
-      ["Profit split", firm.facts.split],
-      ["Payout", firm.facts.payout],
-      ["Platforms", firm.facts.platforms]
+      ["Account", accountText(firm)],
+      ["Fee scored", money(firm)],
+      ["Market", firm.marketLabel],
+      ["Starting split", splitText(firm)],
+      ["Payout cycle", payoutText(firm)],
+      ["Max loss", firm.inputs.rules.maxLossPct == null ? "Not verified" : firm.inputs.rules.maxLossPct + "%"]
     ].forEach(function (pair) {
       var box = el("div", "fact");
       box.appendChild(el("b", null, pair[0]));
@@ -199,52 +233,36 @@
       grid.appendChild(box);
     });
     root.appendChild(grid);
+    root.appendChild(el("p", null, firm.discountCode ? "Discount code on the firm's own site: " + firm.discountCode + ". " + firm.discountNote : "Discount code: none recorded for this product. " + (firm.discountNote || "")));
 
-    if (firm.discountCode) {
-      root.appendChild(el("p", null, "Discount code seen on the firm's own site: " + firm.discountCode + ". " + firm.discountNote));
-    } else {
-      root.appendChild(el("p", null, "Discount code: none recorded. A code is listed only when it was on the firm's own site."));
-    }
-
-    root.appendChild(el("h2", null, "Dimension notes"));
-    var bars = el("div", "bars");
-    result.lines.forEach(function (line) {
+    root.appendChild(el("h2", null, "Stat block"));
+    result.dimensions.forEach(function (dim) {
       var rowEl = el("div", "bar-row");
-      rowEl.appendChild(el("span", null, line.label));
+      rowEl.appendChild(el("span", null, dim.label));
       var track = el("div", "track");
       var fill = el("div", "fill");
-      fill.style.width = Math.max(0, Math.min(10, line.score)) * 10 + "%";
+      fill.style.width = (dim.score * 10) + "%";
+      if (dim.score < 6) fill.style.background = "#e07a72";
+      else if (dim.score < 7.5) fill.style.background = "#f0c14a";
       track.appendChild(fill);
-      track.setAttribute("role", "img");
-      track.setAttribute("aria-label", line.label + " " + line.score.toFixed(1) + " out of 10");
       rowEl.appendChild(track);
-      rowEl.appendChild(el("span", null, line.score.toFixed(1)));
-      bars.appendChild(rowEl);
-      bars.appendChild(el("p", "note", firm.notes[line.key]));
+      rowEl.appendChild(el("span", null, dim.score.toFixed(1)));
+      root.appendChild(rowEl);
+      var list = el("ul", "parts");
+      dim.parts.forEach(function (bit) {
+        var li = el("li", bit.verified ? "" : "missing", bit.label + ": " + bit.detail + " → " + bit.points);
+        list.appendChild(li);
+      });
+      root.appendChild(list);
     });
-    root.appendChild(bars);
 
-    root.appendChild(el("h2", null, "Worked score"));
+    root.appendChild(el("h2", null, "Worked level"));
     root.appendChild(mathTable(result));
-    var trustText = "Trust cap: none. The published score is the dimension total rounded to one decimal.";
-    if (result.trust.tier === "minor") {
-      trustText = "Trust cap: minor. " + result.rounded.toFixed(1) + " minus 0.5 = " + result.total.toFixed(1) + ".";
-    } else if (result.trust.tier !== "none") {
-      trustText = "Trust cap: " + result.trust.tier + ". The rounded total is held at " + result.total.toFixed(1) + ".";
-    }
-    root.appendChild(el("p", "total-line", result.total.toFixed(1)));
-    root.appendChild(el("p", null, trustText));
+    root.appendChild(el("p", "total-line", "LV " + result.total.toFixed(1)));
+    root.appendChild(el("p", null, result.trust.tier === "none" ? "Trust cap: none. " + result.raw.toFixed(3) + " rounds to " + result.rounded.toFixed(1) + "." : "Trust cap applied."));
     root.appendChild(el("p", null, firm.trust.note));
-
-    root.appendChild(el("h2", null, "Not verified"));
-    if (!firm.unverified.length) {
-      root.appendChild(el("p", null, "No extra gap was flagged on the pages used for this score."));
-    } else {
-      var ul = el("ul", "sources");
-      firm.unverified.forEach(function (item) { ul.appendChild(el("li", null, item)); });
-      root.appendChild(ul);
-    }
-
+    root.appendChild(el("h2", null, "What was read"));
+    root.appendChild(el("p", null, firm.context));
     root.appendChild(el("h2", null, "Sources"));
     var sources = el("ul", "sources");
     firm.sources.forEach(function (source) {
@@ -256,22 +274,37 @@
       sources.appendChild(li);
     });
     root.appendChild(sources);
-
-    var cta = el("a", "btn", "Open " + firm.name + " homepage");
+    var cta = el("a", "btn", "Open the " + firm.name + " homepage");
     cta.href = firm.officialUrl;
     cta.rel = "noopener noreferrer";
     root.appendChild(cta);
-    root.appendChild(el("p", "note", "This button goes to the firm's own homepage. It has no affiliate tracking in this pilot."));
+  }
+
+  function renderTables() {
+    var slot = document.getElementById("tables");
+    if (!slot) return;
+    Object.keys(KongScore.TABLES).forEach(function (key) {
+      if (key === "months") return;
+      slot.appendChild(el("h3", null, KongScore.LABELS[key]));
+      var box = el("div", "criteria");
+      KongScore.TABLES[key].forEach(function (row) {
+        var line = el("div");
+        line.appendChild(el("b", null, row[0]));
+        line.appendChild(document.createTextNode(row[1]));
+        box.appendChild(line);
+      });
+      slot.appendChild(box);
+    });
   }
 
   function renderMethod(rows) {
+    renderTables();
     var slot = document.getElementById("example");
     var row = rows.filter(function (item) { return item.firm.id === "ftmo"; })[0] || byScore(rows)[0];
-    slot.appendChild(el("h3", null, row.firm.name + " · " + row.result.total.toFixed(1)));
-    slot.appendChild(el("p", null, "Live math from the same function that ranks the board. Change a dimension score in the data file and this table moves with it."));
+    slot.appendChild(el("h3", null, row.firm.name + " · LV " + row.result.total.toFixed(1)));
+    slot.appendChild(el("p", null, "This table is the same function that ranks the roster. It is " + row.firm.product + " at " + accountText(row.firm) + "."));
     slot.appendChild(mathTable(row.result));
-    slot.appendChild(el("p", "total-line", row.result.total.toFixed(1)));
-    slot.appendChild(el("p", null, "No trust cap is applied. " + row.result.raw.toFixed(3) + " rounds to " + row.result.rounded.toFixed(1) + "."));
+    slot.appendChild(el("p", null, row.result.raw.toFixed(3) + " rounds to " + row.result.rounded.toFixed(1) + ". Data " + row.result.completeness.verified + "/6. No trust cap."));
   }
 
   if (page === "about") return;
@@ -282,6 +315,6 @@
     if (page === "review") renderReview(rows);
     if (page === "methodology") renderMethod(rows);
   }).catch(function () {
-    if (status) status.textContent = "The firm data did not load. Serve this folder over HTTP so data/firms.json can be read.";
+    if (status) status.textContent = "The charter data did not load. Open this folder through a web server so data/firms.json can be read.";
   });
 })();

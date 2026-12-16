@@ -26,14 +26,20 @@
   <p class="pilot-note"><strong>Pilot.</strong> Kong Rated is a separate test project from the Swag Kong site. Scores are a first pass on each firm's own pages, checked 16 December 2026. They are not a recommendation to buy a challenge.</p>
   <p class="disclosure"><strong>Affiliate disclosure.</strong> Kong Rated may earn a commission if you open an account through links on this site. In this pilot every firm link goes to that firm's own homepage, with no affiliate tracking. Commissions never change a score. A low score stays on the board.</p>
   <section class="hero">
-    <div class="hero-copy">
-      <h1>Prop firm scores, counted in public.</h1>
-      <p class="lede">Same six checks for forex, futures, and crypto. The rank is math on published terms, not a partner list.</p>
-      <p>Rules and cost are 25% each. Payout terms and platform are 20% each. Transparency and support are 5% each. Open a firm to see the arithmetic.</p>
+    <div class="hero-copy window">
+      <h1>The charter roster.</h1>
+      <p class="lede">Fifteen firms, one rulebook. Every score is the same six stats, counted from the firm's own pages.</p>
+      <p>Each name is scored on its standard evaluation nearest a $50,000 account. Open a charter to see the stat block and the arithmetic.</p>
+      <div class="icons" aria-hidden="true">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#1c2b42"/><rect x="7" y="1" width="2" height="10" fill="#c9ccd4"/><rect x="4" y="2" width="8" height="2" fill="#e6c36a"/><rect x="6" y="11" width="4" height="2" fill="#8a6a2a"/><rect x="5" y="13" width="6" height="2" fill="#6a4a10"/></svg>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#1c2b42"/><rect x="4" y="2" width="8" height="10" fill="#8a6a2a"/><rect x="5" y="3" width="6" height="8" fill="#e6c36a"/><rect x="6" y="6" width="4" height="2" fill="#1e4a2a"/></svg>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#1c2b42"/><rect x="3" y="3" width="10" height="10" fill="#e6c36a"/><rect x="5" y="5" width="6" height="6" fill="#8a6a2a"/><rect x="7" y="2" width="2" height="3" fill="#f6edd8"/></svg>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#1c2b42"/><rect x="4" y="2" width="8" height="12" fill="#f3e6c4"/><rect x="5" y="4" width="6" height="1" fill="#24180c"/><rect x="5" y="6" width="6" height="1" fill="#24180c"/><rect x="5" y="8" width="4" height="1" fill="#24180c"/></svg>
+      </div>
     </div>
-    <aside class="mascot-card">
+    <aside class="mascot-card window">
       <img src="assets/kong.svg" alt="Pixel gorilla mascot">
-      <p class="speech">Fair scores only. No paid bumps.</p>
+      <p class="speech">Same charter. No paid levels.</p>
     </aside>
   </section>
   <div class="controls">
@@ -58,19 +64,18 @@
       <span class="chip low">Under 6.0 red</span>
     </div>
   </div>
-  <p id="count" class="note">Loading the board…</p>
-  <p id="sort-hint" class="note" hidden>Price sort uses the published fee number. Topstep's number is a monthly subscription. FTMO's number is in euros. A firm with no verified fee sorts last.</p>
+  <p id="count" class="note">Loading the roster…</p>
+  <p id="sort-hint" class="note" hidden>Price sort uses the published fee number, not the two-month subscription conversion. Topstep's number is one month. FTMO's number is in euros. A missing fee sorts last. The level itself uses the cost rules on the methodology page.</p>
   <p id="status" class="note">Loading scores from the data file.</p>
-  <div class="table-wrap">
+  <div class="table-wrap window">
     <table id="board">
-      <caption class="note">Ranked prop firms. The score is computed in the browser from dimension scores in the data file.</caption>
+      <caption class="note">The roster. Each level is computed in the browser from the point tables and the facts in the data file.</caption>
       <thead>
         <tr>
           <th scope="col">#</th>
-          <th scope="col">Firm</th>
+          <th scope="col">Name</th>
           <th scope="col">Market</th>
-          <th scope="col">Score</th>
-          <th scope="col">Account</th>
+          <th scope="col">Level</th>
           <th scope="col">Fee</th>
           <th scope="col">Split</th>
           <th scope="col">Payout</th>
