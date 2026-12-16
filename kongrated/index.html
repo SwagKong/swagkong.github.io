@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kong Rated — Prop firm scores</title>
+<meta name="description" content="Kong Rated is a pilot prop firm board. Every firm is scored from published terms with the same six weights.">
+<link rel="icon" href="assets/kong.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#board">Skip to the rankings</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/kong.svg" alt="" width="48" height="48"><span>Kong Rated</span></a>
+  <span class="pilot">Pilot</span>
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Rankings</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="pilot-note"><strong>Pilot.</strong> Kong Rated is a separate test project from the Swag Kong site. Scores are a first pass on each firm's own pages, checked 16 December 2026. They are not a recommendation to buy a challenge.</p>
+  <p class="disclosure"><strong>Affiliate disclosure.</strong> Kong Rated may earn a commission if you open an account through links on this site. In this pilot every firm link goes to that firm's own homepage, with no affiliate tracking. Commissions never change a score. A low score stays on the board.</p>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Prop firm scores, counted in public.</h1>
+      <p class="lede">Same six checks for forex, futures, and crypto. The rank is math on published terms, not a partner list.</p>
+      <p>Rules and cost are 25% each. Payout terms and platform are 20% each. Transparency and support are 5% each. Open a firm to see the arithmetic.</p>
+    </div>
+    <aside class="mascot-card">
+      <img src="assets/kong.svg" alt="Pixel gorilla mascot">
+      <p class="speech">Fair scores only. No paid bumps.</p>
+    </aside>
+  </section>
+  <div class="controls">
+    <label>Market
+      <select id="market">
+        <option value="all">All markets</option>
+        <option value="forex">Forex / CFD</option>
+        <option value="futures">Futures</option>
+        <option value="crypto">Crypto / perps</option>
+        <option value="other">Market not verified</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="score">Score, high to low</option>
+        <option value="price">Published fee, low to high</option>
+      </select>
+    </label>
+    <div class="legend" aria-label="Score colors">
+      <span class="chip good">7.5+ green</span>
+      <span class="chip mid">6.0–7.4 amber</span>
+      <span class="chip low">Under 6.0 red</span>
+    </div>
+  </div>
+  <p id="count" class="note">Loading the board…</p>
+  <p id="sort-hint" class="note" hidden>Price sort uses the published fee number. Topstep's number is a monthly subscription. FTMO's number is in euros. A firm with no verified fee sorts last.</p>
+  <p id="status" class="note">Loading scores from the data file.</p>
+  <div class="table-wrap">
+    <table id="board">
+      <caption class="note">Ranked prop firms. The score is computed in the browser from dimension scores in the data file.</caption>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Firm</th>
+          <th scope="col">Market</th>
+          <th scope="col">Score</th>
+          <th scope="col">Account</th>
+          <th scope="col">Fee</th>
+          <th scope="col">Split</th>
+          <th scope="col">Payout</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div id="cards" class="cards"></div>
+</main>
+<footer class="wrap footer">Kong Rated pilot · scores from published terms · <a href="methodology.html">How the score is built</a></footer>
+<noscript><p class="wrap">Turn on JavaScript to compute the ranking from data/firms.json.</p></noscript>
+<script src="js/score.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
