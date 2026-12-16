@@ -114,7 +114,10 @@
         var link = el("a", "name", firm.name);
         link.href = "review.html?firm=" + encodeURIComponent(firm.id);
         titles.appendChild(link);
-        titles.appendChild(el("span", "sub", firm.product + " · " + accountText(firm)));
+        var sub = el("span", "sub");
+        sub.appendChild(document.createTextNode(firm.product + " · "));
+        sub.appendChild(el("span", "keep", accountText(firm)));
+        titles.appendChild(sub);
         line.appendChild(titles);
         who.appendChild(line);
         tr.appendChild(who);
@@ -122,10 +125,10 @@
         var scoreCell = el("td");
         scoreCell.appendChild(scoreNode(row.result.total));
         if (row.result.provisional) scoreCell.appendChild(el("span", "badge provisional", "Provisional"));
-        scoreCell.appendChild(el("span", "sub", "Data " + row.result.completeness.verified + "/6"));
+        scoreCell.appendChild(el("span", "sub keep", "Data " + row.result.completeness.verified + "/6"));
         tr.appendChild(scoreCell);
-        tr.appendChild(el("td", null, money(firm)));
-        tr.appendChild(el("td", null, splitText(firm)));
+        tr.appendChild(el("td", "keep", money(firm)));
+        tr.appendChild(el("td", "keep", splitText(firm)));
         tr.appendChild(el("td", null, payoutText(firm)));
         tableBody.appendChild(tr);
 
@@ -142,13 +145,16 @@
         if (row.result.provisional) marks.appendChild(el("span", "badge provisional", "Provisional"));
         top.appendChild(marks);
         card.appendChild(top);
-        card.appendChild(el("p", "note", firm.product + " · " + accountText(firm)));
-        card.appendChild(el("p", "note", "Data " + row.result.completeness.verified + "/6 verified dimensions"));
+        var product = el("p", "note");
+        product.appendChild(document.createTextNode(firm.product + " · "));
+        product.appendChild(el("span", "keep", accountText(firm)));
+        card.appendChild(product);
+        card.appendChild(el("p", "note keep", "Data " + row.result.completeness.verified + "/6 verified dimensions"));
         var facts = el("div", "facts");
         [[ "Fee", money(firm) ], [ "Split", splitText(firm) ], [ "Payout", payoutText(firm) ], [ "Max loss", firm.inputs.rules.maxLossPct == null ? "Not verified" : firm.inputs.rules.maxLossPct + "%" ]].forEach(function (pair) {
           var box = el("div", "fact");
           box.appendChild(el("b", null, pair[0]));
-          box.appendChild(document.createTextNode(pair[1]));
+          box.appendChild(el("span", /\d|%/.test(pair[1]) ? "keep" : null, pair[1]));
           facts.appendChild(box);
         });
         card.appendChild(facts);
@@ -209,9 +215,9 @@
     var result = row.result;
     document.title = firm.name + " — Kong Rated";
     var head = el("div", "card-top");
+    head.appendChild(el("p", "note keep", "Checked " + firm.checkedOn));
     head.appendChild(portrait(firm));
     var titles = el("div");
-    titles.appendChild(el("p", "note", "Checked " + firm.checkedOn));
     titles.appendChild(el("h1", null, firm.name));
     titles.appendChild(el("p", null, firm.product));
     head.appendChild(titles);
@@ -235,7 +241,7 @@
     ].forEach(function (pair) {
       var box = el("div", "fact");
       box.appendChild(el("b", null, pair[0]));
-      box.appendChild(document.createTextNode(pair[1]));
+      box.appendChild(el("span", /\d|%/.test(pair[1]) ? "keep" : null, pair[1]));
       grid.appendChild(box);
     });
     root.appendChild(grid);
@@ -256,7 +262,7 @@
       else if (dim.score < 7.5) fill.style.background = "#f0c14a";
       track.appendChild(fill);
       rowEl.appendChild(track);
-      rowEl.appendChild(el("span", null, dim.score.toFixed(1)));
+      rowEl.appendChild(el("span", "keep", dim.score.toFixed(1)));
       root.appendChild(rowEl);
       var list = el("ul", "parts");
       dim.parts.forEach(function (bit) {
@@ -267,9 +273,21 @@
     });
 
     root.appendChild(el("h2", null, "Worked level"));
-    root.appendChild(mathTable(result));
+    var mathScroll = el("div", "table-wrap");
+    mathScroll.appendChild(mathTable(result));
+    root.appendChild(mathScroll);
     root.appendChild(el("p", "total-line", "LV " + result.total.toFixed(1)));
-    root.appendChild(el("p", null, result.trust.tier === "none" ? "Trust cap: none. " + result.raw.toFixed(3) + " rounds to " + result.rounded.toFixed(1) + "." : "Trust cap applied."));
+    var capLine = el("p");
+    if (result.trust.tier === "none") {
+      capLine.appendChild(document.createTextNode("Trust cap: none. "));
+      capLine.appendChild(el("span", "keep", result.raw.toFixed(3)));
+      capLine.appendChild(document.createTextNode(" rounds to "));
+      capLine.appendChild(el("span", "keep", result.rounded.toFixed(1)));
+      capLine.appendChild(document.createTextNode("."));
+    } else {
+      capLine.appendChild(document.createTextNode("Trust cap applied."));
+    }
+    root.appendChild(capLine);
     root.appendChild(el("p", null, firm.trust.note));
     root.appendChild(el("h2", null, "What was read"));
     root.appendChild(el("p", null, firm.context));
@@ -306,12 +324,19 @@
           if (index < all.length - 1 && text.slice(-1) !== ".") text += ".";
           var band = el("div", "band");
           var points = text.match(/^(.*\s)(\d+(?:\.\d+)?)(\.?)$/);
-          if (points) {
-            band.appendChild(document.createTextNode(points[1]));
-            band.appendChild(el("span", "pts", points[2] + (points[3] || "")));
-          } else {
-            band.appendChild(document.createTextNode(text));
+          var condition = points ? points[1] : text;
+          var re = /(\d{4}-\d{2}-\d{2}|[$€]?\d[\d,]*(?:\.\d+)?%?)/g;
+          var last = 0;
+          var found = re.exec(condition);
+          while (found) {
+            if (found.index > last) band.appendChild(document.createTextNode(condition.slice(last, found.index)));
+            band.appendChild(el("span", "keep", found[0]));
+            last = found.index + found[0].length;
+            found = re.exec(condition);
           }
+          if (last === 0) band.appendChild(document.createTextNode(condition));
+          else if (last < condition.length) band.appendChild(document.createTextNode(condition.slice(last)));
+          if (points) band.appendChild(el("span", "pts", points[2] + (points[3] || "")));
           clauses.appendChild(band);
         });
         line.appendChild(clauses);
@@ -327,8 +352,17 @@
     var row = rows.filter(function (item) { return item.firm.id === "ftmo"; })[0] || byScore(rows)[0];
     slot.appendChild(el("h3", null, row.firm.name + " · LV " + row.result.total.toFixed(1)));
     slot.appendChild(el("p", null, "This table is the same function that ranks the roster. It is " + row.firm.product + " at " + accountText(row.firm) + "."));
-    slot.appendChild(mathTable(row.result));
-    slot.appendChild(el("p", null, row.result.raw.toFixed(3) + " rounds to " + row.result.rounded.toFixed(1) + ". Data " + row.result.completeness.verified + "/6. No trust cap."));
+    var exampleScroll = el("div", "table-wrap");
+    exampleScroll.appendChild(mathTable(row.result));
+    slot.appendChild(exampleScroll);
+    var worked = el("p");
+    worked.appendChild(el("span", "keep", row.result.raw.toFixed(3)));
+    worked.appendChild(document.createTextNode(" rounds to "));
+    worked.appendChild(el("span", "keep", row.result.rounded.toFixed(1)));
+    worked.appendChild(document.createTextNode(". "));
+    worked.appendChild(el("span", "keep", "Data " + row.result.completeness.verified + "/6"));
+    worked.appendChild(document.createTextNode(". No trust cap."));
+    slot.appendChild(worked);
   }
 
   if (page === "about") return;

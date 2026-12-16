@@ -100,13 +100,20 @@ a:hover { color: white; }
   color: var(--ink);
   background: var(--gold);
   border: 3px solid var(--ink);
-  padding: 6px 10px 6px 22px;
+  padding: 8px 12px 8px 32px;
 }
 .nav a::before {
   content: "►";
   position: absolute;
-  left: 6px;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-52%);
   opacity: 0;
+  font-family: var(--font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #100d08;
 }
 .nav a:hover::before, .nav a[aria-current="page"]::before { opacity: 1; }
 .nav a[aria-current="page"] { background: var(--cream); }
@@ -173,7 +180,8 @@ select {
   font-feature-settings: "tnum" 1, "lnum" 1;
   line-height: 1.15;
 }
-.lv, .score { font-size: 1.7rem; }
+.lv, .score { font-size: 1.7rem; white-space: nowrap; }
+.chip, .badge, .pts, .total-line, .keep { white-space: nowrap; }
 .chip { font-size: 1.15rem; }
 .badge { font-size: 1.05rem; color: #24180c; background: var(--gold); }
 .good { background: #c6f5a8; color: #10240e; }
@@ -186,7 +194,7 @@ select {
   margin-left: 6px;
 }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
 table { width: 100%; border-collapse: collapse; min-width: 760px; }
 th, td { text-align: left; padding: 10px; border-bottom: 3px solid #2a3b56; vertical-align: middle; font-variant-numeric: lining-nums tabular-nums; }
 th { color: var(--gold); background: #10192a; font-family: var(--display); font-size: 0.62rem; font-weight: 400; line-height: 1.6; }
@@ -195,7 +203,8 @@ tbody tr:hover { background: rgba(230, 195, 106, 0.06); }
 .name::before { content: "► "; color: var(--gold); opacity: 0; }
 tbody tr:hover .name::before { opacity: 1; }
 .sub { display: block; color: var(--cream); font-size: 1.05rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
-.rank { font-family: var(--num); font-size: 2rem; font-weight: 700; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+.rank { font-family: var(--num); font-size: 2rem; font-weight: 700; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+td.rank, th:first-child { width: 1%; }
 .portrait {
   width: 84px;
   height: 48px;
@@ -220,6 +229,7 @@ tbody tr:hover .name::before { opacity: 1; }
 .facts { display: grid; gap: 8px; }
 .fact-grid, .facts { grid-template-columns: 1fr 1fr; }
 .card-top { grid-template-columns: auto 1fr auto; align-items: center; }
+#review > .card-top > .note { grid-column: 1 / -1; margin: 0; }
 .fact { background: #10192a; border: 3px solid var(--ink); padding: 8px; }
 .fact { font-size: 1.2rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 .fact b { display: block; color: var(--gold); font-family: var(--display); font-size: 0.58rem; font-weight: 400; line-height: 1.6; }
@@ -232,10 +242,10 @@ tbody tr:hover .name::before { opacity: 1; }
 .parts { margin: 0 0 8px 0; padding-left: 18px; }
 .parts li.missing { color: var(--amber); }
 .math td, .math th { font-variant-numeric: lining-nums tabular-nums; }
-.math td:nth-child(n+2) { font-family: var(--num); font-size: 1.45rem; font-weight: 700; }
+.math td:nth-child(n+2) { font-family: var(--num); font-size: 1.45rem; font-weight: 700; white-space: nowrap; }
 .total-line { font-family: var(--num); font-size: 2.6rem; font-weight: 700; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
 .sources { padding-left: 18px; }
-.sources a { word-break: break-word; }
+.sources a { word-break: break-word; overflow-wrap: anywhere; }
 .btn {
   display: inline-block;
   text-decoration: none;
@@ -251,7 +261,6 @@ tbody tr:hover .name::before { opacity: 1; }
 .criteria { display: grid; gap: 10px; }
 .rule { background: var(--parchment); color: var(--parchment-ink); border: 3px solid var(--ink); padding: 10px 12px; }
 .rule > b { display: block; font-family: var(--display); font-size: 0.62rem; line-height: 1.7; color: #24180c; margin-bottom: 6px; }
-p, li, td, .rule, .band { overflow-wrap: anywhere; }
 .band {
   display: flex;
   flex-wrap: wrap;
@@ -279,6 +288,8 @@ p, li, td, .rule, .band { overflow-wrap: anywhere; }
 }
 @media (max-width: 860px) {
   table { min-width: 0; }
+  .math td, .math th { padding: 6px; }
+  .math td:nth-child(n+2) { font-size: 1.15rem; }
   .hero { grid-template-columns: 1fr; }
   .legend { margin-left: 0; }
   .table-wrap { display: none; }
@@ -286,4 +297,7 @@ p, li, td, .rule, .band { overflow-wrap: anywhere; }
   .bar-row { grid-template-columns: 1fr; }
   .nav { margin-left: 0; width: 100%; }
   .card-top { grid-template-columns: auto 1fr; }
+  #review > .card-top { grid-template-columns: auto 1fr; }
+  #review > .card-top > .note,
+  #review > .card-top > :last-child { grid-column: 1 / -1; }
 }
