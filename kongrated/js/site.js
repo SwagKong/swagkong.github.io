@@ -8,6 +8,23 @@
     return node;
   }
 
+  function appendFlow(parent, text) {
+    var re = /(\d{4}-\d{2}-\d{2}|[$€]?\d[\d,]*(?:\.\d+)?%?)/g;
+    var last = 0;
+    var found = re.exec(text);
+    if (!found) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    while (found) {
+      if (found.index > last) parent.appendChild(document.createTextNode(text.slice(last, found.index)));
+      parent.appendChild(el("span", "keep", found[0]));
+      last = found.index + found[0].length;
+      found = re.exec(text);
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function load() {
     return fetch("data/firms.json").then(function (res) {
       if (!res.ok) throw new Error("bad");
@@ -266,7 +283,8 @@
       root.appendChild(rowEl);
       var list = el("ul", "parts");
       dim.parts.forEach(function (bit) {
-        var li = el("li", bit.verified ? "" : "missing", bit.label + ": " + bit.detail + " → " + bit.points);
+        var li = el("li", bit.verified ? "" : "missing");
+        appendFlow(li, bit.label + ": " + bit.detail + " → " + bit.points);
         list.appendChild(li);
       });
       root.appendChild(list);
@@ -324,18 +342,9 @@
           if (index < all.length - 1 && text.slice(-1) !== ".") text += ".";
           var band = el("div", "band");
           var points = text.match(/^(.*\s)(\d+(?:\.\d+)?)(\.?)$/);
-          var condition = points ? points[1] : text;
-          var re = /(\d{4}-\d{2}-\d{2}|[$€]?\d[\d,]*(?:\.\d+)?%?)/g;
-          var last = 0;
-          var found = re.exec(condition);
-          while (found) {
-            if (found.index > last) band.appendChild(document.createTextNode(condition.slice(last, found.index)));
-            band.appendChild(el("span", "keep", found[0]));
-            last = found.index + found[0].length;
-            found = re.exec(condition);
-          }
-          if (last === 0) band.appendChild(document.createTextNode(condition));
-          else if (last < condition.length) band.appendChild(document.createTextNode(condition.slice(last)));
+          var condition = el("span", "condition");
+          appendFlow(condition, points ? points[1] : text);
+          band.appendChild(condition);
           if (points) band.appendChild(el("span", "pts", points[2] + (points[3] || "")));
           clauses.appendChild(band);
         });

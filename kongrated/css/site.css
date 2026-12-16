@@ -271,6 +271,7 @@ td.rank, th:first-child { width: 1%; }
   border-top: 2px solid rgba(36, 24, 12, 0.18);
   font-size: 1.15rem;
 }
+.condition { flex: 1 1 auto; min-width: 0; }
 .pts {
   flex: none;
   min-width: 3.4rem;
