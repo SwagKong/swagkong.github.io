@@ -178,6 +178,12 @@ select {
   padding: 2px 8px;
   font-weight: 700;
 }
+.provisional {
+  background: var(--red-bg);
+  color: var(--cream);
+  border-color: var(--ink);
+  margin-left: 6px;
+}
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; min-width: 760px; }
@@ -248,6 +254,7 @@ tbody tr:hover .name::before { opacity: 1; }
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
 @media (max-width: 860px) {
+  table { min-width: 0; }
   .hero { grid-template-columns: 1fr; }
   .legend { margin-left: 0; }
   .table-wrap { display: none; }

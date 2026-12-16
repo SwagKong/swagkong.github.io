@@ -86,9 +86,9 @@
       "payout": {"split": 80, "frequency": "biweekly", "firstWaitDays": 14, "minPayout": 500, "minPayoutPct": 1, "caps": "none", "discretion": "no"},
       "platform": {"count": 3, "kind": "stack", "ea": null, "feed": null},
       "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
-      "support": {"channels": "help", "hours": "none"}
+      "support": {"channels": "help-contact", "hours": "none"}
     },
-    "context": "FundingPips Corp, Dubai, with a Cyprus services company named on the site. The help center calls the 10% max loss a static floor. Daily loss is 5% or 3% by the option bought. The score uses the 5% configuration. The default reward is 80% every 14 days. The minimum request is 1% of the account, $500 on $50,000. On-demand 100% exists and adds a 35% consistency rule. It is not the default. Master accounts have a 5-minute news window. Weekend holding on the Master account needs the Swing add-on. Platforms named: MT5, cTrader, Match-Trader. No logo file could be fetched from the site during this pass, so the roster uses initials.",
+    "context": "FundingPips Corp, Dubai, with FundingPips Services Ltd in Cyprus named on the help center. The help center publishes support@fundingpips.com. Hours are not listed. The help center calls the 10% max loss a static floor. Daily loss is 5% or 3% by the option bought. The score uses the 5% configuration. The default reward is 80% every 14 days. The minimum request is 1% of the account, $500 on $50,000. On-demand 100% exists and adds a 35% consistency rule. It is not the default. Master accounts have a 5-minute news window. Weekend holding on the Master account needs the Swing add-on. Platforms named: MT5, cTrader, Match-Trader. No logo file could be fetched from the site during this pass, so the roster uses initials.",
     "sources": [
       {"title": "Funding Pips 2 Step Standard", "url": "https://fundingpips.com/2-step-standard"},
       {"title": "2 Step Standard help", "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"}
@@ -196,7 +196,7 @@
     "initials": "8C",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "logo": null,
+    "logo": "assets/logos/eightcap.svg",
     "officialUrl": "https://challenges.eightcap.com/",
     "product": "Two Phase",
     "accountSize": 50000,
@@ -213,7 +213,7 @@
       "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
       "support": {"channels": "help", "hours": "published"}
     },
-    "context": "Eightcap International Ltd, Seychelles. The 22 October 2026 rules say maximum drawdown is a fixed percent of the starting balance, 10% on Two Phase, and the daily loss is 5% of the previous day's balance. Targets for challenges bought on or after 23 February 2026 are 9% then 5%. Profit above a 50% distribution limit does not count toward the target. On the payout stage, trades cannot be opened or closed within 10 minutes of high-impact news. The base share is 80%, the wait is 14 days, and the minimum is $100. Two Phase challenges bought after 11 February 2026 have a profit cap of 10% of the account per cycle, and profit over the cap is removed. The rules say the risk team has sole discretion to approve or decline a payout. Platforms: MT4, MT5, TradeLocker, TradingView. The transition page says support is 24/5. A logo file could not be fetched, so the roster uses initials. Weekend holding and a fee refund were not in the sections read.",
+    "context": "Eightcap International Ltd, Seychelles. The 22 October 2026 rules say maximum drawdown is a fixed percent of the starting balance, 10% on Two Phase, and the daily loss is 5% of the previous day's balance. Targets for challenges bought on or after 23 February 2026 are 9% then 5%. Profit above a 50% distribution limit does not count toward the target. On the payout stage, trades cannot be opened or closed within 10 minutes of high-impact news. The base share is 80%, the wait is 14 days, and the minimum is $100. Two Phase challenges bought after 11 February 2026 have a profit cap of 10% of the account per cycle, and profit over the cap is removed. The rules say the risk team has sole discretion to approve or decline a payout. Platforms: MT4, MT5, TradeLocker, TradingView. The transition page says support is 24/5. The logo is the primary file on the Eightcap Challenges site. Weekend holding and a fee refund were not in the sections read.",
     "sources": [
       {"title": "Rules PDF, 22 October 2026", "url": "https://challenges.eightcap.com/wp-content/uploads/2026/10/Eightcap-Challenges-Rules-and-Conditions-V2.3-22.10.26.pdf"},
       {"title": "SuperFunded transition page", "url": "https://www.superfunded.com/"},
@@ -321,7 +321,7 @@
     "initials": "AX",
     "market": "futures",
     "marketLabel": "Futures",
-    "logo": null,
+    "logo": "assets/logos/apex.png",
     "officialUrl": "https://apextraderfunding.com/",
     "product": "End-of-day evaluation",
     "accountSize": 50000,
@@ -335,10 +335,10 @@
       "cost": {"fee": null, "feeCurrency": "USD", "billing": "once", "activationFee": null, "activationKnown": false, "refund": "none", "reset": "rebuy"},
       "payout": {"split": 100, "frequency": "weekly", "firstWaitDays": 5, "minPayout": 500, "minPayoutPct": null, "caps": "heavy", "discretion": "no"},
       "platform": {"count": 3, "kind": "stack", "ea": null, "feed": "named"},
-      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": null, "contradictions": "none"},
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": null, "contradictions": "none"},
       "support": {"channels": "help", "hours": "none"}
     },
-    "context": "The EOD help page gives a 50K account a $3,000 target, a $2,000 end-of-day drawdown (4%), and a $1,000 daily loss limit (2%), with 30 calendar days and no minimum day to pass. There is no consistency rule on the evaluation. The funded account adds a 50% consistency rule, a safety net, and a maximum of 6 payouts at 100% of the approved amount, after 5 qualifying days, minimum $500. The billing page says the evaluation fee is one-time and not refundable, and that a separate activation fee is due within 7 days of passing. Neither dollar amount was on the pages fetched, so the fee percentage scores 0. There is no reset. Buy a new evaluation. Rithmic, Tradovate, and WealthCharts are named. A logo could not be fetched. No discount code was on those pages. A legal entity was not on the help pages read.",
+    "context": "The EOD help page gives a 50K account a $3,000 target, a $2,000 end-of-day drawdown (4%), and a $1,000 daily loss limit (2%), with 30 calendar days and no minimum day to pass. There is no consistency rule on the evaluation. The funded account adds a 50% consistency rule, a safety net, and a maximum of 6 payouts at 100% of the approved amount, after 5 qualifying days, minimum $500. The billing page says the evaluation fee is one-time and not refundable, and that a separate activation fee is due within 7 days of passing. Neither dollar amount was on the pages fetched, so the fee line is left out of the cost average. There is no reset. Buy a new evaluation. Rithmic, Tradovate, and WealthCharts are named. The homepage names Apex Trader Funding Inc. at a mailing address in Austin, Texas. The logo is cropped from the firm's own social image on that homepage, because a standalone logo file was blocked. The dollar fee was still not in the page text. No discount code was on the pages read.",
     "sources": [
       {"title": "EOD evaluations", "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"},
       {"title": "Fees and access", "url": "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"},
@@ -352,7 +352,7 @@
     "initials": "PF",
     "market": "forex",
     "marketLabel": "Forex / CFD",
-    "logo": "assets/logos/pipfarm.png",
+    "logo": "assets/logos/pipfarm-logo.png",
     "officialUrl": "https://pipfarm.com/",
     "product": "Two-stage Endurance",
     "accountSize": 100000,
@@ -362,14 +362,14 @@
     "checkedOn": "2026-12-16",
     "summary": "Two-stage Endurance scored at $100,000, the nearest size with a current published base price of $420. Static 8% max loss. Starting profit share is 70%.",
     "inputs": {
-      "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 3, "timeLimit": null, "timeLimitDays": null, "news": null, "weekend": null},
+      "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 3, "timeLimit": "limited", "timeLimitDays": 90, "news": null, "weekend": null},
       "cost": {"fee": 420, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "addon", "reset": null},
       "payout": {"split": 70, "frequency": "monthly", "firstWaitDays": 30, "minPayout": 30, "minPayoutPct": null, "caps": null, "discretion": "no"},
       "platform": {"count": 1, "kind": "stack", "ea": null, "feed": "unnamed"},
       "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "none"},
       "support": {"channels": "help", "hours": "none"}
     },
-    "context": "Two-stage Endurance is an 8% then 5% target, an 8% static max loss, and a 3% daily loss, with 3 profitable days per stage. The consistency percentage belongs to Consistency mode, not this product. New traders start at a 70% profit share. The default payout interval is 30 days. Faster intervals are priced at checkout. The fee refund is an add-on. CFD accounts use cTrader. The help article says market data comes from a leading institutional broker and does not name it. The logo file is the site favicon, a yellow P mark. A legal entity was not on the pages read. Time limit, news, and weekend rules for this mode were not on the comparison page.",
+    "context": "Two-stage Endurance is an 8% then 5% target, an 8% static max loss, and a 3% daily loss, with 3 profitable days per stage. The consistency percentage belongs to Consistency mode, not this product. New traders start at a 70% profit share. The default payout interval is 30 days. Faster intervals are priced at checkout. The fee refund is an add-on. CFD accounts use cTrader. The help article says market data comes from a leading institutional broker and does not name it. The 13 April 2026 post says each challenge stage has a 90-day time limit, with paid extensions to 180 or 360 days. The base 90 days is scored. A current $50,000 full-price figure was still not on the pages read. The May 2025 table is older than the 2026 price cut and is not used. The logo is the mark PipFarm publishes on its help center. A wordmark file and a legal entity were not on the pages read. News and weekend rules for this mode were not on the comparison page.",
     "sources": [
       {"title": "Challenge mode comparison", "url": "https://help.pipfarm.com/articles/0873123-challenge-mode-comparison"},
       {"title": "How payouts work", "url": "https://help.pipfarm.com/articles/9367703-how-payouts-work"},
@@ -390,24 +390,25 @@
     "officialUrl": "https://fxify.com/",
     "product": "One Phase",
     "accountSize": 50000,
-    "sizeBasis": "One Phase is sold from $5,000 to $400,000, so a $50,000 account is inside the range. A price for that exact size was not on the pages read. The fee line scores 0.",
+    "sizeBasis": "$50,000 One Phase. FXIFY's 14 September 2026 article states the standard fee for that size was $379 as of 27 August 2026, before add-ons or promotions.",
     "discountCode": "",
     "discountNote": "",
     "checkedOn": "2026-12-16",
-    "summary": "One-step evaluation aimed at $50,000. A 10% target and a 6% trailing max loss. The $50,000 fee was not published on the pages read.",
+    "summary": "One-step evaluation at $50,000. FXIFY's own article lists the standard fee at $379 as of 27 August 2026. A 10% target and a 6% trailing max loss.",
     "inputs": {
       "rules": {"drawdownType": "trailing", "maxLossPct": 6, "dailyMode": "hard", "dailyPct": 3, "consistency": "none", "minDays": 5, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": "allowed"},
-      "cost": {"fee": null, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": null},
+      "cost": {"fee": 379, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": "first", "reset": null},
       "payout": {"split": 80, "frequency": "monthly", "firstWaitDays": 0, "minPayout": 50, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
       "platform": {"count": 4, "kind": "stack", "ea": null, "feed": null},
-      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "band", "contradictions": "found"},
+      "transparency": {"entity": null, "rulesPublic": "full", "pricePublic": "exact", "contradictions": "found"},
       "support": {"channels": "help", "hours": "none"}
     },
-    "context": "The assessment FAQ gives One Phase a 10% target, a 3% daily loss, and a 6% trailing max loss on a high water mark. It does not say whether the trail moves during the day or at the close, so the lower trailing band is used. The FAQ says 5 minimum days. A May 2026 FXIFY article says One Phase has no minimum days, so the stricter FAQ is scored and the disagreement is flagged. An August 2026 FXIFY article says there is no consistency rule and weekend holding is allowed. An 8 January 2026 article lists One Phase as $59 to $2,950, not a size table. The fee is reimbursed with the first payout on 1, 2, and 3 phase plans. The default split used is 80%, with up to 90% as an add-on, taken from FXIFY's own standard-account help. The first payout can be when the first funded trade closes in profit. The later default cycle is 30 days. Platforms named for One Phase include MT5, DXtrade, TradingView, and Trading Platform 4. A legal entity was not on the pages read.",
+    "context": "The assessment FAQ gives One Phase a 10% target, a 3% daily loss, and a 6% trailing max loss on a high water mark. It does not say whether the trail moves during the day or at the close, so the lower trailing band is used. The FAQ says 5 minimum days. A May 2026 FXIFY article says One Phase has no minimum days, so the stricter FAQ is scored and the disagreement is flagged. An August 2026 FXIFY article says there is no consistency rule and weekend holding is allowed. The 14 September 2026 article lists the standard $50,000 One Phase fee as $379 as of 27 August 2026, and says a promotion can change checkout. That standard fee is scored. The fee is reimbursed with the first payout on One Phase. The default split used is 80%, with up to 90% as an add-on, taken from FXIFY's own standard-account help. The first payout can be when the first funded trade closes in profit. The later default cycle is 30 days. Platforms named for One Phase include MT5, DXtrade, TradingView, and Trading Platform 4. A legal entity was not on the pages read.",
     "sources": [
       {"title": "Assessment rules FAQ", "url": "https://fxify.com/faqs/all-faqs/what-are-the-rules-for-the-assessment-account/"},
       {"title": "One Phase program", "url": "https://fxify.com/programs/one-phase/"},
       {"title": "Fee bands, 8 January 2026", "url": "https://fxify.com/blog/how-much-money-start-trading/"},
+      {"title": "Standard $50,000 fees, as of 27 August 2026", "url": "https://fxify.com/blog/cheapest-path-funded-50k-fxify/"},
       {"title": "One Phase versus Lightning", "url": "https://fxify.com/blog/lightning-challenge-vs-one-phase/"},
       {"title": "2 Phase account types", "url": "https://intercom.help/fxify/en/articles/12130186-2-phase-account-types"}
     ],
@@ -458,19 +459,21 @@
     "discountCode": "",
     "discountNote": "",
     "checkedOn": "2026-12-16",
-    "summary": "Two-step at $50,000 for $299. Static 8% max loss and 10 minimum days. The base profit split is not a number.",
+    "summary": "Two-step at $50,000 for $299. Static 8% max loss. The payout page uses an 80% split, a 15-day cycle, and a $50 minimum.",
     "inputs": {
       "rules": {"drawdownType": "static", "maxLossPct": 8, "dailyMode": "hard", "dailyPct": 5, "consistency": null, "minDays": 10, "timeLimit": "none", "timeLimitDays": null, "news": null, "weekend": "limited"},
       "cost": {"fee": 299, "feeCurrency": "USD", "billing": "once", "activationFee": 0, "activationKnown": true, "refund": null, "reset": null},
-      "payout": {"split": null, "frequency": null, "firstWaitDays": null, "minPayout": null, "minPayoutPct": null, "caps": null, "discretion": null},
+      "payout": {"split": 80, "frequency": "d15", "firstWaitDays": 15, "minPayout": 50, "minPayoutPct": null, "caps": "moderate", "discretion": "no"},
       "platform": {"count": 1, "kind": "stack", "ea": "restricted", "feed": "unnamed"},
-      "transparency": {"entity": "name", "rulesPublic": "partial", "pricePublic": "exact", "contradictions": "found"},
-      "support": {"channels": "email", "hours": "none"}
+      "transparency": {"entity": "full", "rulesPublic": "full", "pricePublic": "exact", "contradictions": "found"},
+      "support": {"channels": "help-contact", "hours": "published"}
     },
-    "context": "The pricing page lists the $50,000 2-step at $299, with an 8% then 5% target, an 8% static max loss, a 5% daily loss, and 10 trading days. Weekend holding is a paid add-on. Expert advisors are pre-approved only. Trading is on MetaTrader 5, described as real market quotes with no provider name. The page says the split is up to 100% with an add-on and does not give the base percentage, so every payout line is unverified. A 1-step at the same size is $449 and its max loss is not labeled static. It is not the scored product. The footer names Equitech Marketing Management LLC and Equitex Capital Limited, so the entity line is name only and the disagreement is flagged. support@bullwaves.com and legal@bullwaves.com are published. Hours are not.",
+    "context": "The pricing page lists the $50,000 2-step at $299, with an 8% then 5% target, an 8% static max loss, a 5% daily loss, and 10 trading days. Weekend holding is a paid add-on. Expert advisors are pre-approved only. Trading is on MetaTrader 5, described as real market quotes with no provider name. The trading-rules page says the funded split is up to 80%. The payout page calculator is labeled an 80% profit split, and a Higher Profit Share add-on is described as up to 100%. 80% is scored as the published base, and the two ceilings are flagged. The first payout is 15 days after the first trade, then every 15 days, after 10 active trading days. The minimum is $50 and there is no payout size cap. The 10-day gate is why caps are moderate. The payout page says live chat is 24/7. The footer names Moonance LLC in Saint Vincent and the Grenadines, Equitex Capital Limited in the Seychelles, ETX Services Limited in Cyprus, and Equitech Marketing Management LLC in the UAE. A 1-step at the same size is $449 and its max loss is not labeled static. It is not the scored product. Consistency and news rules were not stated. A fee refund and a reset price were not stated.",
     "sources": [
       {"title": "Bullwaves Prime pricing", "url": "https://prime.bullwaves.com/pricing"},
-      {"title": "Challenge page", "url": "https://www.prime.bullwaves.com/challenge"}
+      {"title": "Challenge page", "url": "https://www.prime.bullwaves.com/challenge"},
+      {"title": "Trading rules, base split up to 80%", "url": "https://prime.bullwaves.com/trading-rules"},
+      {"title": "Payouts, 80% split and 15-day cycle", "url": "https://prime.bullwaves.com/payouts"}
     ],
     "trust": {"tier": "none", "note": "No trust cap. No sourced payout-problem report was verified."}
   }

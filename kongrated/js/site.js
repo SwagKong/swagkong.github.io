@@ -50,6 +50,7 @@
       weekly: "Weekly",
       qualifying: "After qualifying days",
       biweekly: "Every 14 days",
+      d15: "Every 15 days",
       d21: "About 21 days",
       monthly: "About 30 days",
       slower: "Slower than 30 days"
@@ -120,6 +121,7 @@
         tr.appendChild(el("td", null, firm.marketLabel));
         var scoreCell = el("td");
         scoreCell.appendChild(scoreNode(row.result.total));
+        if (row.result.provisional) scoreCell.appendChild(el("span", "badge provisional", "Provisional"));
         scoreCell.appendChild(el("span", "sub", "Data " + row.result.completeness.verified + "/6"));
         tr.appendChild(scoreCell);
         tr.appendChild(el("td", null, money(firm)));
@@ -135,7 +137,10 @@
         block.appendChild(el("strong", null, ranks[firm.id] + ". " + firm.name));
         block.appendChild(el("span", "sub", firm.marketLabel));
         top.appendChild(block);
-        top.appendChild(scoreNode(row.result.total));
+        var marks = el("div");
+        marks.appendChild(scoreNode(row.result.total));
+        if (row.result.provisional) marks.appendChild(el("span", "badge provisional", "Provisional"));
+        top.appendChild(marks);
         card.appendChild(top);
         card.appendChild(el("p", "note", firm.product + " · " + accountText(firm)));
         card.appendChild(el("p", "note", "Data " + row.result.completeness.verified + "/6 verified dimensions"));
@@ -168,9 +173,9 @@
     result.lines.forEach(function (line) {
       var tr = document.createElement("tr");
       tr.appendChild(el("td", null, line.label));
-      tr.appendChild(el("td", null, line.score.toFixed(1)));
-      tr.appendChild(el("td", null, Math.round(line.weight * 100) + "%"));
-      tr.appendChild(el("td", null, line.weighted.toFixed(3)));
+      tr.appendChild(el("td", null, line.excluded ? "Left out" : line.score.toFixed(1)));
+      tr.appendChild(el("td", null, line.excluded ? "shared" : (line.weight * 100).toFixed(1) + "%"));
+      tr.appendChild(el("td", null, line.excluded ? "0" : line.weighted.toFixed(3)));
       body.appendChild(tr);
     });
     var sum = document.createElement("tr");
@@ -212,6 +217,7 @@
     head.appendChild(titles);
     var marks = el("div");
     marks.appendChild(scoreNode(result.total));
+    if (result.provisional) marks.appendChild(el("div", "badge provisional", "Provisional"));
     marks.appendChild(el("div", "badge", "Data " + result.completeness.verified + "/6"));
     head.appendChild(marks);
     root.appendChild(head);
@@ -237,6 +243,10 @@
 
     root.appendChild(el("h2", null, "Stat block"));
     result.dimensions.forEach(function (dim) {
+      if (dim.excluded) {
+        root.appendChild(el("p", "note", dim.label + " is left out. None of its lines were verified, so its weight is shared by the scored dimensions."));
+        return;
+      }
       var rowEl = el("div", "bar-row");
       rowEl.appendChild(el("span", null, dim.label));
       var track = el("div", "track");
